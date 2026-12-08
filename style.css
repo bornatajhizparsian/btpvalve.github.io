@@ -1,0 +1,340 @@
+/* BORNA company site — SAFI-style homepage: white + charcoal + one vivid red.
+   Dark left icon sidebar, dark hero, overlapping white cards,
+   black footer over the inverted technical drawing, first-contact CTA inside the footer. */
+
+@font-face {
+  font-family: 'Agency FB';
+  font-style: normal;
+  font-weight: 700;
+  src: url('assets/fonts/AGENCYB.woff') format('woff');
+}
+
+:root {
+  --red: #e2001a;
+  --ink: #1a1a1a;
+  --dark: #202020;
+  --sidebar: #181818;
+  --grey-bg: #f2f2f2;
+  --muted: #666;
+  --line: #e5e5e5;
+  --max: 1400px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Left valve-type sidebar (fixed) ---------- */
+.valve-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 110px;
+  background: var(--sidebar);
+  z-index: 20;
+}
+
+.valve-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding-top: 26px;
+}
+
+.sidebar-title {
+  color: var(--red);
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+}
+
+.valve-sidebar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #dcdcdc;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.valve-sidebar a:hover { color: #fff; }
+
+.valve-sidebar img { width: 62px; height: 62px; }
+
+.page { padding-left: 110px; }
+
+/* ---------- Header ---------- */
+.site-header { background: #fff; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96px;
+  gap: 24px;
+}
+
+.logo { display: flex; align-items: center; gap: 14px; }
+
+.logo img { height: 80px; width: auto; }
+
+.logo-text {
+  font-family: 'Agency FB', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.main-nav { display: flex; gap: 32px; flex-wrap: wrap; }
+
+.main-nav a { font-weight: 500; font-size: 20px; padding: 6px 0; }
+
+.main-nav a:hover { color: var(--red); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 14px 30px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.btn-red { background: var(--red); color: #fff; }
+
+.btn-red:hover { background: #b80015; }
+
+.btn-small { font-size: 17px; padding: 10px 22px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--dark);
+  background-image: linear-gradient(to right, rgba(8, 12, 28, 0.85) 0%, rgba(8, 12, 28, 0.55) 45%, rgba(8, 12, 28, 0.05) 78%), url("assets/img/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 120px;
+}
+
+.hero-photo { position: relative; }
+
+.hero-slides {
+  position: relative;
+  height: 500px;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-slide.is-active { opacity: 1; }
+
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.hero-nav:hover { background: var(--red); }
+
+.hero-prev { right: 8px; }
+.hero-next { left: 8px; }
+
+.hero-dots {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.hero-dot.is-active { background: var(--red); }
+
+.hero-text { text-align: right; }
+
+.hero-text h1 {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.red-rule {
+  display: block;
+  width: 72px;
+  height: 6px;
+  background: var(--red);
+  margin: 18px 0 24px;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+.hero-sub { font-size: 26px; color: #e8e8e8; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); }
+
+/* ---------- Cards (overlap the hero) ---------- */
+.cards { background: #fff; }
+
+.cards-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 80px;
+}
+
+.card {
+  background: #fff;
+  border-left: 8px solid var(--red);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  padding: 32px 28px 40px;
+  text-align: center;
+}
+
+.card-media {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.card-media img { max-height: 300px; width: auto; object-fit: contain; }
+
+.card h2 { font-size: 28px; font-weight: 800; line-height: 1.5; margin-bottom: 12px; }
+
+.card p { color: var(--muted); font-size: 19px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #0e0e0e;
+  background-image: url("assets/img/bottom-drawing-inverted.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ddd;
+  padding: 48px 0 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-col h3 {
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.footer-col a { display: block; margin-bottom: 8px; color: #c8c8c8; }
+
+.footer-col a:hover { color: #fff; }
+
+.footer-col p { color: #c8c8c8; }
+
+.footer-col .btn { display: inline-block; color: #fff; margin-top: 12px; }
+
+.footer-bottom {
+  border-top: 1px solid #3c3c3c;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  text-align: center;
+  font-size: 16px;
+  color: #8c8c8c;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .valve-sidebar { position: static; width: auto; }
+  .valve-sidebar nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px 12px;
+    overflow-x: auto;
+  }
+  .valve-sidebar img { width: 44px; height: 44px; }
+  .valve-sidebar a { font-size: 12px; }
+  .page { padding-left: 0; }
+  .hero-inner { grid-template-columns: 1fr; padding-bottom: 90px; }
+  .hero-text h1 { font-size: 38px; }
+  .hero-photo { order: -1; }
+  .hero-slides { height: 340px; }
+  .cards-inner { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .header-inner { min-height: 0; padding: 12px 0; gap: 12px; flex-wrap: wrap; }
+  .logo img { height: 56px; }
+  .logo-text { font-size: 20px; letter-spacing: 2px; }
+  .main-nav { gap: 18px; order: 3; width: 100%; justify-content: center; }
+  .main-nav a { font-size: 17px; }
+  .hero-text h1 { font-size: 30px; }
+  .hero-sub { font-size: 20px; }
+  .card h2 { font-size: 24px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .btn { font-size: 18px; padding: 12px 24px; }
+}
