@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برنا | شیر کروی</title>
+<title>BORNA | Globe</title>
 <meta name="description" content="برنا — شیر کروی سفارشی برای صنایع نفت و گاز و فولاد.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -33,12 +33,12 @@
       <div class="nav-dropdown">
         <a href="index.html#products" aria-haspopup="true">محصولات</a>
         <div class="dropdown-menu">
-          <a href="butterfly.html"><img src="assets/img/icon-butterfly.png" alt="" width="34" height="34">شیر پروانه‌ای</a>
-          <a href="ball.html"><img src="assets/img/icon-ball.png" alt="" width="34" height="34">شیر توپی</a>
-          <a href="globe.html"><img src="assets/img/icon-globe.png" alt="" width="34" height="34">شیر کروی</a>
-          <a href="plug.html"><img src="assets/img/icon-plug.png" alt="" width="34" height="34">شیر سماوری</a>
-          <a href="gate.html"><img src="assets/img/icon-gate.png" alt="" width="34" height="34">شیر کشویی</a>
-          <a href="actuator.html"><img src="assets/img/icon-actuator.png" alt="" width="34" height="34">اکچوئیتور</a>
+          <a href="butterfly.html"><img src="assets/img/icon-butterfly.png" alt="" width="34" height="34">Butterfly</a>
+          <a href="ball.html"><img src="assets/img/icon-ball.png" alt="" width="34" height="34">Ball</a>
+          <a href="globe.html"><img src="assets/img/icon-globe.png" alt="" width="34" height="34">Globe</a>
+          <a href="plug.html"><img src="assets/img/icon-plug.png" alt="" width="34" height="34">Plug</a>
+          <a href="gate.html"><img src="assets/img/icon-gate.png" alt="" width="34" height="34">Gate</a>
+          <a href="actuator.html"><img src="assets/img/icon-actuator.png" alt="" width="34" height="34">Actuator</a>
         </div>
       </div>
       <a href="index.html#custom">خدمات</a>
@@ -51,7 +51,7 @@
 
 <main class="product-main">
   <div class="container">
-    <h1 class="product-title">شیر کروی <span class="product-title-en">GLOBE</span></h1>
+    <h1 class="product-title">Globe</h1>
     <span class="product-rule" aria-hidden="true"></span>
     <!-- انواع شیر کروی، عکس ساخته‌شده، توضیحات و صفحه کاتالوگ هر نوع اینجا می‌آید -->
   </div>
@@ -86,5 +86,22 @@
 </footer>
 
 </div><!-- /.page -->
+<!-- nav-dropdown-toggle -->
+<script>
+(function () {
+  var dd = document.querySelector('.nav-dropdown');
+  if (!dd) return;
+  var link = dd.querySelector(':scope > a');
+  link.addEventListener('click', function (e) {
+    if (window.matchMedia('(hover: none)').matches) {
+      e.preventDefault();
+      dd.classList.toggle('open');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!dd.contains(e.target)) dd.classList.remove('open');
+  });
+})();
+</script>
 </body>
 </html>
