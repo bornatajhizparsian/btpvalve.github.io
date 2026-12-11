@@ -427,3 +427,23 @@ a { color: inherit; text-decoration: none; }
   .hero-3d { order: -1; }
   .hero-3d model-viewer { height: 340px; }
 }
+
+
+/* ---------- Hero 3D carousel bar ---------- */
+.hero-3d model-viewer { transition: opacity 0.25s ease; }
+.hero-3d-bar {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 2px; direction: ltr;
+}
+.hero-3d-arrow {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.35); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.hero-3d-arrow:hover { background: var(--red); }
+.hero-3d-label { color: #fff; font-size: 17px; font-weight: 700; min-width: 86px; text-align: center; }
+.hero-3d-dots { display: flex; gap: 7px; }
+.hero-3d-dot {
+  width: 10px; height: 10px; padding: 0; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.45); cursor: pointer;
+}
+.hero-3d-dot.is-active { background: var(--red); }
