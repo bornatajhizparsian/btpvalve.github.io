@@ -363,11 +363,12 @@ a { color: inherit; text-decoration: none; }
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   z-index: 30;
 }
-.nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
+@media (hover: hover) {
+  .nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
 }
 .dropdown-menu a {
   display: flex;
