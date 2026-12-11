@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -55,7 +55,13 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-3d">
-        <model-viewer src="assets/models/sample-valve.glb" alt="شیر باترفلای سه‌بعدی چرخان برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" camera-orbit="28deg 68deg 105%"></model-viewer>
+        <model-viewer id="hero-model" src="assets/models/sample-valve.glb" alt="شیر سه‌بعدی چرخان برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" camera-orbit="28deg 68deg 105%"></model-viewer>
+        <div class="hero-3d-bar">
+          <button class="hero-3d-arrow" id="hero-3d-prev" type="button" aria-label="شیر قبلی">›</button>
+          <span class="hero-3d-label" id="hero-3d-label">Butterfly</span>
+          <span class="hero-3d-dots" id="hero-3d-dots"></span>
+          <button class="hero-3d-arrow" id="hero-3d-next" type="button" aria-label="شیر بعدی">‹</button>
+        </div>
       </div>
       <div class="hero-text">
         <h1>طراحی و ساخت شیرهای صنعتی</h1>
@@ -132,6 +138,49 @@
   document.addEventListener('click', function (e) {
     if (!dd.contains(e.target)) dd.classList.remove('open');
   });
+})();
+</script>
+<!-- hero-3d-carousel -->
+<script>
+(function () {
+  var models = [
+    { src: 'assets/models/sample-valve.glb', label: 'Butterfly' },
+    { src: 'assets/models/sample-ball.glb', label: 'Ball' },
+    { src: 'assets/models/sample-gate.glb', label: 'Gate' }
+  ];
+  var viewer = document.getElementById('hero-model');
+  var label = document.getElementById('hero-3d-label');
+  var dotsBox = document.getElementById('hero-3d-dots');
+  if (!viewer || models.length < 2) return;
+  var current = 0, timer = null, TURN_MS = 15000; // 24deg/s = one full turn
+  var dots = models.map(function (m, k) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'hero-3d-dot' + (k === 0 ? ' is-active' : '');
+    d.setAttribute('aria-label', m.label);
+    d.addEventListener('click', function () { show(k); start(); });
+    dotsBox.appendChild(d);
+    return d;
+  });
+  function preload(k) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = models[k].src; document.head.appendChild(l); }
+  function show(n) {
+    current = (n + models.length) % models.length;
+    viewer.style.opacity = '0';
+    setTimeout(function () {
+      viewer.src = models[current].src;
+      label.textContent = models[current].label;
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+      viewer.style.opacity = '1';
+      preload((current + 1) % models.length);
+    }, 250);
+  }
+  function start() { stop(); timer = setInterval(function () { show(current + 1); }, TURN_MS); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  document.getElementById('hero-3d-next').addEventListener('click', function () { show(current + 1); start(); });
+  document.getElementById('hero-3d-prev').addEventListener('click', function () { show(current - 1); start(); });
+  viewer.addEventListener('pointerdown', stop);
+  viewer.addEventListener('pointerup', start);
+  preload(1);
+  start();
 })();
 </script>
 </body>
