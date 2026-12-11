@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -53,25 +54,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-inner">
-      <div class="hero-photo">
-        <div class="hero-slides" id="hero-slides">
-          <img class="hero-slide is-active" src="assets/img/borna-valve-1.webp" alt="شیر پروانه‌ای برنا با اکچوئیتور پنوماتیک" width="1200" height="905">
-          <img class="hero-slide" src="assets/img/borna-valve-3.webp" alt="شیر پروانه‌ای برنا با اکچوئیتور پنوماتیک" width="1200" height="905">
-          <img class="hero-slide" src="assets/img/borna-valve-5.webp" alt="شیر توپی برنا با اکچوئیتور پنوماتیک" width="1200" height="600">
-          <img class="hero-slide" src="assets/img/borna-valve-6.webp" alt="شیر توپی برنا با دسته دستی" width="1200" height="905">
-          <img class="hero-slide" src="assets/img/borna-valve-2.webp" alt="شیر پروانه‌ای بزرگ برنا" width="600" height="1200">
-          <img class="hero-slide" src="assets/img/borna-valve-7.webp" alt="شیرهای پروانه‌ای دستی برنا" width="579" height="1200">
-        </div>
-        <button class="hero-nav hero-prev" type="button" aria-label="عکس قبلی">›</button>
-        <button class="hero-nav hero-next" type="button" aria-label="عکس بعدی">‹</button>
-        <div class="hero-dots" role="group" aria-label="انتخاب عکس">
-          <button class="hero-dot is-active" type="button" aria-label="عکس ۱"></button>
-          <button class="hero-dot" type="button" aria-label="عکس ۲"></button>
-          <button class="hero-dot" type="button" aria-label="عکس ۳"></button>
-          <button class="hero-dot" type="button" aria-label="عکس ۴"></button>
-          <button class="hero-dot" type="button" aria-label="عکس ۵"></button>
-          <button class="hero-dot" type="button" aria-label="عکس ۶"></button>
-        </div>
+      <div class="hero-3d">
+        <model-viewer src="assets/models/sample-valve.glb" alt="شیر باترفلای سه‌بعدی چرخان برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" camera-orbit="28deg 68deg 105%"></model-viewer>
       </div>
       <div class="hero-text">
         <h1>طراحی و ساخت شیرهای صنعتی</h1>
@@ -132,30 +116,6 @@
 </footer>
 
 </div><!-- /.page -->
-<script>
-(function () {
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
-  var box = document.querySelector('.hero-photo');
-  if (!slides.length || !box) return;
-  var current = 0, timer = null;
-  function show(n) {
-    slides[current].classList.remove('is-active');
-    dots[current].classList.remove('is-active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    dots[current].classList.add('is-active');
-  }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function start() { stop(); timer = setInterval(function () { show(current + 1); }, 5000); }
-  document.querySelector('.hero-next').addEventListener('click', function () { show(current + 1); start(); });
-  document.querySelector('.hero-prev').addEventListener('click', function () { show(current - 1); start(); });
-  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
-  box.addEventListener('mouseenter', stop);
-  box.addEventListener('mouseleave', start);
-  start();
-})();
-</script>
 <!-- nav-dropdown-toggle -->
 <script>
 (function () {
