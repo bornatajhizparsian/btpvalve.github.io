@@ -414,3 +414,16 @@ a { color: inherit; text-decoration: none; }
   .dropdown-menu img { width: 30px; height: 30px; }
   .product-title { font-size: 30px; }
 }
+
+
+/* ---------- Hero 3D valve (2026-12-11, replaces photo slideshow) ---------- */
+.hero-3d { position: relative; }
+.hero-3d model-viewer {
+  width: 100%;
+  height: 500px;
+  --poster-color: transparent;
+}
+@media (max-width: 860px) {
+  .hero-3d { order: -1; }
+  .hero-3d model-viewer { height: 340px; }
+}
