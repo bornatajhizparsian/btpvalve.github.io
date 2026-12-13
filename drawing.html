@@ -29,10 +29,11 @@ button{padding:9px 20px;border:0;border-radius:6px;background:#c81e2d;color:#fff
 .tb-co{font-size:19px;font-weight:bold;text-align:center;color:#101c33}
 .tb-co span{color:#c81e2d}
 .small{font-size:11px;color:#444}
-@media print{body{background:#fff}.bar{display:none}.wrap{padding:0;overflow:visible}
-.sheet{box-shadow:none;width:100%;height:100vh}
-.parts select,.parts input{background:#fff;-webkit-appearance:none;appearance:none}
-@page{size:A3 landscape;margin:6mm}}
+@page{size:A4 landscape;margin:0}
+@media print{html,body{width:297mm;height:210mm;margin:0;padding:0;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:none}.wrap{padding:0;overflow:hidden;position:relative;width:297mm;height:210mm}
+.sheet{box-shadow:none;width:1500px;height:1060px;margin:0;position:absolute;left:0;top:0;transform:scale(0.7483);transform-origin:top left;page-break-after:avoid;page-break-inside:avoid;break-inside:avoid}
+.parts select,.parts input{background:#fff;-webkit-appearance:none;appearance:none}}
 </style></head><body>
 <div class="bar">
 <div><h1>ساخت برگه نقشه — برنا</h1><div class="sub"><a href="index.html" style="color:#f2b8be">صفحه اصلی</a> • <a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
@@ -52,7 +53,7 @@ button{padding:9px 20px;border:0;border-radius:6px;background:#c81e2d;color:#fff
 <tr><td colspan="4" class="small">DRAWING TITLE:</td></tr>
 <tr><td colspan="4" class="tb-title" id="tbTitle">GATE VALVE</td></tr>
 <tr><td colspan="2" class="tb-co">BORNA <span>TAJHIZ</span> PARSIAN</td><td colspan="2" style="text-align:center" id="tbSize">—</td></tr>
-<tr><td class="small">GENERAL TOLERANCE:<br>ISO 2768-m</td><td class="small">SCALE:<br>NTS</td><td class="small">SHEET:<br>1 / 1</td><td class="small">SIZE:<br>A3</td></tr>
+<tr><td class="small">GENERAL TOLERANCE:<br>ISO 2768-m</td><td class="small">SCALE:<br>NTS</td><td class="small">SHEET:<br>1 / 1</td><td class="small">SIZE:<br>A4</td></tr>
 <tr><td class="small">DRAWN:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">CHECKED:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">DATE:<br><input style="border:0;width:90px" id="tbDate"></td><td class="small">DWG NO:<br><b id="tbNo">BTP-GV-001</b></td></tr>
 <tr><td colspan="4" class="small">REV: 0 &nbsp;•&nbsp; All dimensions in mm unless otherwise stated.</td></tr>
 </table></div>
