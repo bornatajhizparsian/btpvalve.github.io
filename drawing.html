@@ -77,6 +77,16 @@ function dim(x1,y1,x2,y2,label,vert){const a=vert?`M${x1},${y1} l-5,12 h10 z M${
  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c81e2d" stroke-width="1.6"/><path d="${a}" fill="#c81e2d"/>
  <text x="${vert?mx+52:mx}" y="${my-8}" text-anchor="middle" font-size="21" font-weight="bold" fill="#c81e2d">${label}</text>`}
 function svg(t,r){
+ if(t==='Gate'){
+  return `<text x="440" y="24" text-anchor="middle" font-size="24" font-weight="bold" fill="#101c33">GATE VALVE — DN${r.dn} (${r.inch}) — CLASS ${$('cls').value}</text>
+  <image href="assets/img/gate-schematic.png?v=1" x="295" y="82" width="290" height="550" preserveAspectRatio="xMidYMid meet"/>
+  <line x1="235" y1="551" x2="645" y2="551" stroke="#999" stroke-dasharray="16 6 3 6"/>
+  ${dim(300,60,580,60,'C')}
+  <line x1="306" y1="637" x2="306" y2="672" stroke="#888" stroke-dasharray="5 4"/><line x1="574" y1="637" x2="574" y2="672" stroke="#888" stroke-dasharray="5 4"/>
+  ${dim(306,664,574,664,'A')}
+  <line x1="590" y1="82" x2="650" y2="82" stroke="#888" stroke-dasharray="5 4"/><line x1="590" y1="632" x2="650" y2="632" stroke="#888" stroke-dasharray="5 4"/>
+  ${dim(638,82,638,632,'B',true)}`;
+ }
  const L=r.A,H=r.C||r.B,HW=r.D||r.C||'';const fl=(FLANGE[$('cls').value]||[]).find(x=>x.dn===r.dn);
  let body='',top='';
  const flange=(x)=>`<rect x="${x}" y="380" width="34" height="220" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>
