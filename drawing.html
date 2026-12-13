@@ -96,9 +96,6 @@ function dim(x1,y1,x2,y2,label,vert){const a=vert?`M${x1},${y1} l-5,12 h10 z M${
 function svg(t,r){
  if(t==='Gate'){
   return `<image href="assets/img/gate-khorasan.png?v=2" x="150" y="8" width="540" height="660" preserveAspectRatio="xMidYMid meet"/>
-  <text x="430" y="22" text-anchor="middle" font-size="20" font-weight="bold" fill="#c81e2d">C</text>
-  <text x="138" y="360" text-anchor="middle" font-size="20" font-weight="bold" fill="#c81e2d">B</text>
-  <text x="420" y="688" text-anchor="middle" font-size="20" font-weight="bold" fill="#c81e2d">A</text>
   <text x="20" y="24" font-size="17" font-weight="bold" fill="#101c33">DN${r.dn} (${r.inch}) — CLASS ${$('cls').value}</text>`;
  }
  const L=r.A,H=r.C||r.B,HW=r.D||r.C||'';const fl=(FLANGE[$('cls').value]||[]).find(x=>x.dn===r.dn);
