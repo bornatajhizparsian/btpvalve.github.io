@@ -27,7 +27,7 @@ button{padding:9px 20px;border:0;border-radius:6px;background:#c81e2d;color:#fff
 .titleblock td{border:1px solid #111;padding:5px 10px}
 .tb-title{font-size:22px;font-weight:bold;text-align:center}
 .tb-co{font-size:19px;font-weight:bold;text-align:center;color:#101c33}
-.tb-co span{color:#c81e2d}
+.tb-co b{color:#c81e2d}.tb-company{display:flex;align-items:center;justify-content:center;gap:10px}.tb-company img{width:54px;height:48px;object-fit:contain;display:block}
 .small{font-size:11px;color:#444}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{width:297mm;height:210mm;margin:0;padding:0;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -52,7 +52,7 @@ button{padding:9px 20px;border:0;border-radius:6px;background:#c81e2d;color:#fff
 <div class="titleblock"><table>
 <tr><td colspan="4" class="small">DRAWING TITLE:</td></tr>
 <tr><td colspan="4" class="tb-title" id="tbTitle">GATE VALVE</td></tr>
-<tr><td colspan="2" class="tb-co">BORNA <span>TAJHIZ</span> PARSIAN</td><td colspan="2" style="text-align:center" id="tbSize">—</td></tr>
+<tr><td colspan="2" class="tb-co"><div class="tb-company"><img src="assets/img/logo-borna-transparent.png" alt="BORNA"><span>BORNA <b>TAJHIZ</b> PARSIAN</span></div></td><td colspan="2" style="text-align:center" id="tbSize">—</td></tr>
 <tr><td class="small">GENERAL TOLERANCE:<br>ISO 2768-m</td><td class="small">SCALE:<br>NTS</td><td class="small">SHEET:<br>1 / 1</td><td class="small">SIZE:<br>A4</td></tr>
 <tr><td class="small">DRAWN:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">CHECKED:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">DATE:<br><input style="border:0;width:90px" id="tbDate"></td><td class="small">DWG NO:<br><b id="tbNo">BTP-GV-001</b></td></tr>
 <tr><td colspan="4" class="small">REV: 0 &nbsp;•&nbsp; All dimensions in mm unless otherwise stated.</td></tr>
