@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>BORNA | نقشه</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#3a4152;color:#16233c}
+.bar{background:#101c33;color:#fff;padding:12px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:end;position:sticky;top:0;z-index:5}
+.bar h1{font-size:17px;margin:0 0 4px}.bar .sub{font-size:11px;color:#f2b8be}
+.f label{display:block;font-size:12px;margin-bottom:4px;color:#cdd8ee}
+select,input{padding:8px;border-radius:6px;border:1px solid #8899bb;font-size:14px;background:#fff}
+button{padding:9px 20px;border:0;border-radius:6px;background:#c81e2d;color:#fff;font-size:15px;cursor:pointer}
+.wrap{padding:18px;overflow:auto}
+.sheet{background:#fff;width:1500px;height:1060px;margin:auto;position:relative;box-shadow:0 6px 30px #0008}
+.frame{position:absolute;inset:26px;border:3px solid #111}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid #111}
+.zones{position:absolute;inset:26px;pointer-events:none;font-size:11px;color:#555}
+#draw{position:absolute;left:60px;top:40px;width:880px;height:700px}
+.notes{position:absolute;left:70px;bottom:250px;font-size:13px;line-height:1.9;direction:ltr;text-align:left}
+.dimtab{position:absolute;left:60px;bottom:42px;border-collapse:collapse;direction:ltr;font-size:13px}
+.dimtab th,.dimtab td{border:1.5px solid #111;padding:4px 12px;text-align:center}
+.parts{position:absolute;right:42px;top:42px;width:430px;border-collapse:collapse;direction:ltr;font-size:13px;background:#fff}
+.parts th,.parts td{border:1.5px solid #111;padding:3px 8px}
+.parts th{background:#e8edf5}
+.parts select{width:100%;padding:2px;font-size:12.5px;border:0;background:#fff8e1}
+.parts input{width:100%;padding:2px;font-size:12.5px;border:0;background:#e8f5e9;display:none}
+.titleblock{position:absolute;right:42px;bottom:42px;width:640px;border:2px solid #111;direction:ltr;font-size:13px;background:#fff}
+.titleblock table{width:100%;border-collapse:collapse}
+.titleblock td{border:1px solid #111;padding:5px 10px}
+.tb-title{font-size:22px;font-weight:bold;text-align:center}
+.tb-co{font-size:19px;font-weight:bold;text-align:center;color:#101c33}
+.tb-co span{color:#c81e2d}
+.small{font-size:11px;color:#444}
+@media print{body{background:#fff}.bar{display:none}.wrap{padding:0;overflow:visible}
+.sheet{box-shadow:none;width:100%;height:100vh}
+.parts select,.parts input{background:#fff;-webkit-appearance:none;appearance:none}
+@page{size:A3 landscape;margin:6mm}}
+</style></head><body>
+<div class="bar">
+<div><h1>ساخت برگه نقشه — برنا</h1><div class="sub"><a href="index.html" style="color:#f2b8be">صفحه اصلی</a> • <a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
+<div class="f"><label>۱) اسم شماتیک</label><select id="type">
+<option value="Gate">Gate Valve — گیت‌ولو</option><option value="Globe">Globe Valve — گلاب‌ولو</option><option value="Check">Check Valve — چک‌ولو</option></select></div>
+<div class="f"><label>۲) سایز</label><select id="size"></select></div>
+<div class="f"><label>۳) کلاس</label><select id="cls"></select></div>
+<div class="f"><label>شماره نقشه</label><input id="dwgno" value="BTP-GV-001" size="12"></div>
+<button onclick="window.print()">🖨 چاپ / PDF</button>
+</div>
+<div class="wrap"><div class="sheet"><div class="frame"></div>
+<svg id="draw" viewBox="0 0 880 700"></svg>
+<div class="notes" id="notes"></div>
+<table class="dimtab" id="dimtab"></table>
+<table class="parts" id="parts"></table>
+<div class="titleblock"><table>
+<tr><td colspan="4" class="small">DRAWING TITLE:</td></tr>
+<tr><td colspan="4" class="tb-title" id="tbTitle">GATE VALVE</td></tr>
+<tr><td colspan="2" class="tb-co">BORNA <span>TAJHIZ</span> PARSIAN</td><td colspan="2" style="text-align:center" id="tbSize">—</td></tr>
+<tr><td class="small">GENERAL TOLERANCE:<br>ISO 2768-m</td><td class="small">SCALE:<br>NTS</td><td class="small">SHEET:<br>1 / 1</td><td class="small">SIZE:<br>A3</td></tr>
+<tr><td class="small">DRAWN:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">CHECKED:<br><input style="border:0;width:90px" placeholder="—"></td><td class="small">DATE:<br><input style="border:0;width:90px" id="tbDate"></td><td class="small">DWG NO:<br><b id="tbNo">BTP-GV-001</b></td></tr>
+<tr><td colspan="4" class="small">REV: 0 &nbsp;•&nbsp; All dimensions in mm unless otherwise stated.</td></tr>
+</table></div>
+</div></div>
+<script>
+const DATA={"Gate": {"150": [{"dn": 50, "inch": "2\"", "A": "178", "B": "216", "C": "386", "D": "200", "W": "17"}, {"dn": 65, "inch": "21/2\"", "A": "190", "B": "241", "C": "435", "D": "200", "W": "27"}, {"dn": 80, "inch": "3\"", "A": "203", "B": "282.5", "C": "483", "D": "250", "W": "33"}, {"dn": 100, "inch": "4\"", "A": "229", "B": "305", "C": "587", "D": "250", "W": "48"}, {"dn": 125, "inch": "5\"", "A": "254", "B": "381", "C": "673", "D": "300", "W": "65"}, {"dn": 150, "inch": "6\"", "A": "267", "B": "403", "C": "767", "D": "300", "W": "78"}, {"dn": 200, "inch": "8\"", "A": "292", "B": "419", "C": "955", "D": "350", "W": "120"}, {"dn": 250, "inch": "10\"", "A": "330", "B": "457", "C": "1146", "D": "450", "W": "176"}, {"dn": 300, "inch": "12\"", "A": "356", "B": "502", "C": "1328", "D": "500", "W": "260"}, {"dn": 350, "inch": "14\"", "A": "381", "B": "572", "C": "1519", "D": "460 (*)", "W": "380 (*)"}, {"dn": 400, "inch": "16\"", "A": "406", "B": "610", "C": "1721", "D": "460 (*)", "W": "530 (*)"}, {"dn": 450, "inch": "18\"", "A": "432", "B": "660", "C": "1900", "D": "460 (*)", "W": "620 (*)"}, {"dn": 500, "inch": "20\"", "A": "457", "B": "711", "C": "2116", "D": "610 (*)", "W": "810 (*)"}, {"dn": 550, "inch": "22\"", "A": "483", "B": "762", "C": "2315", "D": "610 (*)", "W": "1050 (*)"}, {"dn": 600, "inch": "24\"", "A": "508", "B": "813", "C": "2480", "D": "610 (*)", "W": "1150 (*)"}, {"dn": 650, "inch": "26\"", "A": "559", "B": "-", "C": "2700", "D": "610 (*)", "W": "1380 (*)"}, {"dn": 700, "inch": "28\"", "A": "610", "B": "-", "C": "2975", "D": "610 (*)", "W": "1980 (*)"}, {"dn": 750, "inch": "30\"", "A": "610", "B": "-", "C": "3102", "D": "610 (*)", "W": "2200 (*)"}, {"dn": 900, "inch": "36\"", "A": "711", "B": "-", "C": "3668", "D": "710 (*)", "W": "2800 (*)"}], "300": [{"dn": 50, "inch": "2\"", "A": "216", "B": "417", "C": "200", "W": "24"}, {"dn": 65, "inch": "21/2\"", "A": "241", "B": "460", "C": "250", "W": "35"}, {"dn": 80, "inch": "3\"", "A": "282.5", "B": "526", "C": "250", "W": "49"}, {"dn": 100, "inch": "4\"", "A": "305", "B": "650", "C": "250", "W": "69"}, {"dn": 125, "inch": "5\"", "A": "381", "B": "694", "C": "300", "W": "92"}, {"dn": 150, "inch": "6\"", "A": "403", "B": "824", "C": "350", "W": "130"}, {"dn": 200, "inch": "8\"", "A": "419", "B": "987", "C": "450", "W": "208"}, {"dn": 250, "inch": "10\"", "A": "457", "B": "1192", "C": "500", "W": "333"}, {"dn": 300, "inch": "12\"", "A": "502", "B": "1431", "C": "560", "W": "536"}, {"dn": 350, "inch": "14\"", "A": "762", "B": "1559", "C": "460 (*)", "W": "699 (*)"}, {"dn": 400, "inch": "16\"", "A": "838", "B": "1758", "C": "460 (*)", "W": "1010 (*)"}, {"dn": 450, "inch": "18\"", "A": "914", "B": "1942", "C": "610 (*)", "W": "1205 (*)"}, {"dn": 500, "inch": "20\"", "A": "991", "B": "2145", "C": "610 (*)", "W": "1720 (*)"}, {"dn": 550, "inch": "22\"", "A": "1092", "B": "2340", "C": "610 (*)", "W": "1920 (*)"}, {"dn": 600, "inch": "24\"", "A": "1143", "B": "2526", "C": "610 (*)", "W": "2580 (*)"}], "600": [{"dn": 50, "inch": "2\"", "A": "292", "B": "427", "C": "250", "W": "33"}, {"dn": 65, "inch": "21/2\"", "A": "330", "B": "473", "C": "250", "W": "58"}, {"dn": 80, "inch": "3\"", "A": "356", "B": "538", "C": "300", "W": "63"}, {"dn": 100, "inch": "4\"", "A": "432", "B": "657", "C": "350", "W": "131"}, {"dn": 125, "inch": "5\"", "A": "508", "B": "770", "C": "400", "W": "182"}, {"dn": 150, "inch": "6\"", "A": "559", "B": "872", "C": "500", "W": "253"}, {"dn": 200, "inch": "8\"", "A": "660", "B": "1101", "C": "560", "W": "413"}, {"dn": 250, "inch": "10\"", "A": "787", "B": "1279", "C": "720", "W": "623"}, {"dn": 300, "inch": "12\"", "A": "838", "B": "1486", "C": "610 (*)", "W": "784 (*)"}, {"dn": 350, "inch": "14\"", "A": "889", "B": "1643", "C": "610 (*)", "W": "1288 (*)"}, {"dn": 400, "inch": "16\"", "A": "991", "B": "1798", "C": "610 (*)", "W": "1820 (*)"}, {"dn": 450, "inch": "18\"", "A": "1092", "B": "2101", "C": "610 (*)", "W": "2150 (*)"}, {"dn": 500, "inch": "20\"", "A": "1194", "B": "2259", "C": "710 (*)", "W": "2540 (*)"}, {"dn": 550, "inch": "22\"", "A": "1295", "B": "2405", "C": "760 (*)", "W": "2800 (*)"}, {"dn": 600, "inch": "24\"", "A": "1397", "B": "2545", "C": "760 (*)", "W": "3350 (*)"}], "900": [{"dn": 50, "inch": "2\"", "A": "368", "B": "547", "C": "300", "W": "90"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "700", "C": "350", "W": "110"}, {"dn": 80, "inch": "3\"", "A": "381", "B": "648", "C": "400", "W": "123"}, {"dn": 100, "inch": "4\"", "A": "457", "B": "729", "C": "450", "W": "148"}, {"dn": 125, "inch": "5\"", "A": "559", "B": "890", "C": "500", "W": "280"}, {"dn": 150, "inch": "6\"", "A": "610", "B": "1041", "C": "560", "W": "420"}, {"dn": 200, "inch": "8\"", "A": "737", "B": "1260", "C": "460 (*)", "W": "650 (*)"}, {"dn": 250, "inch": "10\"", "A": "838", "B": "1590", "C": "610 (*)", "W": "1160 (*)"}, {"dn": 300, "inch": "12\"", "A": "965", "B": "1795", "C": "610 (*)", "W": "1700 (*)"}, {"dn": 350, "inch": "14\"", "A": "1029", "B": "2025", "C": "760 (*)", "W": "2300 (*)"}, {"dn": 400, "inch": "16\"", "A": "1130", "B": "2170", "C": "760 (*)", "W": "2750 (*)"}, {"dn": 450, "inch": "18\"", "A": "1219", "B": "2345", "C": "760 (*)", "W": "3120 (*)"}, {"dn": 500, "inch": "20\"", "A": "1321", "B": "2610", "C": "760 (*)", "W": "3550 (*)"}], "1500": [{"dn": 50, "inch": "2\"", "A": "368", "B": "574", "C": "350", "W": "117"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "700", "C": "400", "W": "175"}, {"dn": 80, "inch": "3\"", "A": "470", "B": "806", "C": "450", "W": "240"}, {"dn": 100, "inch": "4\"", "A": "546", "B": "887", "C": "560", "W": "337"}, {"dn": 125, "inch": "5\"", "A": "673", "B": "995", "C": "560", "W": "485"}, {"dn": 150, "inch": "6\"", "A": "705", "B": "1079", "C": "305 (*)", "W": "680"}, {"dn": 200, "inch": "8\"", "A": "832", "B": "1370", "C": "610 (*)", "W": "1228 (*)"}, {"dn": 250, "inch": "10\"", "A": "991", "B": "1520", "C": "760 (*)", "W": "2218 (*)"}, {"dn": 300, "inch": "12\"", "A": "1130", "B": "1651", "C": "760 (*)", "W": "3260 (*)"}, {"dn": 350, "inch": "14\"", "A": "1257", "B": "1825", "C": "760 (*)", "W": "3990 (*)"}, {"dn": 400, "inch": "16\"", "A": "1384", "B": "1995", "C": "760 (*)", "W": "5420 (*)"}], "2500": [{"dn": 50, "inch": "2\"", "A": "451", "B": "595", "C": "400", "W": "155"}, {"dn": 65, "inch": "21/2\"", "A": "508", "B": "675", "C": "450", "W": "215"}, {"dn": 80, "inch": "3\"", "A": "578", "B": "750", "C": "560", "W": "285"}, {"dn": 100, "inch": "4\"", "A": "673", "B": "805", "C": "610", "W": "405"}, {"dn": 125, "inch": "5\"", "A": "794", "B": "1010", "C": "610", "W": "715"}, {"dn": 150, "inch": "6\"", "A": "914", "B": "1200", "C": "460 (*)", "W": "1050 (*)"}, {"dn": 200, "inch": "8\"", "A": "1022", "B": "1346", "C": "610 (*)", "W": "1700 (*)"}, {"dn": 250, "inch": "10\"", "A": "1270", "B": "1500", "C": "760 (*)", "W": "2950 (*)"}, {"dn": 300, "inch": "12\"", "A": "1422", "B": "1700", "C": "760 (*)", "W": "4120 (*)"}, {"dn": 350, "inch": "14\"", "A": "1575", "B": "1950", "C": "760 (*)", "W": "5790 (*)"}]}, "Globe": {"150": [{"dn": 50, "inch": "2\"", "A": "203", "B": "341", "C": "200", "W": "22"}, {"dn": 65, "inch": "21/2\"", "A": "216", "B": "367", "C": "250", "W": "29"}, {"dn": 80, "inch": "3\"", "A": "241", "B": "375", "C": "250", "W": "40"}, {"dn": 100, "inch": "4\"", "A": "292", "B": "483", "C": "300", "W": "64"}, {"dn": 125, "inch": "5\"", "A": "356", "B": "537", "C": "300", "W": "77"}, {"dn": 150, "inch": "6\"", "A": "406", "B": "517", "C": "350", "W": "105"}, {"dn": 200, "inch": "8\"", "A": "495", "B": "590", "C": "400", "W": "154"}, {"dn": 250, "inch": "10\"", "A": "622", "B": "754", "C": "450", "W": "288"}, {"dn": 300, "inch": "12\"", "A": "698", "B": "941", "C": "640", "W": "507"}, {"dn": 350, "inch": "14\"", "A": "787", "B": "1085", "C": "640", "W": "520"}, {"dn": 400, "inch": "16\"", "A": "914", "B": "1250", "C": "460 (*)", "W": "810 (*)"}], "300": [{"dn": 50, "inch": "2\"", "A": "267", "B": "349", "C": "200", "W": "31"}, {"dn": 65, "inch": "21/2\"", "A": "292", "B": "376", "C": "250", "W": "43"}, {"dn": 80, "inch": "3\"", "A": "318", "B": "430", "C": "250", "W": "57"}, {"dn": 100, "inch": "4\"", "A": "356", "B": "486", "C": "350", "W": "86"}, {"dn": 125, "inch": "5\"", "A": "400", "B": "560", "C": "400", "W": "130"}, {"dn": 150, "inch": "6\"", "A": "444", "B": "618", "C": "450", "W": "168"}, {"dn": 200, "inch": "8\"", "A": "559", "B": "937", "C": "560", "W": "280"}, {"dn": 250, "inch": "10\"", "A": "622", "B": "949", "C": "640", "W": "385"}, {"dn": 300, "inch": "12\"", "A": "711", "B": "995", "C": "460 (*)", "W": "671 (*)"}], "600": [{"dn": 50, "inch": "2\"", "A": "292", "B": "425", "C": "250", "W": "35"}, {"dn": 65, "inch": "21/2\"", "A": "330", "B": "502", "C": "300", "W": "48"}, {"dn": 80, "inch": "3\"", "A": "356", "B": "521", "C": "350", "W": "73"}, {"dn": 100, "inch": "4\"", "A": "432", "B": "620", "C": "450", "W": "117"}, {"dn": 125, "inch": "5\"", "A": "508", "B": "756", "C": "500", "W": "245"}, {"dn": 150, "inch": "6\"", "A": "559", "B": "886", "C": "560", "W": "327"}, {"dn": 200, "inch": "8\"", "A": "660", "B": "932", "C": "460 (*)", "W": "482 (*)"}, {"dn": 250, "inch": "10\"", "A": "787", "B": "1040", "C": "610 (*)", "W": "700 (*)"}, {"dn": 300, "inch": "12\"", "A": "838", "B": "1280", "C": "760 (*)", "W": "900 (*)"}], "900": [{"dn": 50, "inch": "2\"", "A": "368", "B": "478", "C": "350", "W": "105"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "550", "C": "350", "W": "120"}, {"dn": 80, "inch": "3\"", "A": "381", "B": "614", "C": "450", "W": "131"}, {"dn": 100, "inch": "4\"", "A": "457", "B": "789", "C": "560", "W": "218"}, {"dn": 125, "inch": "5\"", "A": "559", "B": "825", "C": "560", "W": "235"}, {"dn": 150, "inch": "6\"", "A": "610", "B": "886", "C": "460 (*)", "W": "452 (*)"}, {"dn": 200, "inch": "8\"", "A": "737", "B": "932", "C": "610 (*)", "W": "710 (*)"}], "1500": [{"dn": 50, "inch": "2\"", "A": "368", "B": "592", "C": "350", "W": "112"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "605", "C": "450", "W": "175"}, {"dn": 80, "inch": "3\"", "A": "470", "B": "692", "C": "450", "W": "228"}, {"dn": 100, "inch": "4\"", "A": "546", "B": "907", "C": "460 (*)", "W": "336 (*)"}, {"dn": 125, "inch": "5\"", "A": "673", "B": "965", "C": "560 (*)", "W": "585 (*)"}, {"dn": 150, "inch": "6\"", "A": "705", "B": "1015", "C": "610 (*)", "W": "822 (*)"}, {"dn": 200, "inch": "8\"", "A": "832", "B": "1145", "C": "610 (*)", "W": "960 (*)"}], "2500": [{"dn": 50, "inch": "2\"", "A": "451", "B": "635", "C": "350", "W": "135"}, {"dn": 65, "inch": "21/2\"", "A": "508", "B": "690", "C": "450", "W": "270"}, {"dn": 80, "inch": "3\"", "A": "578", "B": "745", "C": "460", "W": "335"}, {"dn": 100, "inch": "4\"", "A": "673", "B": "975", "C": "560 (*)", "W": "510 (*)"}, {"dn": 125, "inch": "5\"", "A": "794", "B": "1025", "C": "610 (*)", "W": "730 (*)"}, {"dn": 150, "inch": "6\"", "A": "914", "B": "1105", "C": "610 (*)", "W": "995 (*)"}, {"dn": 200, "inch": "8\"", "A": "1022", "B": "1225", "C": "610 (*)", "W": "1185 (*)"}]}, "Check": {"150": [{"dn": 50, "inch": "2\"", "A": "203", "B": "135", "W": "17"}, {"dn": 65, "inch": "21/2\"", "A": "216", "B": "155", "W": "21"}, {"dn": 80, "inch": "3\"", "A": "241", "B": "168", "W": "29"}, {"dn": 100, "inch": "4\"", "A": "292", "B": "235", "W": "42"}, {"dn": 125, "inch": "5\"", "A": "330", "B": "249", "W": "59"}, {"dn": 150, "inch": "6\"", "A": "356", "B": "277", "W": "68"}, {"dn": 200, "inch": "8\"", "A": "495", "B": "339", "W": "118"}, {"dn": 250, "inch": "10\"", "A": "622", "B": "398", "W": "197"}, {"dn": 300, "inch": "12\"", "A": "698", "B": "525", "W": "302"}, {"dn": 350, "inch": "14\"", "A": "787", "B": "553", "W": "372"}, {"dn": 400, "inch": "16\"", "A": "914", "B": "584", "W": "570"}, {"dn": 450, "inch": "18\"", "A": "978", "B": "668", "W": "665"}, {"dn": 500, "inch": "20\"", "A": "978", "B": "712", "W": "900"}, {"dn": 550, "inch": "22\"", "A": "1067", "B": "725", "W": "1100"}, {"dn": 600, "inch": "24\"", "A": "1295", "B": "740", "W": "1359"}, {"dn": 650, "inch": "26\"", "A": "1295", "B": "780", "W": "1850"}, {"dn": 700, "inch": "28\"", "A": "1448", "B": "810", "W": "2000"}, {"dn": 750, "inch": "30\"", "A": "1524", "B": "1050", "W": "2400"}, {"dn": 900, "inch": "36\"", "A": "1956", "B": "1390", "W": "3380"}], "300": [{"dn": 50, "inch": "2\"", "A": "267", "B": "158", "W": "21"}, {"dn": 65, "inch": "21/2\"", "A": "292", "B": "167", "W": "35"}, {"dn": 80, "inch": "3\"", "A": "318", "B": "188", "W": "43"}, {"dn": 100, "inch": "4\"", "A": "356", "B": "259", "W": "60"}, {"dn": 125, "inch": "5\"", "A": "400", "B": "281", "W": "85"}, {"dn": 150, "inch": "6\"", "A": "444", "B": "319", "W": "131"}, {"dn": 200, "inch": "8\"", "A": "533", "B": "401", "W": "213"}, {"dn": 250, "inch": "10\"", "A": "622", "B": "483", "W": "384"}, {"dn": 300, "inch": "12\"", "A": "711", "B": "555", "W": "449"}, {"dn": 350, "inch": "14\"", "A": "838", "B": "585", "W": "680"}, {"dn": 400, "inch": "16\"", "A": "864", "B": "615", "W": "840"}, {"dn": 450, "inch": "18\"", "A": "978", "B": "643", "W": "1025"}, {"dn": 500, "inch": "20\"", "A": "1016", "B": "681", "W": "1180"}], "600": [{"dn": 50, "inch": "2\"", "A": "292", "B": "197", "W": "26"}, {"dn": 65, "inch": "21/2\"", "A": "330", "B": "207", "W": "45"}, {"dn": 80, "inch": "3\"", "A": "356", "B": "231", "W": "68"}, {"dn": 100, "inch": "4\"", "A": "432", "B": "281", "W": "90"}, {"dn": 125, "inch": "5\"", "A": "508", "B": "319", "W": "140"}, {"dn": 150, "inch": "6\"", "A": "559", "B": "362", "W": "200"}, {"dn": 200, "inch": "8\"", "A": "660", "B": "437", "W": "360"}, {"dn": 250, "inch": "10\"", "A": "787", "B": "490", "W": "673"}, {"dn": 300, "inch": "12\"", "A": "838", "B": "528", "W": "875"}, {"dn": 350, "inch": "14\"", "A": "889", "B": "572", "W": "944"}, {"dn": 400, "inch": "16\"", "A": "991", "B": "660", "W": "1220"}], "900": [{"dn": 50, "inch": "2\"", "A": "368", "B": "240", "W": "76"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "250", "W": "86"}, {"dn": 80, "inch": "3\"", "A": "381", "B": "260", "W": "98"}, {"dn": 100, "inch": "4\"", "A": "457", "B": "320", "W": "145"}, {"dn": 125, "inch": "5\"", "A": "559", "B": "350", "W": "175"}, {"dn": 150, "inch": "6\"", "A": "610", "B": "382", "W": "259"}, {"dn": 200, "inch": "8\"", "A": "737", "B": "530", "W": "565"}], "1500": [{"dn": 50, "inch": "2\"", "A": "368", "B": "265", "W": "76"}, {"dn": 65, "inch": "21/2\"", "A": "419", "B": "275", "W": "93"}, {"dn": 80, "inch": "3\"", "A": "470", "B": "290", "W": "140"}, {"dn": 100, "inch": "4\"", "A": "546", "B": "385", "W": "232"}, {"dn": 125, "inch": "5\"", "A": "673", "B": "430", "W": "362"}, {"dn": 150, "inch": "6\"", "A": "705", "B": "470", "W": "490"}, {"dn": 200, "inch": "8\"", "A": "832", "B": "625", "W": "990"}], "2500": [{"dn": 50, "inch": "2\"", "A": "451", "B": "315", "W": "100"}, {"dn": 65, "inch": "21/2\"", "A": "508", "B": "345", "W": "185"}, {"dn": 80, "inch": "3\"", "A": "578", "B": "380", "W": "225"}, {"dn": 100, "inch": "4\"", "A": "673", "B": "410", "W": "370"}, {"dn": 125, "inch": "5\"", "A": "794", "B": "495", "W": "595"}, {"dn": 150, "inch": "6\"", "A": "914", "B": "560", "W": "805"}, {"dn": 200, "inch": "8\"", "A": "1022", "B": "695", "W": "1320"}]}};
+const MATS=["ASTM A216 GR WCB","ASTM A216 GR WCC","ASTM A351 CF8","ASTM A351 CF8M","ASTM A351 CF3M","304","316","13%CR","ASTM A193 B7","ASTM A194 2H","ASTM A439 GR D2C","PTFE","Graphite","Spiral Wound","Malleable Iron","Carbon Steel","Stellite (Co-Cr A)","Monel","Duplex","—"];
+const PARTS={
+Gate:["BODY","BONNET","DISC / WEDGE","SEAT RING","STEM","BACK SEAT BUSH","PACKING","GLAND","GLAND FLANGE","STEM NUT","HANDWHEEL","HANDWHEEL NUT","STUD","STUD NUT","GASKET"],
+Globe:["BODY","BONNET","DISC","SEAT RING","STEM","BACK SEAT BUSH","PACKING","GLAND","GLAND FLANGE","STEM NUT","HANDWHEEL","HANDWHEEL NUT","STUD","STUD NUT","GASKET"],
+Check:["BODY","COVER","DISC","SEAT RING","HINGE PIN","HINGE","STUD","STUD NUT","GASKET","EYE BOLT"]};
+const STD={Gate:"API 600 / ASME B16.34",Globe:"BS 1873 / ASME B16.34",Check:"API 6D / BS 1868"};
+const $=id=>document.getElementById(id);
+function fillCls(){const t=$('type').value;$('cls').innerHTML=Object.keys(DATA[t]).map(c=>`<option value="${c}">Class ${c}</option>`).join('');fillSize()}
+function fillSize(){const t=$('type').value,c=$('cls').value,cur=$('size').value;
+ $('size').innerHTML=DATA[t][c].map((r,i)=>`<option value="${i}">DN${r.dn} (${r.inch})</option>`).join('');
+ const keep=DATA[t][c].findIndex(r=>'DN'+r.dn===cur); if(keep>=0)$('size').value=keep; render()}
+function dim(x1,y1,x2,y2,label,vert){const a=vert?`M${x1},${y1} l-5,12 h10 z M${x2},${y2} l-5,-12 h10 z`:`M${x1},${y1} l12,-5 v10 z M${x2},${y2} l-12,-5 v10 z`;
+ const mx=(x1+x2)/2,my=(y1+y2)/2;
+ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c81e2d" stroke-width="1.6"/><path d="${a}" fill="#c81e2d"/>
+ <text x="${vert?mx+52:mx}" y="${my-8}" text-anchor="middle" font-size="21" font-weight="bold" fill="#c81e2d">${label}</text>`}
+function svg(t,r){
+ const L=r.A,H=r.C||r.B,HW=r.D||r.C||'';
+ let body='',top='';
+ const flange=(x)=>`<rect x="${x}" y="380" width="34" height="220" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>
+  ${[410,455,525,570].map(y=>`<circle cx="${x+17}" cy="${y}" r="9" fill="#fff" stroke="#111" stroke-width="2"/>`).join('')}`;
+ if(t==='Check'){
+  body=`${flange(180)}${flange(666)}
+  <path d="M214,410 L330,360 L550,360 L666,410 L666,570 L550,620 L330,620 L214,570 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/>
+  <ellipse cx="440" cy="360" rx="120" ry="34" fill="#dfe7f2" stroke="#111" stroke-width="3"/>
+  <line x1="380" y1="430" x2="500" y2="570" stroke="#111" stroke-width="7"/>
+  <circle cx="380" cy="430" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
+  <path d="M300,490 h90 M490,490 h90" stroke="#111" stroke-width="2" stroke-dasharray="8 6"/>`;
+ }else{
+  const disc=t==='Gate'?`<path d="M405,420 L475,420 L455,590 L425,590 Z" fill="#c9d6ea" stroke="#111" stroke-width="2.5"/>`
+   :`<path d="M385,520 h110 l-18,55 h-74 Z" fill="#c9d6ea" stroke="#111" stroke-width="2.5"/><path d="M300,545 q70,-55 140,0 q70,55 140,0" fill="none" stroke="#111" stroke-width="2.5"/>`;
+  body=`${flange(180)}${flange(666)}
+  <path d="M214,415 L345,380 L535,380 L666,415 L666,565 L535,600 L345,600 L214,565 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/>
+  ${disc}
+  <path d="M370,380 L385,255 L495,255 L510,380" fill="#eef2f8" stroke="#111" stroke-width="3"/>
+  <rect x="360" y="368" width="160" height="24" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>
+  <path d="M400,255 L412,165 L468,165 L480,255" fill="none" stroke="#111" stroke-width="3"/>
+  <rect x="398" y="240" width="84" height="20" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>
+  <line x1="440" y1="590" x2="440" y2="105" stroke="#111" stroke-width="5"/>
+  <ellipse cx="440" cy="105" rx="150" ry="26" fill="none" stroke="#111" stroke-width="5"/>
+  <line x1="290" y1="105" x2="590" y2="105" stroke="#111" stroke-width="3"/>
+  <circle cx="440" cy="105" r="13" fill="#fff" stroke="#111" stroke-width="3"/>`;
+ }
+ const topY=t==='Check'?326:79, botY=620;
+ return `<text x="440" y="26" text-anchor="middle" font-size="24" font-weight="bold" fill="#101c33">${t.toUpperCase()} VALVE — DN${r.dn} (${r.inch}) — CLASS ${$('cls').value}</text>
+ ${body}
+ <line x1="180" y1="645" x2="180" y2="680" stroke="#888" stroke-dasharray="5 4"/><line x1="700" y1="645" x2="700" y2="680" stroke="#888" stroke-dasharray="5 4"/>
+ ${dim(180,668,700,668,'L = '+L)}
+ <line x1="735" y1="${topY}" x2="775" y2="${topY}" stroke="#888" stroke-dasharray="5 4"/><line x1="735" y1="${botY}" x2="775" y2="${botY}" stroke="#888" stroke-dasharray="5 4"/>
+ ${dim(762,topY,762,botY,'H = '+H,true)}
+ ${HW&&t!=='Check'?dim(290,68,590,68,'ØD = '+HW):''}
+ <line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`}
+function render(){
+ const t=$('type').value,c=$('cls').value,r=DATA[t][c][+$('size').value||0];
+ $('draw').innerHTML=svg(t,r);
+ $('tbTitle').textContent=t.toUpperCase()+' VALVE';
+ $('tbSize').innerHTML=`DN${r.dn} (${r.inch})<br>CLASS ${c}`;
+ $('tbNo').textContent=$('dwgno').value;
+ $('notes').innerHTML=`1. Special versions on request.<br>2. Other forms of flange sealing surfaces on request.<br>3. DESIGN STANDARD: ${STD[t]}<br>4. FLANGE DIMENSION: ASME B16.5<br>5. FACE TO FACE DIMENSION: ASME B16.10`;
+ const cols=t==='Check'?[['SIZE',r.inch],['DN',r.dn],['L',r.A],['H',r.B],['WEIGHT (kg)',r.W]]
+  :[['SIZE',r.inch],['DN',r.dn],['L',r.A],['H',r.C||r.B],['ØD',(r.D||r.C||'—')],['WEIGHT (kg)',r.W]];
+ $('dimtab').innerHTML='<tr>'+cols.map(x=>`<th>${x[0]}</th>`).join('')+'</tr><tr>'+cols.map(x=>`<td>${x[1]}</td>`).join('')+'</tr>';
+ const old={};document.querySelectorAll('#parts select').forEach(s=>old[s.dataset.part]=s.value);
+ const oldC={};document.querySelectorAll('#parts input').forEach(s=>oldC[s.dataset.part]=s.value);
+ $('parts').innerHTML='<tr><th style="width:44px">NO.</th><th>NAME</th><th style="width:185px">MATERIAL</th></tr>'+
+  PARTS[t].slice().reverse().map((p,i,arr)=>{const no=arr.length-i;const v=old[p]||'—';
+   return `<tr><td>${no}</td><td>${p}</td><td><select data-part="${p}" onchange="matCh(this)">
+   ${MATS.map(m=>`<option ${m===v?'selected':''}>${m}</option>`).join('')}<option value="__custom" ${v==='__custom'?'selected':''}>✎ تایپی…</option></select>
+   <input data-part="${p}" placeholder="متریال را بنویسید" value="${oldC[p]||''}" style="display:${v==='__custom'?'block':'none'}"></td></tr>`}).join('');
+}
+function matCh(s){s.nextElementSibling.style.display=s.value==='__custom'?'block':'none'}
+$('type').onchange=fillCls;$('cls').onchange=fillSize;$('size').onchange=render;$('dwgno').oninput=render;
+$('tbDate').value=new Date().toISOString().slice(0,10);
+fillCls();$('size').value=5;render();
+</script></body></html>
