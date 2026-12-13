@@ -83,32 +83,51 @@ function draw(){const s=$('sys').value,r=DATA[s][$('press').value][$('size').val
 $('title').textContent=(s=='EN'?'EN 1092-1 PN'+$('press').value:'ASME B16.5 Class '+$('press').value)+' — '+sizeLabel(r);
 const rows=[['سایز',sizeLabel(r)],['قطر خارجی فلنج D',r.D],['دایره پیچ K / BCD',r.K],['قطر سطح آب‌بندی RF',r.rf],['ارتفاع RF',r.f],['ضخامت فلنج',r.t],['تعداد سوراخ',r.n],['قطر سوراخ',r.hole],['پیچ',r.bolt+' × '+r.n]];if(r.pipe)rows.push(['قطر خارجی لوله',r.pipe]);
 $('tbl').innerHTML=rows.map(x=>`<tr style="border-bottom:1px solid #ddd"><td>${x[0]}</td><td dir="ltr" style="text-align:left"><b>${x[1]}</b></td></tr>`).join('');
-let holes='';for(let i=0;i<r.n;i++){const a=2*Math.PI*i/r.n-Math.PI/2;holes+=`<circle cx="${200+130*Math.cos(a)}" cy="${205+130*Math.sin(a)}" r="${Math.max(5,150*r.hole/r.D)}" fill="#fff" stroke="#14213d" stroke-width="2"/>`;}
-const bore=t=='blind'?0:150*(r.pipe||r.rf*0.8)/r.D, rfR=150*r.rf/r.D;
-const dim=(x1,y1,x2,y2,label,tx,ty,c='#c81e2d')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="15" font-weight="bold" fill="${c}">${label}</text>`;
-const ext=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8aa0bd" stroke-dasharray="3 3"/>`;
-// side view geometry: flange face at x=560, thickness scaled, height = D scaled to 330
-const H=330, top=40, bot=top+H, sc=H/r.D, tw=Math.max(16,r.t*sc*2.2), fx=560, rfH=r.rf*sc, rfW=Math.max(5,r.f*sc*2.2), kH=r.K*sc, pipeD=(r.pipe||r.dn)*sc, hubBase=Math.min(H*0.92,rfH*1.25);
-let profile='';
-if(t=='wn'){const hubLen=110;profile=`<path d="M${fx} ${top} L${fx+tw} ${top} L${fx+tw} ${205-hubBase/2} L${fx+tw+hubLen} ${205-pipeD/2} L${fx+tw+hubLen} ${205+pipeD/2} L${fx+tw} ${205+hubBase/2} L${fx+tw} ${bot} L${fx} ${bot} Z" fill="#dbe5f2" stroke="#14213d" stroke-width="2.5"/><line x1="${fx+tw+hubLen}" y1="${205-pipeD/2}" x2="${fx+tw+hubLen+14}" y2="${205-pipeD/2+10}" stroke="#c81e2d" stroke-width="3"/><text x="${fx+tw+55}" y="${bot+28}" text-anchor="middle" font-size="15">Weld Neck — جوشی گردن‌دار</text>`;}
-else if(t=='so'){profile=`<path d="M${fx} ${top} L${fx+tw} ${top} L${fx+tw} ${205-hubBase/2} L${fx+tw+70} ${205-hubBase/2} L${fx+tw+70} ${205+hubBase/2} L${fx+tw} ${205+hubBase/2} L${fx+tw} ${bot} L${fx} ${bot} Z" fill="#dbe5f2" stroke="#14213d" stroke-width="2.5"/><text x="${fx+60}" y="${bot+28}" text-anchor="middle" font-size="15">Slip-On — اسلیپ‌آن</text>`;}
-else if(t=='blind'){profile=`<rect x="${fx}" y="${top}" width="${tw}" height="${H}" fill="#dbe5f2" stroke="#14213d" stroke-width="2.5"/><text x="${fx+40}" y="${bot+28}" text-anchor="middle" font-size="15">Blind — کور</text>`;}
-else{profile=`<rect x="${fx}" y="${top}" width="${tw}" height="${H}" fill="#dbe5f2" stroke="#14213d" stroke-width="2.5"/><text x="${fx+40}" y="${bot+28}" text-anchor="middle" font-size="15">Plate — صفحه‌ای</text>`;}
-const boreSide=t=='blind'?'':`<rect x="${fx-rfW}" y="${205-pipeD/2+6}" width="${tw+rfW+ (t=='wn'?110:t=='so'?70:0)}" height="${pipeD-12}" fill="#fff" stroke="#14213d" stroke-width="1.5"/>`;
-const holeSide=[205-kH/2,205+kH/2].map(y=>`<line x1="${fx-4}" y1="${y}" x2="${fx+tw+4}" y2="${y}" stroke="#14213d" stroke-dasharray="5 4" stroke-width="2"/>`).join('');
-$('drawing').innerHTML=`<svg viewBox="0 0 800 450" style="width:100%" dir="ltr"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c81e2d"/></marker></defs>
-<text x="200" y="22" text-anchor="middle" font-size="16" font-weight="bold">نمای روبرو</text>
-<circle cx="200" cy="205" r="165" fill="#dbe5f2" stroke="#14213d" stroke-width="3"/><circle cx="200" cy="205" r="130" fill="none" stroke="#c81e2d" stroke-dasharray="6 5"/><circle cx="200" cy="205" r="${rfR}" fill="#eef3fa" stroke="#14213d" stroke-width="2"/>${bore?`<circle cx="200" cy="205" r="${bore}" fill="#fff" stroke="#14213d" stroke-width="2"/>`:''}${holes}
-${ext(35,205,35,392)}${ext(365,205,365,392)}${dim(35,392,365,392,'ØD '+r.D,200,414)}
-${dim(70,205,330,205,'ØK '+r.K,200,196)}
-<line x1="${200+130*Math.cos(-0.6)}" y1="${205+130*Math.sin(-0.6)}" x2="392" y2="92" stroke="#14213d"/><text x="396" y="88" font-size="14">${r.n}×Ø${r.hole}</text>
-<line x1="${200+rfR*0.7}" y1="${205+rfR*0.7}" x2="392" y2="330" stroke="#14213d"/><text x="396" y="334" font-size="14">RF Ø${r.rf}</text>
-<text x="635" y="22" text-anchor="middle" font-size="16" font-weight="bold">نمای کنار</text>
-${profile}${boreSide}<rect x="${fx-rfW}" y="${205-rfH/2}" width="${rfW}" height="${rfH}" fill="#eef3fa" stroke="#14213d" stroke-width="2"/>${holeSide}
-${ext(fx,top,520,top)}${ext(fx,bot,520,bot)}${dim(520,top,520,bot,'ØD '+r.D,500,205)}
-${dim(fx,bot+16,fx+tw,bot+16,'t '+r.t,fx+tw/2,bot+38)}
-${dim(fx-rfW,205-rfH/2-14,fx,205-rfH/2-14,'f '+r.f,fx-rfW/2,205-rfH/2-22)}
-${r.pipe?dim(760,205-pipeD/2,760,205+pipeD/2,'Ø'+r.pipe,760,205-pipeD/2-10):''}
+const kR=150*r.K/r.D, rfR=150*r.rf/r.D;
+let holes='';for(let i=0;i<r.n;i++){const a=2*Math.PI*i/r.n-Math.PI/2;holes+=`<circle cx="${210+kR*Math.cos(a)}" cy="${200+kR*Math.sin(a)}" r="${Math.min(13,Math.max(4.5,150*r.hole/r.D))}" fill="#fff" stroke="#14213d" stroke-width="2"/>`;}
+const bore=t=='blind'?0:150*(r.pipe||r.rf*0.8)/r.D;
+const RED='#c81e2d',NAVY='#14213d';
+const lbl=(x,y,text,anchor='middle',color=RED,size=15)=>{const w=text.length*size*0.62+12;const bx=anchor=='middle'?x-w/2:anchor=='end'?x-w:x;return `<rect x="${bx}" y="${y-size-3}" width="${w}" height="${size+9}" rx="4" fill="#f4f7fb" opacity="0.92"/><text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="bold" fill="${color}">${text}</text>`;};
+// dimension line with arrows inside both ends, label centred above (or rotated)
+const dim=(x1,y1,x2,y2,label,vertical=false)=>{
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  const line=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${RED}" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>`;
+  return line+(vertical?`<g transform="rotate(-90 ${mx-14} ${my})">${lbl(mx-14,my+5,label)}</g>`:lbl(mx,my-8,label));
+};
+// small dimension: arrows outside pointing in, label below/above centre
+const dimSmall=(x1,y,x2,label,labelY)=>{
+  return `<line x1="${x1-30}" y1="${y}" x2="${x1-1}" y2="${y}" stroke="${RED}" stroke-width="1.6" marker-end="url(#arr)"/><line x1="${x2+30}" y1="${y}" x2="${x2+1}" y2="${y}" stroke="${RED}" stroke-width="1.6" marker-end="url(#arr)"/>`+lbl((x1+x2)/2,labelY,label);
+};
+const ext=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8aa0bd" stroke-width="1" stroke-dasharray="4 3"/>`;
+// leader: dot on feature, elbow line, label at end
+const leader=(x1,y1,x2,y2,label,anchor)=>{
+  return `<circle cx="${x1}" cy="${y1}" r="3" fill="${NAVY}"/><polyline points="${x1},${y1} ${x2},${y2} ${x2+(anchor=='start'?26:-26)},${y2}" fill="none" stroke="${NAVY}" stroke-width="1.4"/>`+lbl(x2+(anchor=='start'?30:-30),y2+5,label,anchor,NAVY,14);
+};
+// side view geometry
+const H=300,top=50,bot=top+H,sc=H/r.D,tw=Math.min(56,Math.max(18,r.t*sc*2.2)),fx=615,rfH=r.rf*sc,rfW=Math.max(5,r.f*sc*2.2),kH=r.K*sc,pipeD=(r.pipe||r.dn)*sc,hubBase=Math.min(H*0.92,rfH*1.25),hubLen=t=='wn'?105:t=='so'?70:0;
+let profile='',caption='';
+if(t=='wn'){profile=`<path d="M${fx} ${top} L${fx+tw} ${top} L${fx+tw} ${200-hubBase/2} L${fx+tw+hubLen} ${200-pipeD/2} L${fx+tw+hubLen} ${200+pipeD/2} L${fx+tw} ${200+hubBase/2} L${fx+tw} ${bot} L${fx} ${bot} Z" fill="#dbe5f2" stroke="${NAVY}" stroke-width="2.5"/><line x1="${fx+tw+hubLen}" y1="${200-pipeD/2}" x2="${fx+tw+hubLen+13}" y2="${200-pipeD/2+9}" stroke="${RED}" stroke-width="3"/>`;caption='Weld Neck — جوشی گردن‌دار';}
+else if(t=='so'){profile=`<path d="M${fx} ${top} L${fx+tw} ${top} L${fx+tw} ${200-hubBase/2} L${fx+tw+hubLen} ${200-hubBase/2} L${fx+tw+hubLen} ${200+hubBase/2} L${fx+tw} ${200+hubBase/2} L${fx+tw} ${bot} L${fx} ${bot} Z" fill="#dbe5f2" stroke="${NAVY}" stroke-width="2.5"/>`;caption='Slip-On — اسلیپ‌آن';}
+else{profile=`<rect x="${fx}" y="${top}" width="${tw}" height="${H}" fill="#dbe5f2" stroke="${NAVY}" stroke-width="2.5"/>`;caption=t=='blind'?'Blind — کور':'Plate — صفحه‌ای';}
+const boreSide=t=='blind'?'':`<rect x="${fx-rfW}" y="${200-pipeD/2+6}" width="${tw+rfW+hubLen}" height="${Math.max(8,pipeD-12)}" fill="#fff" stroke="${NAVY}" stroke-width="1.5"/>`;
+const holeSide=[200-kH/2,200+kH/2].map(y=>`<line x1="${fx-3}" y1="${y}" x2="${fx+tw+3}" y2="${y}" stroke="${NAVY}" stroke-dasharray="5 4" stroke-width="2"/>`).join('');
+const holeA=-Math.PI/3, rfA=Math.PI/4, kA=-3*Math.PI/4;
+const pipeDim=(r.pipe&&t!='blind')?`${ext(fx+tw+hubLen,200-pipeD/2,858,200-pipeD/2)}${ext(fx+tw+hubLen,200+pipeD/2,858,200+pipeD/2)}${pipeD>=64?dim(848,200-pipeD/2,848,200+pipeD/2,'Ø'+r.pipe,true):`<line x1="848" y1="${200-pipeD/2-30}" x2="848" y2="${200-pipeD/2-1}" stroke="${RED}" stroke-width="1.6" marker-end="url(#arr)"/><line x1="848" y1="${200+pipeD/2+30}" x2="848" y2="${200+pipeD/2+1}" stroke="${RED}" stroke-width="1.6" marker-end="url(#arr)"/><g transform="rotate(-90 868 200)">${lbl(868,205,'Ø'+r.pipe)}</g>`}`:'';
+$('drawing').innerHTML=`<svg viewBox="0 0 920 500" style="width:100%" dir="ltr"><defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" refX="9.5" refY="4" orient="auto-start-reverse"><path d="M0 0.6 L11 4 L0 7.4 Z" fill="${RED}"/></marker></defs>
+<text x="210" y="26" text-anchor="middle" font-size="16" font-weight="bold">نمای روبرو</text>
+<line x1="42" y1="200" x2="378" y2="200" stroke="#8aa0bd" stroke-dasharray="10 4 2 4"/><line x1="210" y1="32" x2="210" y2="368" stroke="#8aa0bd" stroke-dasharray="10 4 2 4"/>
+<circle cx="210" cy="200" r="150" fill="#dbe5f2" stroke="${NAVY}" stroke-width="3"/><circle cx="210" cy="200" r="${kR}" fill="none" stroke="${RED}" stroke-dasharray="7 5" stroke-width="1.4"/><circle cx="210" cy="200" r="${rfR}" fill="#eef3fa" stroke="${NAVY}" stroke-width="2"/>${bore?`<circle cx="210" cy="200" r="${bore}" fill="#fff" stroke="${NAVY}" stroke-width="2"/>`:''}${holes}
+${ext(60,356,60,398)}${ext(360,356,360,398)}${dim(60,390,360,390,'ØD '+r.D)}
+${leader(210+kR*Math.cos(kA),200+kR*Math.sin(kA),120,44,'ØK '+r.K,'end')}
+${leader(210+kR*Math.cos(holeA),200+kR*Math.sin(holeA),378,78,r.n+'×Ø'+r.hole,'start')}
+${leader(210+rfR*Math.cos(rfA),200+rfR*Math.sin(rfA),378,322,'RF Ø'+r.rf,'start')}
+<text x="700" y="26" text-anchor="middle" font-size="16" font-weight="bold">نمای کنار</text>
+${profile}${boreSide}<rect x="${fx-rfW}" y="${200-rfH/2}" width="${rfW}" height="${rfH}" fill="#eef3fa" stroke="${NAVY}" stroke-width="2"/>${holeSide}
+${ext(fx-8,top,495,top)}${ext(fx-8,bot,495,bot)}${dim(505,top,505,bot,'ØD '+r.D,true)}
+${leader(fx-rfW,200,592,200,'f '+r.f,'end')}
+${ext(fx,bot+8,fx,402)}${ext(fx+tw,bot+8,fx+tw,402)}${tw>=40?dim(fx,394,fx+tw,394,'t '+r.t):dimSmall(fx,394,fx+tw,'t '+r.t,420)}
+${pipeDim}
+<text x="${fx+72}" y="458" text-anchor="middle" font-size="15">${caption}</text>
 </svg>`;}
 $('sys').onchange=fillPress;$('press').onchange=fillSize;$('size').onchange=draw;$('ftype').onchange=draw;fillPress();
 </script>
