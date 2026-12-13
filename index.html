@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -185,6 +185,37 @@
   viewer.addEventListener('pointerup', start);
   preload(1);
   start();
+
+  /* Banner parallax: pan the hero background horizontally in sync
+     with the model rotation. sin(theta) over one full turn moves it
+     gently one way and back, so the loop never jumps. Dragging the
+     model moves the banner too. */
+  var hero = document.querySelector('.hero');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && !reduceMotion.matches) {
+    var heroVisible = true, panRaf = null, t0 = performance.now();
+    function panFrame(now) {
+      panRaf = null;
+      if (!heroVisible || document.hidden) return;
+      var theta = null;
+      try {
+        var orbit = viewer.getCameraOrbit && viewer.getCameraOrbit();
+        if (orbit && isFinite(orbit.theta)) theta = orbit.theta;
+      } catch (e) { /* fall back to time below */ }
+      if (theta === null) theta = ((now - t0) / TURN_MS) * Math.PI * 2;
+      hero.style.setProperty('--hero-pan', (Math.sin(theta) * 28).toFixed(2));
+      panRaf = requestAnimationFrame(panFrame);
+    }
+    function panKick() { if (!panRaf) panRaf = requestAnimationFrame(panFrame); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) panKick();
+      }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) panKick(); });
+    panKick();
+  }
 })();
 </script>
 </body>
