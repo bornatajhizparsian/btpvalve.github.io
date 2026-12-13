@@ -55,12 +55,12 @@
 
 <main class="product-main"><div class="container">
 <h1 class="product-title">استانداردها</h1><span class="product-rule"></span>
-<p style="line-height:2">ابعاد فلنج، پیچ و مهره و استانداردهای طراحی، طول و تست شیرهای صنعتی. نوع فلنج، سیستم، سایز و فشار را انتخاب کنید؛ نقشه و جدول به‌روز می‌شود. همه اندازه‌ها میلی‌متر است.</p>
+<p style="line-height:2">ابعاد فلنج، پیچ و مهره و استانداردهای طراحی، طول و تست شیرهای صنعتی. سیستم، سایز، فشار و نوع فلنج را انتخاب کنید؛ نقشه و جدول به‌روز می‌شود. همه اندازه‌ها میلی‌متر است.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0">
-<label>نوع فلنج<select id="ftype" style="width:100%;padding:10px"><option value="wn">جوشی گردن‌دار Weld Neck</option><option value="so">اسلیپ‌آن Slip-On</option><option value="blind">کور Blind</option><option value="plate">صفحه‌ای Plate</option></select></label>
 <label>سیستم<select id="sys" style="width:100%;padding:10px"><option value="EN">EN 1092-1 / PN</option><option value="ANSI">ASME B16.5 / Class</option></select></label>
+<label><span id="sizeLabel">سایز (DN)</span><select id="size" style="width:100%;padding:10px"></select></label>
 <label>فشار<select id="press" style="width:100%;padding:10px"></select></label>
-<label><span id="sizeLabel">سایز (DN)</span><select id="size" style="width:100%;padding:10px"></select></label></div>
+<label>نوع فلنج<select id="ftype" style="width:100%;padding:10px"><option value="wn">جوشی گردن‌دار Weld Neck</option><option value="so">اسلیپ‌آن Slip-On</option><option value="blind">کور Blind</option><option value="plate">صفحه‌ای Plate</option></select></label></div>
 <div style="display:grid;grid-template-columns:1fr;gap:20px;align-items:start">
 <div id="drawing" style="background:#f4f7fb;border-radius:16px;padding:10px"></div>
 <div><h2 id="title"></h2><table id="tbl" style="width:100%;border-collapse:collapse;line-height:2"></table>
