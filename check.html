@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=4">
+<script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -55,15 +56,53 @@
   <div class="container">
     <h1 class="product-title">Check</h1>
     <span class="product-rule" aria-hidden="true"></span>
-    <div id="check-carousel" style="position:relative;height:480px;background:linear-gradient(180deg,#f4f7fb,#e8eef6);border-radius:18px;overflow:hidden">
-      <img src="assets/img/products/check-7.jpg?v=1" alt="سوینگ چک‌ولو برنا" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity .8s">
-      <img src="assets/img/products/check-11.jpg?v=1" alt="دبل‌پلیت چک‌ولو برنا" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s">
-      <img src="assets/img/products/check-2.jpg?v=1" alt="سینگل‌پلیت چک‌ولو برنا" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s">
-      <img src="assets/img/products/check-8.jpg?v=1" alt="سوینگ چک‌ولو برنا با سیلندر" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s">
+    <div class="hero-3d">
+      <model-viewer id="check-model" src="assets/models/check-double-plate.glb?v=1" alt="چک‌ولو سه‌بعدی برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" camera-orbit="28deg 68deg 105%" style="width:100%;height:480px;background:linear-gradient(180deg,#f4f7fb,#e8eef6);border-radius:18px"></model-viewer>
+      <div class="hero-3d-bar" style="background:#14213d;border-radius:0 0 18px 18px;padding:8px 14px">
+        <button class="hero-3d-arrow" id="check-3d-prev" type="button" aria-label="مدل قبلی">›</button>
+        <span class="hero-3d-label" id="check-3d-label" style="min-width:170px">Double Plate</span>
+        <span class="hero-3d-dots" id="check-3d-dots"></span>
+        <button class="hero-3d-arrow" id="check-3d-next" type="button" aria-label="مدل بعدی">‹</button>
+      </div>
     </div>
     <script>
-    (function(){var imgs=document.querySelectorAll('#check-carousel img'),i=0;
-      setInterval(function(){imgs[i].style.opacity=0;i=(i+1)%imgs.length;imgs[i].style.opacity=1;},3500);})();
+    (function () {
+      var models = [
+        { src: 'assets/models/check-double-plate.glb?v=1', label: 'Double Plate' },
+        { src: 'assets/models/check-single-plate.glb?v=1', label: 'Single Plate' },
+        { src: 'assets/models/check-single-plate-short.glb?v=1', label: 'Single Plate Short' },
+        { src: 'assets/models/check-swing.glb?v=1', label: 'Swing Check' }
+      ];
+      var viewer = document.getElementById('check-model');
+      var label = document.getElementById('check-3d-label');
+      var dotsBox = document.getElementById('check-3d-dots');
+      if (!viewer) return;
+      var current = 0, timer = null, TURN_MS = 15000;
+      var dots = models.map(function (m, k) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'hero-3d-dot' + (k === 0 ? ' is-active' : '');
+        d.setAttribute('aria-label', m.label);
+        d.addEventListener('click', function () { show(k); start(); });
+        dotsBox.appendChild(d); return d;
+      });
+      function show(n) {
+        current = (n + models.length) % models.length;
+        viewer.style.opacity = '0';
+        setTimeout(function () {
+          viewer.src = models[current].src;
+          label.textContent = models[current].label;
+          dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+          viewer.style.opacity = '1';
+        }, 250);
+      }
+      function start() { stop(); timer = setInterval(function () { show(current + 1); }, TURN_MS); }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      document.getElementById('check-3d-next').addEventListener('click', function () { show(current + 1); start(); });
+      document.getElementById('check-3d-prev').addEventListener('click', function () { show(current - 1); start(); });
+      viewer.addEventListener('pointerdown', stop);
+      viewer.addEventListener('pointerup', start);
+      start();
+    })();
     </script>
     <h2 style="margin:28px 0 10px">چک‌ولو برنا</h2>
     <p style="line-height:2">چک‌ولو یا شیر یک‌طرفه، بدون نیاز به عملگر و فقط با فشار سیال، جریان را در یک جهت عبور می‌دهد و از برگشت آن جلوگیری می‌کند؛ همین سادگی، آن را به یکی از مطمئن‌ترین شیرهای خطوط نفت، گاز، پتروشیمی، فولاد و تأسیسات صنعتی تبدیل کرده است. برنا چک‌ولو را در انواع مختلف و به‌صورت سفارشی، متناسب با سایز، کلاس فشاری و متریال مورد نیاز مشتری طراحی و می‌سازد و متریال سفارشی نیز قابل ارائه است.</p>
