@@ -107,11 +107,10 @@ function svg(t,r){
  return `<text x="440" y="26" text-anchor="middle" font-size="24" font-weight="bold" fill="#101c33">${t.toUpperCase()} VALVE — DN${r.dn} (${r.inch}) — CLASS ${$('cls').value}</text>
  ${body}
  <line x1="180" y1="645" x2="180" y2="680" stroke="#888" stroke-dasharray="5 4"/><line x1="700" y1="645" x2="700" y2="680" stroke="#888" stroke-dasharray="5 4"/>
- ${dim(180,668,700,668,'L = '+L)}
+ ${dim(180,668,700,668,'A')}
  <line x1="735" y1="${topY}" x2="775" y2="${topY}" stroke="#888" stroke-dasharray="5 4"/><line x1="735" y1="${botY}" x2="775" y2="${botY}" stroke="#888" stroke-dasharray="5 4"/>
- ${dim(762,topY,762,botY,'H = '+H,true)}
- ${HW&&t!=='Check'?dim(290,68,590,68,'ØD = '+HW):''}
- ${fl?`<text x="197" y="352" text-anchor="middle" font-size="17" font-weight="bold" fill="#c81e2d">FLANGE Ø${fl.D}</text><text x="197" y="642" text-anchor="middle" font-size="15" fill="#101c33">K Ø${fl.K} • ${fl.n}×Ø${fl.hole}</text>`:''}
+ ${dim(762,topY,762,botY,'B',true)}
+ ${HW&&t!=='Check'?dim(290,68,590,68,'C'):''}
  <line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`}
 function render(){
  const t=$('type').value,c=$('cls').value,r=DATA[t][c][+$('size').value||0];
@@ -119,10 +118,10 @@ function render(){
  $('tbTitle').textContent=t.toUpperCase()+' VALVE';
  $('tbSize').innerHTML=`DN${r.dn} (${r.inch})<br>CLASS ${c}`;
  $('tbNo').textContent=$('dwgno').value;
- $('notes').innerHTML=`1. Special versions on request.<br>2. Other forms of flange sealing surfaces on request.<br>3. DESIGN STANDARD: ${STD[t]}<br>4. FLANGE DIMENSION: ASME B16.5<br>5. FACE TO FACE DIMENSION: ASME B16.10<br>6. FLANGE: ${fl?`Ø${fl.D}, BCD Ø${fl.K}, ${fl.n} HOLES Ø${fl.hole}, BOLT ${fl.bolt}×${fl.n}, THK ${fl.t}, RF Ø${fl.rf}×${fl.f}`:'—'}`;
+ $('notes').innerHTML=`1. Special versions on request.<br>2. Other forms of flange sealing surfaces on request.<br>3. DESIGN STANDARD: ${STD[t]}<br>4. FLANGE DIMENSION: ASME B16.5<br>5. FACE TO FACE DIMENSION: ASME B16.10<br>6. FLANGE DIMENSIONS: SEE TABLE BELOW`;
  const fl=(FLANGE[c]||[]).find(x=>x.dn===r.dn);const fc=fl?[['FLANGE Ø',fl.D],['BCD K',fl.K],['HOLES',fl.n+'×Ø'+fl.hole],['BOLT',fl.bolt+'×'+fl.n],['THK t',fl.t],['RF Ø',fl.rf],['RF f',fl.f]]:[];
- const cols=(t==='Check'?[['SIZE',r.inch],['DN',r.dn],['L',r.A],['H',r.B],['WEIGHT (kg)',r.W]]
-  : [['SIZE',r.inch],['DN',r.dn],['L',r.A],['H',r.C||r.B],['HW ØD',(r.D||r.C||'—')],['WEIGHT (kg)',r.W]]).concat(fc);
+ const cols=(t==='Check'?[['SIZE',r.inch],['DN',r.dn],['A',r.A],['B',r.B],['WEIGHT (kg)',r.W]]
+  : [['SIZE',r.inch],['DN',r.dn],['A',r.A],['B',r.C||r.B],['C',(r.D||r.C||'—')],['WEIGHT (kg)',r.W]]).concat(fc);
  $('dimtab').innerHTML='<tr>'+cols.map(x=>`<th>${x[0]}</th>`).join('')+'</tr><tr>'+cols.map(x=>`<td>${x[1]}</td>`).join('')+'</tr>';
  const old={};document.querySelectorAll('#parts select').forEach(s=>old[s.dataset.part]=s.value);
  const oldC={};document.querySelectorAll('#parts input').forEach(s=>oldC[s.dataset.part]=s.value);
