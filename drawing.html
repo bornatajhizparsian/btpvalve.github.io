@@ -173,6 +173,5 @@ function render(){
 }
 function matCh(s){s.nextElementSibling.style.display=s.value==='__custom'?'block':'none'}
 $('type').onchange=fillCls;$('cls').onchange=fillSize;$('size').onchange=render;$('dwgno').oninput=render;
-$('tbDate').value=new Date().toISOString().slice(0,10);
 fillCls();$('size').value=5;render();
 </script></body></html>
