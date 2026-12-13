@@ -145,14 +145,12 @@ function render(){
  const fl=(FLANGE[c]||[]).find(x=>x.dn===r.dn);const fc=fl?[['FLANGE Ø',fl.D],['BCD K',fl.K],['HOLES',fl.n+'×Ø'+fl.hole],['BOLT',fl.bolt+'×'+fl.n],['THK t',fl.t],['RF Ø',fl.rf],['RF f',fl.f]]:[];
  if(t==='Gate'){
   const head=['SIZE','D','R','F','L','C','O','W','B','Z','OD'];
-  let rows=(c==='150')?GATETAB.map(x=>x.slice()):[];
   const selInch=parseFloat(r.inch);
-  if(!rows.some(x=>x[0]===selInch&&c==='150')){
-   rows.push([r.inch.replace('"',''),r.dn,fl?fl.rf:'—',fl?fl.D:'—',r.A,r.C||r.B,'—',r.D||r.C||'—',fl?fl.K:'—',fl?fl.n:'—',fl?fl.hole:'—']);
-  }
+  const tabRow=(c==='150')?GATETAB.find(x=>x[0]===selInch):null;
+  const row=tabRow?[r.inch.replace('"',''),r.dn,...tabRow.slice(2)]:
+   [r.inch.replace('"',''),r.dn,fl?fl.rf:'—',fl?fl.D:'—',r.A,r.C||r.B,'—',r.D||r.C||'—',fl?fl.K:'—',fl?fl.n:'—',fl?fl.hole:'—'];
   $('dimtab').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+
-   rows.map(x=>`<tr class="${parseFloat(x[0])===selInch?'sel':''}">`+x.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')+
-   (fc.length?`<tr class="flspec"><td colspan="11">${fc.map(x=>x[0]+': <b>'+x[1]+'</b>').join(' &nbsp;•&nbsp; ')}</td></tr>`:'');
+   '<tr class="sel">'+row.map(v=>`<td>${v}</td>`).join('')+'</tr>';
  }else{
   const cols=(t==='Check'?[['SIZE',r.inch],['DN',r.dn],['A',r.A],['B',r.B],['WEIGHT (kg)',r.W]]
    : [['SIZE',r.inch],['DN',r.dn],['A',r.A],['B',r.C||r.B],['C',(r.D||r.C||'—')],['WEIGHT (kg)',r.W]]).concat(fc);
