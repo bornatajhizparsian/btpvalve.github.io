@@ -42,7 +42,7 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <a class="homebtn" href="https://btpvalve.ir/" title="بازگشت به صفحه اصلی سایت">⌂ صفحه اصلی</a>
 <div><h1>نقشه‌ساز — برنا</h1><div class="sub"><a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
 <div class="f"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
-<div class="f" id="subWrap" style="display:none"><label>مدل چک‌ولو</label><select id="subtype"><option value="swing">Swing Check</option><option value="double">Double Plate</option><option value="single">Single Plate</option><option value="disc">Wafer Disc (Tilting)</option><option value="spring">Spring Loaded</option></select></div>
+<div class="f" id="subWrap" style="display:none"><label id="subLabel">مدل چک‌ولو</label><select id="subtype"><option value="swing">Swing Check</option><option value="double">Double Plate</option><option value="single">Single Plate</option><option value="disc">Wafer Disc (Tilting)</option><option value="spring">Spring Loaded</option></select></div>
 <div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
 <div class="f"><label id="sizeLabel">سایز (اینچ)</label><select id="size"></select></div>
@@ -162,7 +162,12 @@ function updateNotes(){
  // end flange ASME B16.5 / ISO 7005-1, butt-weld ASME B16.25,
  // face-to-face ASME B16.10 / ISO 5752; EN flange dims per EN 1092-1.
  let rest;
- if($('std').value==='ANSI'){
+ if($('type').value==='BUTTERFLY VALVE'){
+  const st=$('subtype').value;
+  rest=st.startsWith('triple-')?['3.DESIGN: ANSI B16.34 / API 609','4.FACE TO FACE DIMENSION: ANSI B16.10 / ISO 5752']
+   :st.startsWith('double-')?['3.END FLANGE DIMENSION: ASME B16.5','4.FACE TO FACE DIMENSION: API 609 / ISO 5752']
+   :['3.FACE TO FACE DIMENSION: ISO 5752 / API 609','4.TOP FLANGE: ISO 5211'];
+ }else if($('std').value==='ANSI'){
   rest=[$('conn').value==='BW'?'3.BUTT-WELD END DIMENSION: ASME B16.25':'3.END FLANGE DIMENSION: ASME B16.5',
         '4.FACE TO FACE DIMENSION: ASME B16.10'];
  }else if($('conn').value==='BW'){
@@ -172,6 +177,31 @@ function updateNotes(){
  }
  $('notes').innerHTML=[first,conn,...rest].map(esc).join('<br>');
 }
+
+const SUBTYPES={
+ 'CHECK VALVE':[['swing','Swing Check'],['double','Double Plate'],['single','Single Plate'],['disc','Wafer Disc (Tilting)'],['spring','Spring Loaded']],
+ 'BUTTERFLY VALVE':[['concentric-wafer','Concentric — Wafer'],['concentric-lug','Concentric — Full Lug'],['concentric-flange','Concentric — Double Flange'],['ptfe-split','PTFE Lined — Split Body'],['double-wafer','Double Eccentric — Wafer (Semi Lug)'],['double-lug','Double Eccentric — Full Lug / Flange'],['triple-wafer','Triple Eccentric — Wafer'],['triple-lug','Triple Eccentric — Lug'],['triple-flange','Triple Eccentric — Flange']]
+};
+let subKind='';
+function fillSubtypes(){
+ const t=$('type').value, opts=SUBTYPES[t];
+ $('subWrap').style.display=opts?'':'none';
+ if(!opts)return;
+ $('subLabel').textContent=t==='BUTTERFLY VALVE'?'مدل باترفلای':'مدل چک‌ولو';
+ if(subKind!==t){const prev=$('subtype').value;subKind=t;
+  $('subtype').innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  if(opts.some(o=>o[0]===prev))$('subtype').value=prev;}
+}
+const subText=()=>{const o=(SUBTYPES[$('type').value]||[]).find(x=>x[0]===$('subtype').value);return o?o[1].toUpperCase():'';};
+// Butterfly face-to-face/height/handwheel/weight from DK butterfly catalogue
+// (concentric wafer/lug/double-flange, PTFE split, double-eccentric, triple-eccentric 150-900LB); editable.
+const BF={"concentric-wafer": {"40": ["41", "205", "\u2014", "3.1"], "350": ["78", "675", "\u2014", "43"], "50": ["43", "227", "\u2014", "3.7"], "400": ["102", "817", "\u2014", "63.5"], "65": ["46", "241", "\u2014", "4"], "450": ["114", "877", "\u2014", "99"], "80": ["46", "263", "\u2014", "4.4"], "500": ["127", "1008", "\u2014", "114.5"], "100": ["52", "290", "\u2014", "5.9"], "600": ["154", "1180", "\u2014", "214.5"], "125": ["56", "319", "\u2014", "8.9"], "700": ["165", "1355", "\u2014", "377"], "150": ["56", "347", "\u2014", "9"], "750": ["180", "1445", "\u2014", "460"], "200": ["60", "433", "\u2014", "11"], "800": ["180", "1495", "\u2014", "542"], "250": ["68", "546", "\u2014", "20"], "900": ["180", "1625", "\u2014", "699"], "300": ["78", "601", "\u2014", "31.5"], "1000": ["200", "1802", "\u2014", "977"]}, "concentric-lug": {"40": ["41", "205", "\u2014", "3.5"], "350": ["78", "675", "\u2014", "62.2"], "50": ["43", "235", "\u2014", "4.1"], "400": ["102", "817", "\u2014", "112"], "65": ["46", "237", "\u2014", "5.5"], "450": ["114", "877", "\u2014", "153"], "80": ["46", "255", "\u2014", "6.8"], "500": ["127", "1008", "\u2014", "199"], "100": ["52", "292", "\u2014", "8.6"], "600": ["154", "1180", "\u2014", "283"], "125": ["56", "317", "\u2014", "10.5"], "700": ["165", "1355", "\u2014", "490"], "150": ["56", "357", "\u2014", "12.5"], "750": ["180", "1445", "\u2014", "598"], "200": ["60", "412", "\u2014", "21.4"], "800": ["180", "1495", "\u2014", "677"], "250": ["68", "519", "\u2014", "29.3"], "900": ["180", "1625", "\u2014", "874"], "300": ["78", "588", "\u2014", "44"], "1000": ["200", "1802", "\u2014", "1221"]}, "concentric-flange": {"40": ["41", "205", "\u2014", "6.2"], "350": ["78", "675", "\u2014", "66.6"], "50": ["43", "240", "\u2014", "6.8"], "400": ["102", "817", "\u2014", "96"], "65": ["46", "247", "\u2014", "8.9"], "450": ["114", "877", "\u2014", "147"], "80": ["46", "266", "\u2014", "10.2"], "500": ["127", "1008", "\u2014", "161"], "100": ["52", "298", "\u2014", "14.5"], "600": ["154", "1180", "\u2014", "292"], "125": ["56", "331", "\u2014", "16.8"], "700": ["165", "1355", "\u2014", "539"], "150": ["56", "363", "\u2014", "19.8"], "750": ["180", "1445", "\u2014", "658"], "200": ["60", "412", "\u2014", "31.2"], "800": ["180", "1495", "\u2014", "745"], "250": ["68", "506", "\u2014", "46.2"], "900": ["180", "1625", "\u2014", "944"], "300": ["78", "538", "\u2014", "58.8"], "1000": ["200", "1802", "\u2014", "1307"]}, "ptfe-split": {"50": ["43", "227", "\u2014", "4.3"], "65": ["46", "241", "\u2014", "4.5"], "80": ["46", "263", "\u2014", "4.9"], "100": ["52", "290", "\u2014", "6.3"], "125": ["56", "319", "\u2014", "8.9"], "150": ["56", "347", "\u2014", "9.4"], "200": ["60", "433", "\u2014", "11.5"], "250": ["68", "546", "\u2014", "21"], "300": ["78", "601", "\u2014", "32"], "350": ["78", "675", "\u2014", "43.6"], "400": ["102", "817", "\u2014", "64"], "450": ["114", "877", "\u2014", "99.7"], "500": ["127", "1008", "\u2014", "115"]}, "double-wafer": {"50": ["60", "244", "\u2014", "\u2014"], "65": ["48", "264", "\u2014", "\u2014"], "80": ["48", "284", "\u2014", "\u2014"], "100": ["54", "304", "\u2014", "\u2014"], "125": ["57", "342", "\u2014", "\u2014"], "150": ["57", "377", "\u2014", "\u2014"], "200": ["63", "477", "\u2014", "\u2014"], "250": ["71", "588", "\u2014", "\u2014"], "300": ["81", "645", "\u2014", "\u2014"], "350": ["92", "755", "\u2014", "\u2014"], "400": ["102", "805", "\u2014", "\u2014"], "450": ["114", "875", "\u2014", "\u2014"], "500": ["127", "930", "\u2014", "\u2014"], "550": ["170", "965", "\u2014", "\u2014"], "600": ["154", "1050", "\u2014", "\u2014"], "650": ["210", "1151", "\u2014", "\u2014"], "700": ["220", "1196", "\u2014", "\u2014"], "750": ["197", "1309", "\u2014", "\u2014"], "800": ["190", "1315", "\u2014", "\u2014"], "900": ["216", "1568", "\u2014", "\u2014"], "1000": ["\u2014", "1674", "\u2014", "\u2014"]}, "double-lug": {"50": ["60", "244", "\u2014", "\u2014"], "65": ["48", "264", "\u2014", "\u2014"], "80": ["48", "284", "\u2014", "\u2014"], "100": ["54", "304", "\u2014", "\u2014"], "125": ["57", "342", "\u2014", "\u2014"], "150": ["57", "377", "\u2014", "\u2014"], "200": ["63", "477", "\u2014", "\u2014"], "250": ["71", "588", "\u2014", "\u2014"], "300": ["81", "645", "\u2014", "\u2014"], "350": ["92", "755", "\u2014", "\u2014"], "400": ["102", "805", "\u2014", "\u2014"], "450": ["114", "875", "\u2014", "\u2014"], "500": ["127", "930", "\u2014", "\u2014"], "550": ["170", "965", "\u2014", "\u2014"], "600": ["154", "1050", "\u2014", "\u2014"], "650": ["210", "1151", "\u2014", "\u2014"], "700": ["220", "1196", "\u2014", "\u2014"], "750": ["197", "1309", "\u2014", "\u2014"], "800": ["190", "1315", "\u2014", "\u2014"], "900": ["216", "1568", "\u2014", "\u2014"], "1000": ["\u2014", "1674", "\u2014", "\u2014"]}, "triple-wafer": {"150": {"150": ["57", "300", "300", "20"], "200": ["64", "310", "300", "45"], "250": ["71", "335", "300", "57"], "300": ["81", "390", "400", "85"], "350": ["92", "420", "400", "133"], "400": ["102", "500", "450", "186"], "450": ["114", "515", "450", "213"], "500": ["127", "565", "560", "334"], "600": ["154", "635", "560", "455"], "700": ["165", "775", "630", "718"], "750": ["165", "785", "630", "864"], "800": ["190", "840", "710", "1090"], "900": ["200", "910", "710", "1418"], "1000": ["216", "925", "710", "1743"], "1050": ["251", "980", "800", "2108"], "1200": ["276", "1140", "800", "3004"]}, "300": {"150": ["59", "330", "300", "36"], "200": ["73", "350", "400", "51"], "250": ["83", "395", "400", "100"], "300": ["92", "450", "400", "134"], "350": ["117", "490", "450", "196"], "400": ["133", "545", "450", "232"], "450": ["149", "605", "560", "360"], "500": ["159", "645", "560", "457"], "600": ["181", "740", "630", "670"], "700": ["229", "910", "630", "1193"], "750": ["241", "940", "710", "1463"], "800": ["241", "970", "710", "1661"], "900": ["260", "1050", "710", "2281"], "1000": ["300", "1110", "800", "2214"], "1050": ["300", "1160", "800", "2439"], "1200": ["320", "1270", "900", "3384"]}, "600": {"150": ["78", "365", "400", "65"], "200": ["102", "380", "400", "92"], "250": ["117", "465", "450", "134"], "300": ["140", "520", "560", "224"], "350": ["155", "535", "560", "285"], "400": ["178", "675", "630", "455"], "450": ["200", "715", "630", "555"], "500": ["216", "760", "710", "694"], "600": ["232", "840", "710", "1093"]}, "900": {"150": ["104", "400", "450", "89"], "200": ["112", "445", "560", "134"], "250": ["135", "500", "560", "224"], "300": ["170", "590", "630", "298"], "350": ["173", "635", "630", "376"], "400": ["210", "730", "710", "570"], "450": ["228", "780", "710", "691"], "500": ["250", "830", "800", "905"], "600": ["275", "950", "800", "1317"]}}, "triple-lug": {"150": {"150": ["57", "300", "300", "22"], "200": ["64", "310", "300", "47"], "250": ["71", "335", "300", "61"], "300": ["81", "390", "400", "91"], "350": ["92", "420", "400", "142"], "400": ["102", "500", "450", "199"], "450": ["114", "515", "450", "229"], "500": ["127", "565", "560", "364"], "600": ["154", "635", "560", "492"], "700": ["165", "775", "630", "777"], "750": ["165", "785", "630", "934"], "800": ["190", "840", "710", "1119"], "900": ["200", "910", "710", "1553"], "1000": ["216", "925", "710", "1943"], "1050": ["251", "980", "800", "2343"], "1200": ["276", "1140", "800", "3284"]}, "300": {"150": ["59", "330", "300", "39"], "200": ["73", "350", "400", "56"], "250": ["83", "395", "400", "112"], "300": ["92", "450", "400", "150"], "350": ["117", "490", "450", "229"], "400": ["133", "545", "450", "277"], "450": ["149", "605", "560", "433"], "500": ["159", "645", "560", "549"], "600": ["181", "740", "630", "805"], "700": ["229", "910", "630", "1363"], "750": ["241", "940", "710", "1658"], "800": ["241", "970", "710", "1856"], "900": ["260", "1050", "710", "2511"], "1000": ["300", "1110", "800", "2425"], "1050": ["300", "1160", "800", "2649"], "1200": ["320", "1270", "900", "3684"]}, "600": {"150": ["78", "365", "400", "72"], "200": ["102", "380", "400", "102"], "250": ["117", "465", "450", "187"], "300": ["140", "520", "560", "259"], "350": ["155", "535", "560", "329"], "400": ["178", "675", "630", "520"], "450": ["200", "715", "630", "635"], "500": ["216", "760", "710", "804"], "600": ["232", "840", "710", "1243"]}, "900": {"150": ["104", "400", "450", "100"], "200": ["112", "445", "560", "151"], "250": ["135", "500", "560", "256"], "300": ["170", "590", "630", "352"], "350": ["173", "635", "630", "440"], "400": ["210", "730", "710", "663"], "450": ["228", "780", "710", "824"], "500": ["250", "830", "800", "1069"], "600": ["275", "950", "800", "1704"]}}, "triple-flange": {"150": {"150": ["140", "300", "300", "48"], "200": ["152", "310", "300", "89"], "250": ["165", "335", "300", "112"], "300": ["178", "390", "400", "161"], "350": ["190", "420", "400", "228"], "400": ["216", "500", "450", "303"], "450": ["222", "515", "450", "364"], "500": ["229", "565", "560", "499"], "600": ["267", "635", "560", "699"], "700": ["292", "775", "630", "860"], "750": ["318", "785", "630", "1085"], "800": ["318", "840", "710", "1241"], "900": ["330", "910", "710", "1716"], "1000": ["410", "925", "710", "2208"], "1050": ["410", "980", "800", "2488"], "1200": ["470", "1140", "800", "3440"]}, "300": {"150": ["140", "330", "300", "76"], "200": ["152", "350", "400", "93"], "250": ["165", "395", "400", "164"], "300": ["178", "450", "400", "222"], "350": ["190", "490", "450", "298"], "400": ["216", "545", "450", "357"], "450": ["222", "605", "560", "499"], "500": ["229", "645", "560", "621"], "600": ["267", "740", "630", "916"], "700": ["292", "910", "630", "1417"], "750": ["318", "940", "710", "1715"], "800": ["318", "970", "710", "1957"], "900": ["330", "1050", "710", "2590"], "1000": ["410", "1110", "800", "2585"], "1050": ["410", "1160", "800", "2849"], "1200": ["470", "1270", "900", "4106"]}, "600": {"150": ["210", "365", "400", "135"], "200": ["230", "380", "400", "162"], "250": ["250", "465", "450", "268"], "300": ["270", "520", "560", "369"], "350": ["290", "535", "560", "364"], "400": ["310", "675", "630", "632"], "450": ["330", "715", "630", "739"], "500": ["350", "760", "710", "879"], "600": ["390", "840", "710", "1423"]}, "900": {"150": ["250", "400", "450", "184"], "200": ["310", "445", "560", "256"], "250": ["350", "500", "560", "425"], "300": ["380", "590", "630", "496"], "350": ["400", "635", "630", "656"], "400": ["430", "730", "710", "834"], "450": ["460", "780", "710", "1044"], "500": ["490", "830", "800", "1273"], "600": ["530", "950", "800", "2506"]}}};
+function butterflyRow(dn,clsKey){
+ const st=$('subtype').value, set=BF[st]; if(!set)return null;
+ if(st.startsWith('triple-'))return (set[clsKey]||{})[dn]||null;
+ return set[dn]||null;
+}
+
 function schematicFile(){
  const t=$('type').value, bw=$('conn').value==='BW';
  if(t==='GATE VALVE')return bw?'gate-welded':'gate-flanged';
@@ -181,10 +211,11 @@ function schematicFile(){
   if(st==='swing')return bw?'check-swing-welded':'check-swing-flanged';
   return {double:'check-double-plate',single:'check-single-plate',disc:'check-wafer-disc',spring:'check-spring'}[st];
  }
+ if(t==='BUTTERFLY VALVE')return 'butterfly-'+$('subtype').value;
  return null;
 }
 function draw(){
- $('subWrap').style.display=$('type').value==='CHECK VALVE'?'':'none';
+ fillSubtypes();
  const f=schematicFile();
  if(f){ // catalog schematic, dimension letters removed, no caption on sheet
   $('draw').innerHTML=`<image href="assets/img/schematics/${f}.png?v=1" x="20" y="5" width="840" height="690" preserveAspectRatio="xMidYMid meet"/>`;
@@ -207,7 +238,8 @@ function fillDims(){
  const clsKey=ansi?$('cls').value:String(PN_CLASS[parseInt($('cls').value.slice(2))]||150);
  let row=(CAT[$('type').value]||{})[clsKey]?.[dn];
  let A='—',B='—',C='—',W='—';
- if(row){ if(row.length===5){A=$('conn').value==='BW'?row[1]:row[0];[B,C,W]=row.slice(2);} else [A,B,C,W]=row; }
+ if($('type').value==='BUTTERFLY VALVE'){const br=butterflyRow(dn,clsKey);if(br)[A,B,C,W]=br;}
+ else if(row){ if(row.length===5){A=$('conn').value==='BW'?row[1]:row[0];[B,C,W]=row.slice(2);} else [A,B,C,W]=row; }
  let flg=null;
  if(FLG){ const set=ansi?FLG.ANSI?.[$('cls').value]:FLG.EN?.[$('cls').value.slice(2)];
    flg=(set||[]).find(r=>r.dn===dn)||null; }
@@ -228,7 +260,7 @@ fetch('standards.html').then(r=>r.text()).then(t=>{
 }).catch(()=>{});
 function syncTop(){
  if(!$('tbTitle').dataset.manual)$('tbTitle').value=$('type').value;
- if(!$('tbSize').dataset.manual)$('tbSize').value=$('size').value+' — '+clsText()+' — '+connText()+' — '+stdText();
+ if(!$('tbSize').dataset.manual)$('tbSize').value=$('size').value+' — '+clsText()+' — '+connText()+' — '+stdText()+(SUBTYPES[$('type').value]?' — '+subText():'');
  $('tbNo').value=$('dwgno').value;
  draw();
 }
@@ -241,13 +273,20 @@ const PARTS={
  'CHECK VALVE:double':[['BODY','Carbon Steel'],['PLATE (DISC)','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SPRING','Stainless Steel'],['SEAT','EPDM / PTFE'],['STOP PIN','Stainless Steel'],['LIFTING EYE','Carbon Steel']],
  'CHECK VALVE:single':[['BODY','Carbon Steel'],['DISC (PLATE)','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SEAT','EPDM / PTFE'],['LIFTING LUG','Carbon Steel']],
  'CHECK VALVE:disc':[['BODY','Carbon Steel'],['DISC','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SEAT','EPDM / PTFE'],['SPRING / COUNTERWEIGHT','-']],
+
+ 'BUTTERFLY VALVE:concentric':[['BODY','Ductile Iron ASTM A536 Gr.65-45-12'],['DISC','Ductile Iron / SS304'],['STEM','Stainless Steel ASTM A276-304'],['SEAT (LINER)','EPDM'],['PACKING','EPDM'],['GLAND','PP'],['TOP FLANGE','ISO 5211'],['OPERATOR','Lever / Gear']],
+ 'BUTTERFLY VALVE:ptfe':[['BODY','Cast Steel / Stainless Steel'],['DISC + STEM','Stainless Steel, PTFE (PFA) Lined'],['SEAT','PTFE with Rubber Backup'],['PACKING','PTFE'],['TOP FLANGE','ISO 5211'],['OPERATOR','Lever / Gear']],
+ 'BUTTERFLY VALVE:double':[['BODY','ASTM A216 WCB'],['DISC','Stainless Steel ASTM A351 CF8M'],['STEM','Stainless Steel ASTM A276-304'],['SEAT','PTFE / Metal'],['PACKING','Graphite / PTFE'],['GLAND','Carbon Steel'],['TOP FLANGE','ISO 5211'],['OPERATOR','Gear']],
+ 'BUTTERFLY VALVE:triple':[['BODY','Carbon Steel ASTM A216 WCB'],['DISC','Aluminium Bronze'],['STEM','Stainless Steel'],['BODY SEAT','Stellite Overlay'],['SEAL RING','Laminated SS316 + Graphite'],['SEAT RETAINER','Stainless Steel'],['PACKING','Graphite'],['GLAND','Carbon Steel'],['OPERATOR','Manual Gear'],['HANDWHEEL','Carbon Steel']],
  'CHECK VALVE:spring':[['BODY','Cast Iron / Steel'],['DISC','Stainless Steel'],['SPRING','Stainless Steel'],['SEAT / SEAL','EPDM'],['GUIDE','Stainless Steel']]
 };
 let gatePartsHTML=null;
 function applyParts(){
  const tb=$('parts');
  if(!gatePartsHTML)gatePartsHTML=tb.innerHTML;
- const key=$('type').value==='CHECK VALVE'?'CHECK VALVE:'+$('subtype').value:$('type').value;
+ const key=$('type').value==='CHECK VALVE'?'CHECK VALVE:'+$('subtype').value
+  :$('type').value==='BUTTERFLY VALVE'?'BUTTERFLY VALVE:'+($('subtype').value.startsWith('concentric')?'concentric':$('subtype').value.startsWith('ptfe')?'ptfe':$('subtype').value.startsWith('double')?'double':'triple')
+  :$('type').value;
  const rows=PARTS[key];
  if(rows===null){tb.innerHTML=gatePartsHTML;return;}
  if(!rows)return;
@@ -256,8 +295,8 @@ function applyParts(){
 
 ['size','cls'].forEach(id=>$(id).addEventListener('change',()=>{syncTop();fillDims();}));
 $('dwgno').addEventListener('input',syncTop);
-$('type').addEventListener('change',()=>{applyParts();syncTop();fillDims();});
-$('subtype').addEventListener('change',()=>{applyParts();syncTop();fillDims();});
+$('type').addEventListener('change',()=>{fillSubtypes();applyParts();updateNotes();syncTop();fillDims();});
+$('subtype').addEventListener('change',()=>{applyParts();updateNotes();syncTop();fillDims();});
 $('conn').addEventListener('change',()=>{updateNotes();syncTop();fillDims();});
 $('std').addEventListener('change',()=>{function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
 document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
