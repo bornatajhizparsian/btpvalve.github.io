@@ -171,7 +171,7 @@ function updateNotes(){
 function draw(){
  const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — '+clsText()+' — '+connText()+' — '+stdText());
  if(/gate/i.test(t)){
-  $('draw').innerHTML=`<image href="assets/img/gate-khorasan-clean.png?v=1" x="150" y="8" width="540" height="660" preserveAspectRatio="xMidYMid meet"/><text x="20" y="24" font-size="17" font-weight="bold" fill="#101c33">${label}</text>`;
+  $('draw').innerHTML=`<image href="assets/img/gate-khorasan-clean.png?v=1" x="150" y="8" width="540" height="660" preserveAspectRatio="xMidYMid meet"/>`;
   return;
  }
  const flange=x=>`<rect x="${x}" y="380" width="34" height="220" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>`+[410,455,525,570].map(y=>`<circle cx="${x+17}" cy="${y}" r="9" fill="#fff" stroke="#111" stroke-width="2"/>`).join('');
@@ -181,7 +181,7 @@ function draw(){
  }else{topY=79;
   body=`${flange(180)}${flange(666)}<path d="M214,415 L345,380 L535,380 L666,415 L666,565 L535,600 L345,600 L214,565 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/><path d="M385,520 h110 l-18,55 h-74 Z" fill="#c9d6ea" stroke="#111" stroke-width="2.5"/><path d="M370,380 L385,255 L495,255 L510,380" fill="#eef2f8" stroke="#111" stroke-width="3"/><rect x="360" y="368" width="160" height="24" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/><path d="M400,255 L412,165 L468,165 L480,255" fill="none" stroke="#111" stroke-width="3"/><line x1="440" y1="590" x2="440" y2="105" stroke="#111" stroke-width="5"/><ellipse cx="440" cy="105" rx="150" ry="26" fill="none" stroke="#111" stroke-width="5"/><line x1="290" y1="105" x2="590" y2="105" stroke="#111" stroke-width="3"/><circle cx="440" cy="105" r="13" fill="#fff" stroke="#111" stroke-width="3"/>`;
  }
- $('draw').innerHTML=`<text x="440" y="26" text-anchor="middle" font-size="24" font-weight="bold" fill="#101c33">${label}</text>${body}<line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`;
+ $('draw').innerHTML=`<text x="440" y="26" text-anchor="middle" direction="ltr" font-size="24" font-weight="bold" fill="#101c33">${label}</text>${body}<line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`;
 }
 
 // Valve A(face-to-face)/B(height)/C(handwheel Ø)/weight from BORNA Gate/Globe/Check catalogs (JC source);
