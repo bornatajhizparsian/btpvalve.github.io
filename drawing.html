@@ -244,7 +244,7 @@ function draw(){
  fillSubtypes();
  const f=schematicFile();
  if(f){ // catalog schematic with dimension lines kept, no caption on sheet
-  $('draw').innerHTML=`<image href="assets/img/schematics/${f}.png?v=2" x="20" y="5" width="840" height="690" preserveAspectRatio="xMidYMid meet"/>`;
+  $('draw').innerHTML=`<image href="assets/img/schematics/${f}.png?v=3" x="20" y="5" width="840" height="690" preserveAspectRatio="xMidYMid meet"/>`;
   return;
  }
  const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — '+clsText()+' — '+connText()+' — '+stdText());
