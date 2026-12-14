@@ -35,7 +35,7 @@ input:focus,.notes:focus{outline:none}}
 </style></head><body>
 <div class="bar">
 <div><h1>نقشه‌ساز — برنا</h1><div class="sub"><a href="index.html" style="color:#f2b8be">صفحه اصلی</a> • <a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
-<div class="f"><label>نوع شیر (دستی تایپ کن)</label><input id="type" value="GATE VALVE" size="16"></div>
+<div class="f"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
 <div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
 <div class="f"><label>سایز (دستی تایپ کن)</label><input id="size" value="DN150 (6&quot;)" size="14"></div>
@@ -73,7 +73,7 @@ input:focus,.notes:focus{outline:none}}
 <tr><td style="width:36px"><input class="pin" value="18" aria-label="row"></td><td style="width:139px"><input class="pin" value="STUD NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A194 2H" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 <tr><td style="width:36px"><input class="pin" value="19" aria-label="row"></td><td style="width:139px"><input class="pin" value="GASKET - Cl.150" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="Spiral Wound" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 </table>
-<input class="dyn" id="tbTitle" value="GATE VALVE" style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
+<input class="dyn" id="tbTitle" value="GATE VALVE" readonly style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
 <input class="dyn" id="tbSize" value="DN150 (6&quot;) — CLASS 150 — FLANGED RF — ANSI" style="left:1118px;top:838px;width:330px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
 <input class="dyn" id="tbMat" value="WCB" style="left:1227px;top:888px;width:64px;height:58px;font-size:11px;font-weight:bold;line-height:58px">
 <input class="dyn" id="tbWeight" value="78KG" style="left:1339px;top:923px;width:64px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
@@ -126,9 +126,9 @@ function syncTop(){
  $('tbNo').value=$('dwgno').value;
  draw();
 }
-['type','size','cls','dwgno'].forEach(id=>$(id).addEventListener('input',syncTop));
+['size','cls','dwgno'].forEach(id=>$(id).addEventListener('input',syncTop));
+$('type').addEventListener('change',syncTop);
 ['conn','std'].forEach(id=>$(id).addEventListener('change',()=>{updateNotes();syncTop();}));
-$('tbTitle').addEventListener('input',()=>{ $('type').value=$('tbTitle').value; draw(); });
 $('tbNo').addEventListener('input',()=>{ $('dwgno').value=$('tbNo').value; });
 function addPart(){const tb=$('parts');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
  r.innerHTML='<td style="width:36px"><input class="pin" value="'+(tb.rows.length)+'" aria-label="row"></td><td style="width:139px"><input class="pin" value="" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td>';}
