@@ -19,7 +19,7 @@ button.alt{background:#2b3d5f;font-size:13px;padding:9px 10px}
 .dimtab{position:absolute;left:60px;bottom:60px;border-collapse:collapse;direction:ltr;font-size:14px;background:#fff}
 .dimtab th,.dimtab td{border:1.5px solid #111;padding:2px 3px;text-align:center;white-space:nowrap}
 .dimtab tr.val td{background:#fde8ea}
-.din{width:62px;border:0;background:transparent;text-align:center;font-size:14px;font-family:Arial,sans-serif;padding:2px 0;color:#111}
+.din{width:70px;border:0;background:transparent;text-align:center;font-size:14px;font-family:Arial,sans-serif;padding:2px 0;color:#111}
 .din.dh{font-weight:bold}
 .dimtab tr.val .din{font-weight:bold}
 .parts{position:absolute;left:1105px;top:73px;width:344px;border-collapse:collapse;direction:ltr;font-size:10.5px;background:transparent;table-layout:fixed}
@@ -46,12 +46,12 @@ input:focus,.notes:focus{outline:none}}
 <button class="alt" onclick="addDim()">+ ستون ابعاد</button>
 <button class="alt" onclick="delDim()">− ستون ابعاد</button>
 <button onclick="window.print()">🖨 چاپ / PDF</button>
-<div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان؛ فقط شماره نقشه دستیه.</div>
+<div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان و جدول ابعاد خودکار از کاتالوگ/استاندارد پر می‌شه (قابل ویرایش دستی)؛ فقط شماره نقشه دستیه.</div>
 </div>
 <div class="wrap"><div class="sheet"><img class="dxf" src="assets/img/jadval-btp-a4-l.svg?v=1" alt="">
 <svg id="draw" viewBox="0 0 880 700"></svg>
 <div class="notes" id="notes" contenteditable="true" spellcheck="false">1.Special versions on request.<br>2.Other forms of flange sealing surfaces on request.<br>3.FLANGE DIMENSION: ASME 16.5<br>4.FACE TO FACE DIMENSION: ASME 16.10</div>
-<table class="dimtab" id="dimtab"><tr><th><input class="din dh" value="SIZE" aria-label="dimension name"></th><th><input class="din dh" value="D" aria-label="dimension name"></th><th><input class="din dh" value="R" aria-label="dimension name"></th><th><input class="din dh" value="F" aria-label="dimension name"></th><th><input class="din dh" value="L" aria-label="dimension name"></th><th><input class="din dh" value="C" aria-label="dimension name"></th><th><input class="din dh" value="O" aria-label="dimension name"></th><th><input class="din dh" value="W" aria-label="dimension name"></th><th><input class="din dh" value="B" aria-label="dimension name"></th><th><input class="din dh" value="Z" aria-label="dimension name"></th><th><input class="din dh" value="OD" aria-label="dimension name"></th></tr><tr class="val"><td><input class="din" value="6" aria-label="dimension value"></td><td><input class="din" value="150" aria-label="dimension value"></td><td><input class="din" value="216" aria-label="dimension value"></td><td><input class="din" value="280" aria-label="dimension value"></td><td><input class="din" value="267" aria-label="dimension value"></td><td><input class="din" value="792" aria-label="dimension value"></td><td><input class="din" value="965" aria-label="dimension value"></td><td><input class="din" value="300" aria-label="dimension value"></td><td><input class="din" value="241.3" aria-label="dimension value"></td><td><input class="din" value="8" aria-label="dimension value"></td><td><input class="din" value="22" aria-label="dimension value"></td></tr></table>
+<table class="dimtab" id="dimtab"><tr><th><input class="din dh" value="SIZE" aria-label="dimension name"></th><th><input class="din dh" value="A" aria-label="dimension name"></th><th><input class="din dh" value="B" aria-label="dimension name"></th><th><input class="din dh" value="C" aria-label="dimension name"></th><th><input class="din dh" value="FLG ØD" aria-label="dimension name"></th><th><input class="din dh" value="ØK" aria-label="dimension name"></th><th><input class="din dh" value="HOLES" aria-label="dimension name"></th><th><input class="din dh" value="BOLT" aria-label="dimension name"></th><th><input class="din dh" value="t" aria-label="dimension name"></th><th><input class="din dh" value="WEIGHT" aria-label="dimension name"></th></tr><tr class="val"><td><input class="din" value="6&quot;" aria-label="dimension value"></td><td><input class="din" value="267" aria-label="dimension value"></td><td><input class="din" value="767" aria-label="dimension value"></td><td><input class="din" value="300" aria-label="dimension value"></td><td><input class="din" value="279.4" aria-label="dimension value"></td><td><input class="din" value="241.3" aria-label="dimension value"></td><td><input class="din" value="8x22.2" aria-label="dimension value"></td><td><input class="din" value="3/4&quot;" aria-label="dimension value"></td><td><input class="din" value="25.4" aria-label="dimension value"></td><td><input class="din" value="78" aria-label="dimension value"></td></tr></table>
 <table class="parts" id="parts">
 <tr><td style="width:36px"><input class="pin" value="1" aria-label="row"></td><td style="width:139px"><input class="pin" value="BODY" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A216 GR WCB" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 <tr><td style="width:36px"><input class="pin" value="2" aria-label="row"></td><td style="width:139px"><input class="pin" value="BONNET" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A216 GR WCB" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
@@ -73,10 +73,22 @@ input:focus,.notes:focus{outline:none}}
 <tr><td style="width:36px"><input class="pin" value="18" aria-label="row"></td><td style="width:139px"><input class="pin" value="STUD NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A194 2H" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 <tr><td style="width:36px"><input class="pin" value="19" aria-label="row"></td><td style="width:139px"><input class="pin" value="GASKET - Cl.150" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="Spiral Wound" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 </table>
-<input class="dyn" id="tbTitle" value="GATE VALVE" readonly style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
+<input class="dyn" id="tbTitle" value="GATE VALVE" style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
 <input class="dyn" id="tbSize" value="6&quot; — CLASS 150 — FLANGED RF — ANSI" style="left:1118px;top:838px;width:330px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
 <input class="dyn" id="tbMat" value="WCB" style="left:1227px;top:888px;width:64px;height:58px;font-size:11px;font-weight:bold;line-height:58px">
 <input class="dyn" id="tbWeight" value="78KG" style="left:1339px;top:923px;width:64px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
+<input class="dyn" id="tbTol" value="ACC. TO ISO 2768-MK" style="left:995px;top:903px;width:178px;height:19px;font-size:11px;font-weight:bold;line-height:19px">
+<input class="dyn" id="tbScale" value="1/1" style="left:1177px;top:906px;width:46px;height:37px;font-size:16px;font-weight:bold;line-height:37px">
+<input class="dyn" id="tbSheet" value="1/1" style="left:1294px;top:906px;width:42px;height:37px;font-size:16px;font-weight:bold;line-height:37px">
+<input class="dyn" id="tbPaper" value="A4" style="left:1340px;top:901px;width:61px;height:21px;font-size:16px;font-weight:bold;line-height:21px">
+<input class="dyn" id="tbRev" value="**" style="left:1405px;top:901px;width:43px;height:21px;font-size:14px;font-weight:bold;line-height:21px">
+<input class="dyn" id="tbVer" value="**" style="left:1405px;top:929px;width:43px;height:15px;font-size:12px;font-weight:bold;line-height:15px">
+<input class="dyn" id="tbDrawnDate" value="..../..." style="left:995px;top:932px;width:56px;height:14px;font-size:10px;line-height:14px">
+<input class="dyn" id="tbCheckedDate" value="..../..." style="left:1055px;top:932px;width:56px;height:14px;font-size:10px;line-height:14px">
+<input class="dyn" id="tbApprovedDate" value="..../..." style="left:1115px;top:932px;width:58px;height:14px;font-size:10px;line-height:14px">
+<textarea class="dyn" id="tbDrawnName" style="left:995px;top:964px;width:56px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left">Prof: AI MIMI</textarea>
+<textarea class="dyn" id="tbCheckedName" style="left:1055px;top:964px;width:56px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left"></textarea>
+<textarea class="dyn" id="tbApprovedName" style="left:1115px;top:964px;width:58px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left"></textarea>
 <input class="dyn" id="tbNo" value="BTP-GV-001" style="left:1178px;top:976px;width:270px;height:28px;font-size:18px;font-weight:bold;letter-spacing:2px;line-height:28px">
 </div></div>
 <script>
@@ -145,17 +157,50 @@ function draw(){
  }
  $('draw').innerHTML=`<text x="440" y="26" text-anchor="middle" font-size="24" font-weight="bold" fill="#101c33">${label}</text>${body}<line x1="180" y1="645" x2="180" y2="680" stroke="#888" stroke-dasharray="5 4"/><line x1="700" y1="645" x2="700" y2="680" stroke="#888" stroke-dasharray="5 4"/>${dim(180,668,700,668,'A')}<line x1="735" y1="${topY}" x2="775" y2="${topY}" stroke="#888" stroke-dasharray="5 4"/><line x1="735" y1="620" x2="775" y2="620" stroke="#888" stroke-dasharray="5 4"/>${dim(762,topY,762,620,'B',true)}${/check/i.test(t)?'':dim(290,68,590,68,'C')}<line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`;
 }
+
+// Valve A(face-to-face)/B(height)/C(handwheel Ø)/weight from BORNA Gate/Globe/Check catalogs (JC source);
+// Gate Class150 row = [A_RF,A_BW,B,C,weight]. Flange dims fetched from standards.html DATA (EN 1092-1 / ASME B16.5).
+const CAT={"GATE VALVE":{"150":{"50":["178","216","386","200","17"],"65":["190","241","435","200","27"],"80":["203","282.5","483","250","33"],"100":["229","305","587","250","48"],"125":["254","381","673","300","65"],"150":["267","403","767","300","78"],"200":["292","419","955","350","120"],"250":["330","457","1146","450","176"],"300":["356","502","1328","500","260"],"350":["381","572","1519","460 (*)","380 (*)"],"400":["406","610","1721","460 (*)","530 (*)"],"450":["432","660","1900","460 (*)","620 (*)"],"500":["457","711","2116","610 (*)","810 (*)"],"550":["483","762","2315","610 (*)","1050 (*)"],"600":["508","813","2480","610 (*)","1150 (*)"],"650":["559","-","2700","610 (*)","1380 (*)"],"700":["610","-","2975","610 (*)","1980 (*)"],"750":["610","-","3102","610 (*)","2200 (*)"],"900":["711","-","3668","710 (*)","2800 (*)"]},"300":{"50":["216","417","200","24"],"65":["241","460","250","35"],"80":["282.5","526","250","49"],"100":["305","650","250","69"],"125":["381","694","300","92"],"150":["403","824","350","130"],"200":["419","987","450","208"],"250":["457","1192","500","333"],"300":["502","1431","560","536"],"350":["762","1559","460 (*)","699 (*)"],"400":["838","1758","460 (*)","1010 (*)"],"450":["914","1942","610 (*)","1205 (*)"],"500":["991","2145","610 (*)","1720 (*)"],"550":["1092","2340","610 (*)","1920 (*)"],"600":["1143","2526","610 (*)","2580 (*)"]},"600":{"50":["292","427","250","33"],"65":["330","473","250","58"],"80":["356","538","300","63"],"100":["432","657","350","131"],"125":["508","770","400","182"],"150":["559","872","500","253"],"200":["660","1101","560","413"],"250":["787","1279","720","623"],"300":["838","1486","610 (*)","784 (*)"],"350":["889","1643","610 (*)","1288 (*)"],"400":["991","1798","610 (*)","1820 (*)"],"450":["1092","2101","610 (*)","2150 (*)"],"500":["1194","2259","710 (*)","2540 (*)"],"550":["1295","2405","760 (*)","2800 (*)"],"600":["1397","2545","760 (*)","3350 (*)"]},"900":{"50":["368","547","300","90"],"65":["419","700","350","110"],"80":["381","648","400","123"],"100":["457","729","450","148"],"125":["559","890","500","280"],"150":["610","1041","560","420"],"200":["737","1260","460 (*)","650 (*)"],"250":["838","1590","610 (*)","1160 (*)"],"300":["965","1795","610 (*)","1700 (*)"],"350":["1029","2025","760 (*)","2300 (*)"],"400":["1130","2170","760 (*)","2750 (*)"],"450":["1219","2345","760 (*)","3120 (*)"],"500":["1321","2610","760 (*)","3550 (*)"]},"1500":{"50":["368","574","350","117"],"65":["419","700","400","175"],"80":["470","806","450","240"],"100":["546","887","560","337"],"125":["673","995","560","485"],"150":["705","1079","305 (*)","680"],"200":["832","1370","610 (*)","1228 (*)"],"250":["991","1520","760 (*)","2218 (*)"],"300":["1130","1651","760 (*)","3260 (*)"],"350":["1257","1825","760 (*)","3990 (*)"],"400":["1384","1995","760 (*)","5420 (*)"]},"2500":{"50":["451","595","400","155"],"65":["508","675","450","215"],"80":["578","750","560","285"],"100":["673","805","610","405"],"125":["794","1010","610","715"],"150":["914","1200","460 (*)","1050 (*)"],"200":["1022","1346","610 (*)","1700 (*)"],"250":["1270","1500","760 (*)","2950 (*)"],"300":["1422","1700","760 (*)","4120 (*)"],"350":["1575","1950","760 (*)","5790 (*)"]}},"GLOBE VALVE":{"150":{"50":["203","341","200","22"],"65":["216","367","250","29"],"80":["241","375","250","40"],"100":["292","483","300","64"],"125":["356","537","300","77"],"150":["406","517","350","105"],"200":["495","590","400","154"],"250":["622","754","450","288"],"300":["698","941","640","507"],"350":["787","1085","640","520"],"400":["914","1250","460 (*)","810 (*)"]},"300":{"50":["267","349","200","31"],"65":["292","376","250","43"],"80":["318","430","250","57"],"100":["356","486","350","86"],"125":["400","560","400","130"],"150":["444","618","450","168"],"200":["559","937","560","280"],"250":["622","949","640","385"],"300":["711","995","460 (*)","671 (*)"]},"600":{"50":["292","425","250","35"],"65":["330","502","300","48"],"80":["356","521","350","73"],"100":["432","620","450","117"],"125":["508","756","500","245"],"150":["559","886","560","327"],"200":["660","932","460 (*)","482 (*)"],"250":["787","1040","610 (*)","700 (*)"],"300":["838","1280","760 (*)","900 (*)"]},"900":{"50":["368","478","350","105"],"65":["419","550","350","120"],"80":["381","614","450","131"],"100":["457","789","560","218"],"125":["559","825","560","235"],"150":["610","886","460 (*)","452 (*)"],"200":["737","932","610 (*)","710 (*)"]},"1500":{"50":["368","592","350","112"],"65":["419","605","450","175"],"80":["470","692","450","228"],"100":["546","907","460 (*)","336 (*)"],"125":["673","965","560 (*)","585 (*)"],"150":["705","1015","610 (*)","822 (*)"],"200":["832","1145","610 (*)","960 (*)"]},"2500":{"50":["451","635","350","135"],"65":["508","690","450","270"],"80":["578","745","460","335"],"100":["673","975","560 (*)","510 (*)"],"125":["794","1025","610 (*)","730 (*)"],"150":["914","1105","610 (*)","995 (*)"],"200":["1022","1225","610 (*)","1185 (*)"]}},"CHECK VALVE":{"150":{"50":["203","135","\u2014","17"],"65":["216","155","\u2014","21"],"80":["241","168","\u2014","29"],"100":["292","235","\u2014","42"],"125":["330","249","\u2014","59"],"150":["356","277","\u2014","68"],"200":["495","339","\u2014","118"],"250":["622","398","\u2014","197"],"300":["698","525","\u2014","302"],"350":["787","553","\u2014","372"],"400":["914","584","\u2014","570"],"450":["978","668","\u2014","665"],"500":["978","712","\u2014","900"],"550":["1067","725","\u2014","1100"],"600":["1295","740","\u2014","1359"],"650":["1295","780","\u2014","1850"],"700":["1448","810","\u2014","2000"],"750":["1524","1050","\u2014","2400"],"900":["1956","1390","\u2014","3380"]},"300":{"50":["267","158","\u2014","21"],"65":["292","167","\u2014","35"],"80":["318","188","\u2014","43"],"100":["356","259","\u2014","60"],"125":["400","281","\u2014","85"],"150":["444","319","\u2014","131"],"200":["533","401","\u2014","213"],"250":["622","483","\u2014","384"],"300":["711","555","\u2014","449"],"350":["838","585","\u2014","680"],"400":["864","615","\u2014","840"],"450":["978","643","\u2014","1025"],"500":["1016","681","\u2014","1180"]},"600":{"50":["292","197","\u2014","26"],"65":["330","207","\u2014","45"],"80":["356","231","\u2014","68"],"100":["432","281","\u2014","90"],"125":["508","319","\u2014","140"],"150":["559","362","\u2014","200"],"200":["660","437","\u2014","360"],"250":["787","490","\u2014","673"],"300":["838","528","\u2014","875"],"350":["889","572","\u2014","944"],"400":["991","660","\u2014","1220"]},"900":{"50":["368","240","\u2014","76"],"65":["419","250","\u2014","86"],"80":["381","260","\u2014","98"],"100":["457","320","\u2014","145"],"125":["559","350","\u2014","175"],"150":["610","382","\u2014","259"],"200":["737","530","\u2014","565"]},"1500":{"50":["368","265","\u2014","76"],"65":["419","275","\u2014","93"],"80":["470","290","\u2014","140"],"100":["546","385","\u2014","232"],"125":["673","430","\u2014","362"],"150":["705","470","\u2014","490"],"200":["832","625","\u2014","990"]},"2500":{"50":["451","315","\u2014","100"],"65":["508","345","\u2014","185"],"80":["578","380","\u2014","225"],"100":["673","410","\u2014","370"],"125":["794","495","\u2014","595"],"150":["914","560","\u2014","805"],"200":["1022","695","\u2014","1320"]}}};
+const PN_CLASS={6:150,10:150,16:150,25:300,40:300,63:600,100:600};
+let FLG=null;
+function fillDims(){
+ const ansi=$('std').value==='ANSI';
+ const dn=ansi?INCH_DN[$('size').value.slice(0,-1)]:parseInt($('size').value.slice(2));
+ const clsKey=ansi?$('cls').value:String(PN_CLASS[parseInt($('cls').value.slice(2))]||150);
+ let row=(CAT[$('type').value]||{})[clsKey]?.[dn];
+ let A='—',B='—',C='—',W='—';
+ if(row){ if(row.length===5){A=$('conn').value==='BW'?row[1]:row[0];[B,C,W]=row.slice(2);} else [A,B,C,W]=row; }
+ let flg=null;
+ if(FLG){ const set=ansi?FLG.ANSI?.[$('cls').value]:FLG.EN?.[$('cls').value.slice(2)];
+   flg=(set||[]).find(r=>r.dn===dn)||null; }
+ let fD='—',fK='—',fH='—',fBolt='—',fT='—';
+ if($('conn').value==='BW'){
+   const pipe=(FLG?.EN?.['16']||[]).find(r=>r.dn===dn)?.pipe;
+   fD=pipe?String(pipe):'—'; fT='BW';
+ }else if(flg){ fD=String(flg.D);fK=String(flg.K);fH=flg.n+'x'+flg.hole;fBolt=String(flg.bolt);fT=String(flg.t??'—'); }
+ const vals=[$('size').value,A,B,C,fD,fK,fH,fBolt,fT,W];
+ const tb=$('dimtab');
+ while(tb.rows[0].cells.length<vals.length)addDim();
+ vals.forEach((v,i)=>{const inp=tb.rows[1].cells[i]?.querySelector('input');if(inp)inp.value=v;});
+ if(W!=='—'&&!$('tbWeight').dataset.manual)$('tbWeight').value=W.replace(' (*)','')+'KG';
+}
+fetch('standards.html').then(r=>r.text()).then(t=>{
+ const m=t.match(/const DATA=(\{[\s\S]*?\});\n/);
+ if(m){FLG=JSON.parse(m[1]);fillDims();}
+}).catch(()=>{});
 function syncTop(){
- $('tbTitle').value=$('type').value;
- $('tbSize').value=$('size').value+' — '+clsText()+' — '+connText()+' — '+stdText();
+ if(!$('tbTitle').dataset.manual)$('tbTitle').value=$('type').value;
+ if(!$('tbSize').dataset.manual)$('tbSize').value=$('size').value+' — '+clsText()+' — '+connText()+' — '+stdText();
  $('tbNo').value=$('dwgno').value;
  draw();
 }
-['size','cls'].forEach(id=>$(id).addEventListener('change',syncTop));
+['size','cls'].forEach(id=>$(id).addEventListener('change',()=>{syncTop();fillDims();}));
 $('dwgno').addEventListener('input',syncTop);
-$('type').addEventListener('change',syncTop);
-$('conn').addEventListener('change',()=>{updateNotes();syncTop();});
-$('std').addEventListener('change',()=>{fillSizeClass();updateNotes();syncTop();});
+$('type').addEventListener('change',()=>{syncTop();fillDims();});
+$('conn').addEventListener('change',()=>{updateNotes();syncTop();fillDims();});
+$('std').addEventListener('change',()=>{fillSizeClass();updateNotes();syncTop();fillDims();});
+$('tbNo').addEventListener('input',()=>{$('dwgno').value=$('tbNo').value;});
+['tbTitle','tbSize','tbWeight'].forEach(id=>$(id).addEventListener('input',e=>{e.target.dataset.manual='1';}));
 function addPart(){const tb=$('parts');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
  r.innerHTML='<td style="width:36px"><input class="pin" value="'+(tb.rows.length)+'" aria-label="row"></td><td style="width:139px"><input class="pin" value="" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td>';}
 function delPart(){const tb=$('parts');if(tb.rows.length>1)tb.deleteRow(-1);}
@@ -163,5 +208,5 @@ function addDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>=14)return;
  tb.rows[0].insertAdjacentHTML('beforeend','<th><input class="din dh" value="" aria-label="dimension name"></th>');
  tb.rows[1].insertAdjacentHTML('beforeend','<td><input class="din" value="" aria-label="dimension value"></td>');}
 function delDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>1){tb.rows[0].deleteCell(-1);tb.rows[1].deleteCell(-1);}}
-fillSizeClass();updateNotes();syncTop();
+fillSizeClass();updateNotes();syncTop();fillDims();
 </script></body></html>
