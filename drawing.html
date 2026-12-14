@@ -27,9 +27,10 @@ button.alt{background:#2b3d5f;font-size:13px;padding:9px 10px}
 .din{width:100%;border:0;background:transparent;text-align:center;font-size:14px;font-family:Arial,sans-serif;padding:2px 0;color:#111;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.25;vertical-align:middle}
 .din.dh{font-weight:bold;font-size:11px;line-height:1.2}
 .dimtab tr.val .din{font-weight:bold}
-.parts{position:absolute;left:1105px;top:73px;width:344px;border-collapse:collapse;direction:ltr;font-size:10.5px;background:transparent;table-layout:fixed}
-.parts td{border:1px solid #111;padding:0 2px;text-align:center;min-height:22.5px;background:rgba(255,255,255,.94)}
-.pin{width:100%;border:0;background:transparent;text-align:center;font-size:10.5px;font-family:Arial,sans-serif;padding:3px 0;color:#111;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.25;vertical-align:middle}
+.parts{position:absolute;left:1106px;top:50px;width:344px;background:#fff;border-collapse:collapse;direction:ltr;font-size:10.5px;table-layout:fixed}
+.parts th,.parts td{border:1px solid #111;padding:0 2px;text-align:center;height:22.5px;background:#fff;vertical-align:middle}
+.parts th{font-size:11px;font-weight:bold}
+.pin{width:100%;height:21px;border:0;background:transparent;text-align:center;font-size:10.5px;font-family:Arial,sans-serif;padding:3px 0;color:#111;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.25;vertical-align:middle}
 .pin.mat{font-size:9.5px}
 input:focus,textarea:focus,.notes:focus{outline:2px dashed #c81e2d;outline-offset:-2px}
 @page{size:A4 landscape;margin:0}
@@ -59,7 +60,8 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <svg id="draw" viewBox="0 0 880 700"></svg>
 <div class="notes" id="notes" contenteditable="true" spellcheck="false">1.Special versions on request.<br>2.Other forms of flange sealing surfaces on request.<br>3.FLANGE DIMENSION: ASME 16.5<br>4.FACE TO FACE DIMENSION: ASME 16.10</div>
 <table class="dimtab" id="dimtab"><colgroup><col style="width:52px"><col style="width:92px"><col style="width:68px"><col style="width:92px"><col style="width:84px"><col style="width:88px"><col style="width:92px"><col style="width:70px"><col style="width:66px"><col style="width:96px"><col style="width:62px"></colgroup><tr><th><textarea class="din dh" aria-label="dimension name" rows="2">SIZE</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">FACE TO FACE</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">HEIGHT</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">HANDWHEEL Ø</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">FLANGE OD (ØD)</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">BOLT CIRCLE ØK</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">RAISED FACE OD</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">BOLT HOLES</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">BOLT SIZE</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">FLANGE THICKNESS (t)</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="2">WEIGHT (kg)</textarea></th></tr><tr class="val"><td><textarea class="din" aria-label="dimension value" rows="1">6&quot;</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">267</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">767</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">300</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">279.4</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">241.3</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">215.9</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">8x22.5</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">3/4&quot;</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">25.4</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">78</textarea></td></tr></table>
-<table class="parts" id="parts">
+<div class="tbcover" style="left:1104px;top:49px;width:347px;height:228px"></div>
+<table class="parts" id="parts"><thead><tr><th style="width:36px">ROW</th><th style="width:139px">PART</th><th style="width:130px">DESCRIPTION</th><th style="width:39px">QTY</th></tr></thead><tbody id="partsBody">
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">1</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">BODY</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A216 GR WCB</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">2</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">BONNET</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A216 GR WCB</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">3</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">DISC</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">A216-WCB+304</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
@@ -79,7 +81,7 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">17</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STUD</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A193 B7</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">18</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STUD NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A194 2H</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
 <tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">19</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">GASKET - Cl.150</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">Spiral Wound</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
-</table>
+</tbody></table>
 <div class="tbcover" style="left:1118px;top:754px;width:329px;height:107px"></div>
 <div class="tbcover" style="left:996px;top:865px;width:178px;height:30px"></div>
 <div class="tbcover" style="left:996px;top:899px;width:56px;height:109px"></div>
@@ -339,7 +341,7 @@ const PARTS={
 };
 let gatePartsHTML=null;
 function applyParts(){
- const tb=$('parts');
+ const tb=$('partsBody');
  if(!gatePartsHTML)gatePartsHTML=tb.innerHTML;
  if($('type').value==='BALL VALVE'){const rows=(BALL._parts||{})[$('subtype').value];if(rows){tb.innerHTML=rows.map((r,i)=>`<tr><td style="width:36px"><textarea class="pin" rows="1">${i+1}</textarea></td><td style="width:139px"><textarea class="pin" rows="1">${esc(r[0])}</textarea></td><td style="width:130px"><textarea class="pin mat" rows="1">${esc(r[1]||'—')}</textarea></td><td style="width:39px"><textarea class="pin" rows="1">1</textarea></td></tr>`).join('');}return;}
  if($('type').value==='PLUG VALVE'){const slug=$('subtype').value+'-'+($('conn').value==='BW'?'welded':'flanged');const rows=(PLUG._parts||{})[slug]||(PLUG._parts||{})[$('subtype').value+'-flanged'];if(rows){tb.innerHTML=rows.map((r,i)=>`<tr><td style="width:36px"><textarea class="pin" rows="1">${i+1}</textarea></td><td style="width:139px"><textarea class="pin" rows="1">${esc(r)}</textarea></td><td style="width:130px"><textarea class="pin mat" rows="1">—</textarea></td><td style="width:39px"><textarea class="pin" rows="1">1</textarea></td></tr>`).join('');}return;}
@@ -357,7 +359,7 @@ $('dwgno').addEventListener('input',syncTop);
 $('type').addEventListener('change',()=>{fillSubtypes();applyParts();updateNotes();syncTop();fillDims();});
 $('subtype').addEventListener('change',()=>{applyParts();updateNotes();syncTop();fillDims();});
 $('conn').addEventListener('change',()=>{updateNotes();syncTop();fillDims();});
-$('std').addEventListener('change',()=>{function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
+$('std').addEventListener('change',()=>{function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(el.classList.contains('pin')?21:18,el.scrollHeight)+'px';}}
 document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
 document.querySelectorAll('textarea.pin,textarea.din').forEach(autoGrow);
 document.addEventListener('keydown',e=>{
@@ -376,14 +378,14 @@ document.addEventListener('keydown',e=>{
 fillSizeClass();updateNotes();syncTop();fillDims();});
 $('tbNo').addEventListener('input',()=>{$('dwgno').value=$('tbNo').value;});
 ['tbTitle','tbSize','tbWeight'].forEach(id=>$(id).addEventListener('input',e=>{e.target.dataset.manual='1';}));
-function addPart(){const tb=$('parts');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
+function addPart(){const tb=$('partsBody');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
  r.innerHTML='<td style="width:36px"><textarea class="pin" aria-label="row" rows="1">'+(tb.rows.length)+'</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1"></textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1"></textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td>';}
-function delPart(){const tb=$('parts');if(tb.rows.length>1)tb.deleteRow(-1);}
+function delPart(){const tb=$('partsBody');if(tb.rows.length>1)tb.deleteRow(-1);}
 function addDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>=14)return;
  tb.rows[0].insertAdjacentHTML('beforeend','<th><textarea class="din dh" aria-label="dimension name" rows="1"></textarea></th>');
  tb.rows[1].insertAdjacentHTML('beforeend','<td><textarea class="din" aria-label="dimension value" rows="1"></textarea></td>');}
 function delDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>1){tb.rows[0].deleteCell(-1);tb.rows[1].deleteCell(-1);}}
-function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
+function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(el.classList.contains('pin')?21:18,el.scrollHeight)+'px';}}
 document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
 document.querySelectorAll('textarea.pin,textarea.din').forEach(autoGrow);
 document.addEventListener('keydown',e=>{
