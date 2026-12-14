@@ -36,7 +36,7 @@ input:focus,.notes:focus{outline:none}}
 <div class="bar">
 <div><h1>نقشه‌ساز — برنا</h1><div class="sub"><a href="index.html" style="color:#f2b8be">صفحه اصلی</a> • <a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
 <div class="f"><label>نوع شیر (دستی تایپ کن)</label><input id="type" value="GATE VALVE" size="16"></div>
-<div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — RTJ</option><option value="BW">جوشی — Butt Weld</option></select></div>
+<div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
 <div class="f"><label>سایز (دستی تایپ کن)</label><input id="size" value="DN150 (6&quot;)" size="14"></div>
 <div class="f"><label>کلاس (دستی تایپ کن)</label><input id="cls" value="150" size="8"></div>
@@ -91,11 +91,19 @@ function updateNotes(){
  const lines=$('notes').innerText.split('\n').map(x=>x.trim()).filter(Boolean);
  const first=lines[0]||'1.Special versions on request.';
  const conn={RF:'2.END CONNECTION: FLANGED, RAISED FACE (RF)',RTJ:'2.END CONNECTION: FLANGED, RING TYPE JOINT (RTJ)',BW:'2.END CONNECTION: BUTT WELD'}[$('conn').value];
- const std=$('std').value==='ANSI'
-  ? ($('conn').value==='BW'?'3.WELD END: ASME B16.25':'3.FLANGE DIMENSION: ASME B16.5 (ANSI)')
-  : '3.CONNECTION STANDARD: EN 1092-1';
- const f2f=$('std').value==='ANSI'?'4.FACE TO FACE DIMENSION: ASME B16.10':'4.FACE TO FACE DIMENSION: EN 558';
- $('notes').innerHTML=[first,conn,std,f2f].map(esc).join('<br>');
+ // Catalog-derived (JC Gate/Globe/Check + BORNA catalogs): RF/BW face-to-face,
+ // end flange ASME B16.5 / ISO 7005-1, butt-weld ASME B16.25,
+ // face-to-face ASME B16.10 / ISO 5752; EN flange dims per EN 1092-1.
+ let rest;
+ if($('std').value==='ANSI'){
+  rest=[$('conn').value==='BW'?'3.BUTT-WELD END DIMENSION: ASME B16.25':'3.END FLANGE DIMENSION: ASME B16.5',
+        '4.FACE TO FACE DIMENSION: ASME B16.10'];
+ }else if($('conn').value==='BW'){
+  rest=['3.FACE TO FACE DIMENSION: ISO 5752'];
+ }else{
+  rest=['3.END FLANGE DIMENSION: EN 1092-1','4.FACE TO FACE DIMENSION: ISO 5752'];
+ }
+ $('notes').innerHTML=[first,conn,...rest].map(esc).join('<br>');
 }
 function draw(){
  const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — CLASS '+$('cls').value.trim()+' — '+connText()+' — '+stdText());
