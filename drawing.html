@@ -42,6 +42,7 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <a class="homebtn" href="https://btpvalve.ir/" title="بازگشت به صفحه اصلی سایت">⌂ صفحه اصلی</a>
 <div><h1>نقشه‌ساز — برنا</h1><div class="sub"><a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
 <div class="f"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
+<div class="f" id="subWrap" style="display:none"><label>مدل چک‌ولو</label><select id="subtype"><option value="swing">Swing Check</option><option value="double">Double Plate</option><option value="single">Single Plate</option><option value="disc">Wafer Disc (Tilting)</option><option value="spring">Spring Loaded</option></select></div>
 <div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
 <div class="f"><label id="sizeLabel">سایز (اینچ)</label><select id="size"></select></div>
@@ -171,19 +172,27 @@ function updateNotes(){
  }
  $('notes').innerHTML=[first,conn,...rest].map(esc).join('<br>');
 }
+function schematicFile(){
+ const t=$('type').value, bw=$('conn').value==='BW';
+ if(t==='GATE VALVE')return bw?'gate-welded':'gate-flanged';
+ if(t==='GLOBE VALVE')return bw?'globe-welded':'globe-flanged';
+ if(t==='CHECK VALVE'){
+  const st=$('subtype').value;
+  if(st==='swing')return bw?'check-swing-welded':'check-swing-flanged';
+  return {double:'check-double-plate',single:'check-single-plate',disc:'check-wafer-disc',spring:'check-spring'}[st];
+ }
+ return null;
+}
 function draw(){
- const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — '+clsText()+' — '+connText()+' — '+stdText());
- if(/gate/i.test(t)){
-  $('draw').innerHTML=`<image href="assets/img/gate-khorasan-clean.png?v=1" x="150" y="8" width="540" height="660" preserveAspectRatio="xMidYMid meet"/>`;
+ $('subWrap').style.display=$('type').value==='CHECK VALVE'?'':'none';
+ const f=schematicFile();
+ if(f){ // catalog schematic, dimension letters removed, no caption on sheet
+  $('draw').innerHTML=`<image href="assets/img/schematics/${f}.png?v=1" x="20" y="5" width="840" height="690" preserveAspectRatio="xMidYMid meet"/>`;
   return;
  }
+ const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — '+clsText()+' — '+connText()+' — '+stdText());
  const flange=x=>`<rect x="${x}" y="380" width="34" height="220" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/>`+[410,455,525,570].map(y=>`<circle cx="${x+17}" cy="${y}" r="9" fill="#fff" stroke="#111" stroke-width="2"/>`).join('');
- let body,topY;
- if(/check/i.test(t)){topY=326;
-  body=`${flange(180)}${flange(666)}<path d="M214,410 L330,360 L550,360 L666,410 L666,570 L550,620 L330,620 L214,570 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/><ellipse cx="440" cy="360" rx="120" ry="34" fill="#dfe7f2" stroke="#111" stroke-width="3"/><line x1="380" y1="430" x2="500" y2="570" stroke="#111" stroke-width="7"/><circle cx="380" cy="430" r="11" fill="#fff" stroke="#111" stroke-width="3"/>`;
- }else{topY=79;
-  body=`${flange(180)}${flange(666)}<path d="M214,415 L345,380 L535,380 L666,415 L666,565 L535,600 L345,600 L214,565 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/><path d="M385,520 h110 l-18,55 h-74 Z" fill="#c9d6ea" stroke="#111" stroke-width="2.5"/><path d="M370,380 L385,255 L495,255 L510,380" fill="#eef2f8" stroke="#111" stroke-width="3"/><rect x="360" y="368" width="160" height="24" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/><path d="M400,255 L412,165 L468,165 L480,255" fill="none" stroke="#111" stroke-width="3"/><line x1="440" y1="590" x2="440" y2="105" stroke="#111" stroke-width="5"/><ellipse cx="440" cy="105" rx="150" ry="26" fill="none" stroke="#111" stroke-width="5"/><line x1="290" y1="105" x2="590" y2="105" stroke="#111" stroke-width="3"/><circle cx="440" cy="105" r="13" fill="#fff" stroke="#111" stroke-width="3"/>`;
- }
+ const body=`${flange(180)}${flange(666)}<path d="M214,415 L345,380 L535,380 L666,415 L666,565 L535,600 L345,600 L214,565 Z" fill="#eef2f8" stroke="#111" stroke-width="3"/><path d="M385,520 h110 l-18,55 h-74 Z" fill="#c9d6ea" stroke="#111" stroke-width="2.5"/><path d="M370,380 L385,255 L495,255 L510,380" fill="#eef2f8" stroke="#111" stroke-width="3"/><rect x="360" y="368" width="160" height="24" fill="#dfe7f2" stroke="#111" stroke-width="2.5"/><path d="M400,255 L412,165 L468,165 L480,255" fill="none" stroke="#111" stroke-width="3"/><line x1="440" y1="590" x2="440" y2="105" stroke="#111" stroke-width="5"/><ellipse cx="440" cy="105" rx="150" ry="26" fill="none" stroke="#111" stroke-width="5"/><line x1="290" y1="105" x2="590" y2="105" stroke="#111" stroke-width="3"/><circle cx="440" cy="105" r="13" fill="#fff" stroke="#111" stroke-width="3"/>`;
  $('draw').innerHTML=`<text x="440" y="26" text-anchor="middle" direction="ltr" font-size="24" font-weight="bold" fill="#101c33">${label}</text>${body}<line x1="120" y1="490" x2="760" y2="490" stroke="#999" stroke-dasharray="16 6 3 6"/>`;
 }
 
@@ -223,9 +232,32 @@ function syncTop(){
  $('tbNo').value=$('dwgno').value;
  draw();
 }
+
+// Parts presets from catalogs (JC Gate/Globe/Check BOM, wafer-check catalogs); editable after selection.
+const PARTS={
+ 'GATE VALVE':null, // keep sheet default 19-row Khorasan list, captured at load
+ 'GLOBE VALVE':[['BODY','ASTM A216 GR WCB'],['BONNET','ASTM A216 GR WCB'],['DISC','A105 + ER410'],['SEAT RING','A105 + Stellite'],['BACKSEAT','A182 Gr. F6a'],['STEM','A182 Gr. F6a'],['GLAND','A105'],['GLAND FLANGE','A105'],['STEM NUT','ASTM A439 GR D2'],['DISC NUT','A182 Gr. F6a'],['HANDWHEEL','Carbon Steel'],['HANDWHEEL NUT','Steel'],['BONNET BOLT & NUT','A193 B7 / A194 2H'],['EYE BOLT & NUT','A193 B7 / A194 2H'],['GASKET','Spiral Wound'],['STEM PACKING','Graphite']],
+ 'CHECK VALVE:swing':[['BODY','ASTM A216 GR WCB'],['DISC','A105 + ER410'],['SEAT RING','A105 + Stellite'],['COVER','ASTM A216 GR WCB'],['COVER BOLT & NUT','A193 B7 / A194 2H'],['BRACKET STUD & NUT','A193 B8 / A194 8'],['GASKET','Spiral Wound SS304'],['WASHER','AISI 410'],['DISC NUT','AISI 304'],['HINGE PIN','A182 Gr. F6a'],['SPLIT PIN','AISI 304'],['HINGE','ASTM A216 GR WCB'],['HINGE BRACKET','ASTM A216 GR WCB']],
+ 'CHECK VALVE:double':[['BODY','Carbon Steel'],['PLATE (DISC)','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SPRING','Stainless Steel'],['SEAT','EPDM / PTFE'],['STOP PIN','Stainless Steel'],['LIFTING EYE','Carbon Steel']],
+ 'CHECK VALVE:single':[['BODY','Carbon Steel'],['DISC (PLATE)','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SEAT','EPDM / PTFE'],['LIFTING LUG','Carbon Steel']],
+ 'CHECK VALVE:disc':[['BODY','Carbon Steel'],['DISC','Stainless Steel'],['HINGE PIN','Stainless Steel'],['SEAT','EPDM / PTFE'],['SPRING / COUNTERWEIGHT','-']],
+ 'CHECK VALVE:spring':[['BODY','Cast Iron / Steel'],['DISC','Stainless Steel'],['SPRING','Stainless Steel'],['SEAT / SEAL','EPDM'],['GUIDE','Stainless Steel']]
+};
+let gatePartsHTML=null;
+function applyParts(){
+ const tb=$('parts');
+ if(!gatePartsHTML)gatePartsHTML=tb.innerHTML;
+ const key=$('type').value==='CHECK VALVE'?'CHECK VALVE:'+$('subtype').value:$('type').value;
+ const rows=PARTS[key];
+ if(rows===null){tb.innerHTML=gatePartsHTML;return;}
+ if(!rows)return;
+ tb.innerHTML=rows.map((r,i)=>`<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">${i+1}</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">${esc(r[0])}</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">${esc(r[1])}</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>`).join('');
+}
+
 ['size','cls'].forEach(id=>$(id).addEventListener('change',()=>{syncTop();fillDims();}));
 $('dwgno').addEventListener('input',syncTop);
-$('type').addEventListener('change',()=>{syncTop();fillDims();});
+$('type').addEventListener('change',()=>{applyParts();syncTop();fillDims();});
+$('subtype').addEventListener('change',()=>{applyParts();syncTop();fillDims();});
 $('conn').addEventListener('change',()=>{updateNotes();syncTop();fillDims();});
 $('std').addEventListener('change',()=>{function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
 document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
