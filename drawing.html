@@ -13,25 +13,28 @@ button.alt{background:#2b3d5f;font-size:13px;padding:9px 10px}
 .wrap{padding:18px;overflow:auto}
 .sheet{background:#fff;width:1500px;height:1060px;margin:auto;position:relative;box-shadow:0 6px 30px #0008}
 .dxf{position:absolute;inset:0;width:1500px;height:1060px}
-.dyn{position:absolute;direction:ltr;background:#fff;color:#111;font-family:Arial,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;border:0;padding:0}
+.dyn{position:absolute;direction:ltr;background:#fff;color:#111;font-family:Arial,sans-serif;text-align:center;overflow:hidden;border:0;padding:0;resize:none;white-space:pre-wrap;word-break:break-word}
+.tbcover{position:absolute;background:#fff}
+.tblabel{position:absolute;direction:ltr;color:#111;font-family:Arial,sans-serif;font-weight:bold;font-style:italic;text-align:center;white-space:nowrap;overflow:hidden;pointer-events:none}
+.tbcompany{position:absolute;direction:ltr;color:#111;font-family:Arial,sans-serif;font-weight:bold;font-style:italic;text-align:center;line-height:1.25;pointer-events:none}
 #draw{position:absolute;left:55px;top:55px;width:1030px;height:650px}
 .notes{position:absolute;left:60px;bottom:150px;width:700px;font-size:15px;line-height:1.85;direction:ltr;text-align:left;font-family:'Courier New',monospace;font-weight:bold;background:transparent;outline:none}
 .dimtab{position:absolute;left:60px;bottom:60px;border-collapse:collapse;direction:ltr;font-size:14px;background:#fff}
 .dimtab th,.dimtab td{border:1.5px solid #111;padding:2px 3px;text-align:center;white-space:nowrap}
 .dimtab tr.val td{background:#fde8ea}
-.din{width:70px;border:0;background:transparent;text-align:center;font-size:14px;font-family:Arial,sans-serif;padding:2px 0;color:#111}
+.din{width:70px;border:0;background:transparent;text-align:center;font-size:14px;font-family:Arial,sans-serif;padding:2px 0;color:#111;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.25;vertical-align:middle}
 .din.dh{font-weight:bold}
 .dimtab tr.val .din{font-weight:bold}
 .parts{position:absolute;left:1105px;top:73px;width:344px;border-collapse:collapse;direction:ltr;font-size:10.5px;background:transparent;table-layout:fixed}
-.parts td{border:1px solid #111;padding:0 2px;text-align:center;height:22.5px;overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.94)}
-.pin{width:100%;border:0;background:transparent;text-align:center;font-size:10.5px;font-family:Arial,sans-serif;padding:3px 0;color:#111}
+.parts td{border:1px solid #111;padding:0 2px;text-align:center;min-height:22.5px;background:rgba(255,255,255,.94)}
+.pin{width:100%;border:0;background:transparent;text-align:center;font-size:10.5px;font-family:Arial,sans-serif;padding:3px 0;color:#111;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.25;vertical-align:middle}
 .pin.mat{font-size:9.5px}
-input:focus,.notes:focus{outline:2px dashed #c81e2d;outline-offset:-2px}
+input:focus,textarea:focus,.notes:focus{outline:2px dashed #c81e2d;outline-offset:-2px}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{width:297mm;height:210mm;margin:0;padding:0;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bar{display:none}.wrap{padding:0;overflow:hidden;position:relative;width:297mm;height:210mm}
 .sheet{box-shadow:none;width:1500px;height:1060px;margin:0;position:absolute;left:0;top:0;transform:scale(0.7483);transform-origin:top left;page-break-after:avoid;page-break-inside:avoid;break-inside:avoid}
-input:focus,.notes:focus{outline:none}}
+input:focus,textarea:focus,.notes:focus{outline:none}}
 </style></head><body>
 <div class="bar">
 <div><h1>نقشه‌ساز — برنا</h1><div class="sub"><a href="index.html" style="color:#f2b8be">صفحه اصلی</a> • <a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
@@ -46,50 +49,75 @@ input:focus,.notes:focus{outline:none}}
 <button class="alt" onclick="addDim()">+ ستون ابعاد</button>
 <button class="alt" onclick="delDim()">− ستون ابعاد</button>
 <button onclick="window.print()">🖨 چاپ / PDF</button>
-<div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان و جدول ابعاد خودکار از کاتالوگ/استاندارد پر می‌شه (قابل ویرایش دستی)؛ فقط شماره نقشه دستیه.</div>
+<div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان و جدول ابعاد خودکار از کاتالوگ/استاندارد پر می‌شه (قابل ویرایش دستی)؛ فقط شماره نقشه دستیه. توی خانه‌های برگه Shift+Enter خط جدید می‌ده و Enter تنها می‌ره خانه بعدی.</div>
 </div>
-<div class="wrap"><div class="sheet"><img class="dxf" src="assets/img/jadval-btp-a4-l.svg?v=1" alt="">
+<div class="wrap"><div class="sheet"><img class="dxf" src="assets/img/jadval-btp-a4-l.svg?v=2" alt="">
 <svg id="draw" viewBox="0 0 880 700"></svg>
 <div class="notes" id="notes" contenteditable="true" spellcheck="false">1.Special versions on request.<br>2.Other forms of flange sealing surfaces on request.<br>3.FLANGE DIMENSION: ASME 16.5<br>4.FACE TO FACE DIMENSION: ASME 16.10</div>
-<table class="dimtab" id="dimtab"><tr><th><input class="din dh" value="SIZE" aria-label="dimension name"></th><th><input class="din dh" value="A" aria-label="dimension name"></th><th><input class="din dh" value="B" aria-label="dimension name"></th><th><input class="din dh" value="C" aria-label="dimension name"></th><th><input class="din dh" value="FLG ØD" aria-label="dimension name"></th><th><input class="din dh" value="ØK" aria-label="dimension name"></th><th><input class="din dh" value="HOLES" aria-label="dimension name"></th><th><input class="din dh" value="BOLT" aria-label="dimension name"></th><th><input class="din dh" value="t" aria-label="dimension name"></th><th><input class="din dh" value="WEIGHT" aria-label="dimension name"></th></tr><tr class="val"><td><input class="din" value="6&quot;" aria-label="dimension value"></td><td><input class="din" value="267" aria-label="dimension value"></td><td><input class="din" value="767" aria-label="dimension value"></td><td><input class="din" value="300" aria-label="dimension value"></td><td><input class="din" value="279.4" aria-label="dimension value"></td><td><input class="din" value="241.3" aria-label="dimension value"></td><td><input class="din" value="8x22.2" aria-label="dimension value"></td><td><input class="din" value="3/4&quot;" aria-label="dimension value"></td><td><input class="din" value="25.4" aria-label="dimension value"></td><td><input class="din" value="78" aria-label="dimension value"></td></tr></table>
+<table class="dimtab" id="dimtab"><tr><th><textarea class="din dh" aria-label="dimension name" rows="1">SIZE</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">A</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">B</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">C</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">FLG ØD</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">ØK</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">HOLES</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">BOLT</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">t</textarea></th><th><textarea class="din dh" aria-label="dimension name" rows="1">WEIGHT</textarea></th></tr><tr class="val"><td><textarea class="din" aria-label="dimension value" rows="1">6&quot;</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">267</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">767</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">300</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">279.4</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">241.3</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">8x22.2</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">3/4&quot;</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">25.4</textarea></td><td><textarea class="din" aria-label="dimension value" rows="1">78</textarea></td></tr></table>
 <table class="parts" id="parts">
-<tr><td style="width:36px"><input class="pin" value="1" aria-label="row"></td><td style="width:139px"><input class="pin" value="BODY" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A216 GR WCB" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="2" aria-label="row"></td><td style="width:139px"><input class="pin" value="BONNET" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A216 GR WCB" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="3" aria-label="row"></td><td style="width:139px"><input class="pin" value="DISC" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="A216-WCB+304" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="4" aria-label="row"></td><td style="width:139px"><input class="pin" value="SEAT RING" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="304" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="5" aria-label="row"></td><td style="width:139px"><input class="pin" value="STEM" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="304" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="6" aria-label="row"></td><td style="width:139px"><input class="pin" value="BACK SEAT BUSH" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="13%CR" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="7" aria-label="row"></td><td style="width:139px"><input class="pin" value="PACKING" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="PTFE" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="8" aria-label="row"></td><td style="width:139px"><input class="pin" value="GLAND" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="13%CR" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="9" aria-label="row"></td><td style="width:139px"><input class="pin" value="GLAND FLANGE" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="A216-WCB" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="10" aria-label="row"></td><td style="width:139px"><input class="pin" value="STEM NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A439 GR D2C" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="11" aria-label="row"></td><td style="width:139px"><input class="pin" value="RETAINER NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="CARBON STEEL" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="12" aria-label="row"></td><td style="width:139px"><input class="pin" value="HANDWHEEL" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="Malleable Iron" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="13" aria-label="row"></td><td style="width:139px"><input class="pin" value="HANDWHEEL NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="CARBON STEEL" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="14" aria-label="row"></td><td style="width:139px"><input class="pin" value="EYE BOLT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="CARBON STEEL" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="15" aria-label="row"></td><td style="width:139px"><input class="pin" value="EYE NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="CARBON STEEL" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="16" aria-label="row"></td><td style="width:139px"><input class="pin" value="GROOVE PIN" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="CARBON STEEL" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="17" aria-label="row"></td><td style="width:139px"><input class="pin" value="STUD" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A193 B7" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="18" aria-label="row"></td><td style="width:139px"><input class="pin" value="STUD NUT" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="ASTM A194 2H" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
-<tr><td style="width:36px"><input class="pin" value="19" aria-label="row"></td><td style="width:139px"><input class="pin" value="GASKET - Cl.150" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="Spiral Wound" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">1</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">BODY</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A216 GR WCB</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">2</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">BONNET</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A216 GR WCB</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">3</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">DISC</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">A216-WCB+304</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">4</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">SEAT RING</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">304</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">5</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STEM</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">304</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">6</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">BACK SEAT BUSH</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">13%CR</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">7</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">PACKING</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">PTFE</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">8</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">GLAND</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">13%CR</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">9</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">GLAND FLANGE</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">A216-WCB</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">10</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STEM NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A439 GR D2C</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">11</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">RETAINER NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">CARBON STEEL</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">12</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">HANDWHEEL</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">Malleable Iron</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">13</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">HANDWHEEL NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">CARBON STEEL</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">14</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">EYE BOLT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">CARBON STEEL</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">15</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">EYE NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">CARBON STEEL</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">16</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">GROOVE PIN</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">CARBON STEEL</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">17</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STUD</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A193 B7</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">18</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">STUD NUT</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">ASTM A194 2H</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
+<tr><td style="width:36px"><textarea class="pin" aria-label="row" rows="1">19</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1">GASKET - Cl.150</textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1">Spiral Wound</textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td></tr>
 </table>
-<input class="dyn" id="tbTitle" value="GATE VALVE" style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
-<input class="dyn" id="tbSize" value="6&quot; — CLASS 150 — FLANGED RF — ANSI" style="left:1118px;top:838px;width:330px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
-<input class="dyn" id="tbMat" value="WCB" style="left:1227px;top:888px;width:64px;height:58px;font-size:11px;font-weight:bold;line-height:58px">
-<input class="dyn" id="tbWeight" value="78KG" style="left:1339px;top:923px;width:64px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
-<input class="dyn" id="tbTol" value="ACC. TO ISO 2768-MK" style="left:995px;top:903px;width:178px;height:19px;font-size:11px;font-weight:bold;line-height:19px">
-<input class="dyn" id="tbScale" value="1/1" style="left:1177px;top:906px;width:46px;height:37px;font-size:16px;font-weight:bold;line-height:37px">
-<input class="dyn" id="tbSheet" value="1/1" style="left:1294px;top:906px;width:42px;height:37px;font-size:16px;font-weight:bold;line-height:37px">
-<input class="dyn" id="tbPaper" value="A4" style="left:1340px;top:901px;width:61px;height:21px;font-size:16px;font-weight:bold;line-height:21px">
-<input class="dyn" id="tbRev" value="**" style="left:1405px;top:901px;width:43px;height:21px;font-size:14px;font-weight:bold;line-height:21px">
-<input class="dyn" id="tbVer" value="**" style="left:1405px;top:929px;width:43px;height:15px;font-size:12px;font-weight:bold;line-height:15px">
-<input class="dyn" id="tbDrawnDate" value="..../..." style="left:995px;top:932px;width:56px;height:14px;font-size:10px;line-height:14px">
-<input class="dyn" id="tbCheckedDate" value="..../..." style="left:1055px;top:932px;width:56px;height:14px;font-size:10px;line-height:14px">
-<input class="dyn" id="tbApprovedDate" value="..../..." style="left:1115px;top:932px;width:58px;height:14px;font-size:10px;line-height:14px">
-<textarea class="dyn" id="tbDrawnName" style="left:995px;top:964px;width:56px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left">Prof: AI MIMI</textarea>
-<textarea class="dyn" id="tbCheckedName" style="left:1055px;top:964px;width:56px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left"></textarea>
-<textarea class="dyn" id="tbApprovedName" style="left:1115px;top:964px;width:58px;height:44px;font-size:12px;font-weight:bold;line-height:15px;resize:none;text-align:left"></textarea>
-<input class="dyn" id="tbNo" value="BTP-GV-001" style="left:1178px;top:976px;width:270px;height:28px;font-size:18px;font-weight:bold;letter-spacing:2px;line-height:28px">
+<div class="tbcover" style="left:1118px;top:754px;width:329px;height:107px"></div>
+<div class="tbcover" style="left:996px;top:865px;width:178px;height:30px"></div>
+<div class="tbcover" style="left:996px;top:899px;width:56px;height:109px"></div>
+<div class="tbcover" style="left:1056px;top:899px;width:57px;height:109px"></div>
+<div class="tbcover" style="left:1117px;top:899px;width:57px;height:109px"></div>
+<div class="tbcover" style="left:1178px;top:865px;width:44px;height:85px"></div>
+<div class="tbcover" style="left:1226px;top:865px;width:66px;height:85px"></div>
+<div class="tbcover" style="left:1296px;top:865px;width:39px;height:85px"></div>
+<div class="tbcover" style="left:1339px;top:865px;width:63px;height:85px"></div>
+<div class="tbcover" style="left:1406px;top:865px;width:41px;height:85px"></div>
+<div class="tbcover" style="left:1178px;top:954px;width:269px;height:54px"></div>
+<div class="tbcompany" style="left:996px;top:822px;width:118px;font-size:13px">BORNA TAJHIZE<br>PARSIAN</div>
+<div class="tblabel" style="left:1124px;top:811px;width:180px;height:17px;font-size:13px;line-height:17px;text-align:left;padding-left:6px">NAME OF PART:</div>
+<div class="tblabel" style="left:996px;top:865px;width:178px;height:15px;font-size:11px;line-height:15px;">GENERAL TOLERANCE:</div>
+<div class="tblabel" style="left:996px;top:899px;width:56px;height:14px;font-size:10px;line-height:14px;">DRAWN</div>
+<div class="tblabel" style="left:1056px;top:899px;width:57px;height:13px;font-size:9px;line-height:13px;">CHECKED</div>
+<div class="tblabel" style="left:1117px;top:899px;width:57px;height:13px;font-size:9px;line-height:13px;">APPROVED</div>
+<div class="tblabel" style="left:1178px;top:865px;width:44px;height:15px;font-size:11px;line-height:15px;">SCALE:</div>
+<div class="tblabel" style="left:1226px;top:865px;width:66px;height:14px;font-size:10px;line-height:14px;">MATERIAL:</div>
+<div class="tblabel" style="left:1296px;top:865px;width:39px;height:14px;font-size:10px;line-height:14px;">SHEET:</div>
+<div class="tblabel" style="left:1339px;top:865px;width:63px;height:15px;font-size:11px;line-height:15px;">SIZE:</div>
+<div class="tblabel" style="left:1406px;top:865px;width:41px;height:15px;font-size:11px;line-height:15px;">RE:</div>
+<div class="tblabel" style="left:1339px;top:902px;width:63px;height:13px;font-size:9px;line-height:13px;">WEIGHT:</div>
+<div class="tblabel" style="left:1406px;top:902px;width:41px;height:13px;font-size:9px;line-height:13px;">VER:</div>
+<div class="tblabel" style="left:1178px;top:954px;width:269px;height:17px;font-size:13px;line-height:17px;">DRAWING NUMBER:</div>
+<textarea class="dyn" id="tbTitle" rows="1" spellcheck="false" style="left:1120px;top:756px;width:325px;height:50px;font-size:26px;font-weight:bold;line-height:31px;padding-top:8px">GATE VALVE</textarea>
+<textarea class="dyn" id="tbSize" rows="1" spellcheck="false" style="left:1120px;top:830px;width:325px;height:30px;font-size:13px;font-weight:bold;line-height:15px;padding-top:6px">6" — CLASS 150 — FLANGED RF — ANSI</textarea>
+<textarea class="dyn" id="tbTol" rows="1" spellcheck="false" style="left:996px;top:880px;width:178px;height:16px;font-size:11px;font-weight:bold;line-height:13px;">ACC. TO ISO 2768-MK</textarea>
+<textarea class="dyn" id="tbDrawnDate" rows="1" spellcheck="false" style="left:996px;top:913px;width:56px;height:16px;font-size:10px;font-weight:normal;line-height:12px;">..../...</textarea>
+<textarea class="dyn" id="tbCheckedDate" rows="1" spellcheck="false" style="left:1056px;top:913px;width:57px;height:16px;font-size:10px;font-weight:normal;line-height:12px;">..../...</textarea>
+<textarea class="dyn" id="tbApprovedDate" rows="1" spellcheck="false" style="left:1117px;top:913px;width:57px;height:16px;font-size:10px;font-weight:normal;line-height:12px;">..../...</textarea>
+<textarea class="dyn" id="tbDrawnName" rows="1" spellcheck="false" style="left:998px;top:933px;width:52px;height:72px;font-size:11px;font-weight:bold;line-height:13px;text-align:left">Prof: AI MIMI</textarea>
+<textarea class="dyn" id="tbCheckedName" rows="1" spellcheck="false" style="left:1058px;top:933px;width:53px;height:72px;font-size:11px;font-weight:bold;line-height:13px;text-align:left"></textarea>
+<textarea class="dyn" id="tbApprovedName" rows="1" spellcheck="false" style="left:1119px;top:933px;width:53px;height:72px;font-size:11px;font-weight:bold;line-height:13px;text-align:left"></textarea>
+<textarea class="dyn" id="tbScale" rows="1" spellcheck="false" style="left:1178px;top:882px;width:44px;height:66px;font-size:16px;font-weight:bold;line-height:19px;padding-top:20px">1/1</textarea>
+<textarea class="dyn" id="tbMat" rows="1" spellcheck="false" style="left:1226px;top:882px;width:66px;height:66px;font-size:12px;font-weight:bold;line-height:14px;padding-top:22px">WCB</textarea>
+<textarea class="dyn" id="tbSheet" rows="1" spellcheck="false" style="left:1296px;top:882px;width:39px;height:66px;font-size:16px;font-weight:bold;line-height:19px;padding-top:20px">1/1</textarea>
+<textarea class="dyn" id="tbPaper" rows="1" spellcheck="false" style="left:1339px;top:880px;width:63px;height:21px;font-size:15px;font-weight:bold;line-height:18px;">A4</textarea>
+<textarea class="dyn" id="tbWeight" rows="1" spellcheck="false" style="left:1339px;top:915px;width:63px;height:33px;font-size:14px;font-weight:bold;line-height:17px;padding-top:6px">78KG</textarea>
+<textarea class="dyn" id="tbRev" rows="1" spellcheck="false" style="left:1406px;top:880px;width:41px;height:21px;font-size:14px;font-weight:bold;line-height:17px;">**</textarea>
+<textarea class="dyn" id="tbVer" rows="1" spellcheck="false" style="left:1406px;top:915px;width:41px;height:33px;font-size:13px;font-weight:bold;line-height:15px;padding-top:6px">**</textarea>
+<textarea class="dyn" id="tbNo" rows="1" spellcheck="false" style="left:1180px;top:972px;width:265px;height:36px;font-size:18px;font-weight:bold;line-height:21px;letter-spacing:2px;padding-top:6px">BTP-GV-001</textarea>
 </div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -181,7 +209,7 @@ function fillDims(){
  const vals=[$('size').value,A,B,C,fD,fK,fH,fBolt,fT,W];
  const tb=$('dimtab');
  while(tb.rows[0].cells.length<vals.length)addDim();
- vals.forEach((v,i)=>{const inp=tb.rows[1].cells[i]?.querySelector('input');if(inp)inp.value=v;});
+ vals.forEach((v,i)=>{const inp=tb.rows[1].cells[i]?.querySelector('textarea,input');if(inp)inp.value=v;});
  if(W!=='—'&&!$('tbWeight').dataset.manual)$('tbWeight').value=W.replace(' (*)','')+'KG';
 }
 fetch('standards.html').then(r=>r.text()).then(t=>{
@@ -198,15 +226,47 @@ function syncTop(){
 $('dwgno').addEventListener('input',syncTop);
 $('type').addEventListener('change',()=>{syncTop();fillDims();});
 $('conn').addEventListener('change',()=>{updateNotes();syncTop();fillDims();});
-$('std').addEventListener('change',()=>{fillSizeClass();updateNotes();syncTop();fillDims();});
+$('std').addEventListener('change',()=>{function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
+document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
+document.querySelectorAll('textarea.pin,textarea.din').forEach(autoGrow);
+document.addEventListener('keydown',e=>{
+ const el=e.target;
+ if(e.key!=='Enter'||el.id==='notes')return; // notes: Enter/Shift+Enter both newline
+ if(!el.matches('textarea.dyn,textarea.pin,textarea.din,#dwgno'))return;
+ if(e.shiftKey){ // newline inside the field (textarea default); grow table cells after insert
+   setTimeout(()=>autoGrow(el),0); return;
+ }
+ e.preventDefault(); // Enter alone: commit and move to next editable sheet field
+ const fields=[...document.querySelectorAll('.sheet textarea.dyn,.sheet textarea.pin,.sheet textarea.din')];
+ const i=fields.indexOf(el);
+ if(i>=0&&i<fields.length-1){fields[i+1].focus();fields[i+1].select?.();}
+ else el.blur();
+});
+fillSizeClass();updateNotes();syncTop();fillDims();});
 $('tbNo').addEventListener('input',()=>{$('dwgno').value=$('tbNo').value;});
 ['tbTitle','tbSize','tbWeight'].forEach(id=>$(id).addEventListener('input',e=>{e.target.dataset.manual='1';}));
 function addPart(){const tb=$('parts');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
- r.innerHTML='<td style="width:36px"><input class="pin" value="'+(tb.rows.length)+'" aria-label="row"></td><td style="width:139px"><input class="pin" value="" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td>';}
+ r.innerHTML='<td style="width:36px"><textarea class="pin" aria-label="row" rows="1">'+(tb.rows.length)+'</textarea></td><td style="width:139px"><textarea class="pin" aria-label="part" rows="1"></textarea></td><td style="width:130px"><textarea class="pin mat" aria-label="material" rows="1"></textarea></td><td style="width:39px"><textarea class="pin" aria-label="qty" rows="1">1</textarea></td>';}
 function delPart(){const tb=$('parts');if(tb.rows.length>1)tb.deleteRow(-1);}
 function addDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>=14)return;
- tb.rows[0].insertAdjacentHTML('beforeend','<th><input class="din dh" value="" aria-label="dimension name"></th>');
- tb.rows[1].insertAdjacentHTML('beforeend','<td><input class="din" value="" aria-label="dimension value"></td>');}
+ tb.rows[0].insertAdjacentHTML('beforeend','<th><textarea class="din dh" aria-label="dimension name" rows="1"></textarea></th>');
+ tb.rows[1].insertAdjacentHTML('beforeend','<td><textarea class="din" aria-label="dimension value" rows="1"></textarea></td>');}
 function delDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>1){tb.rows[0].deleteCell(-1);tb.rows[1].deleteCell(-1);}}
+function autoGrow(el){if(el.classList.contains('pin')||el.classList.contains('din')){el.style.height='auto';el.style.height=Math.max(18,el.scrollHeight)+'px';}}
+document.addEventListener('input',e=>{if(e.target.matches('textarea.pin,textarea.din'))autoGrow(e.target);});
+document.querySelectorAll('textarea.pin,textarea.din').forEach(autoGrow);
+document.addEventListener('keydown',e=>{
+ const el=e.target;
+ if(e.key!=='Enter'||el.id==='notes')return; // notes: Enter/Shift+Enter both newline
+ if(!el.matches('textarea.dyn,textarea.pin,textarea.din,#dwgno'))return;
+ if(e.shiftKey){ // newline inside the field (textarea default); grow table cells after insert
+   setTimeout(()=>autoGrow(el),0); return;
+ }
+ e.preventDefault(); // Enter alone: commit and move to next editable sheet field
+ const fields=[...document.querySelectorAll('.sheet textarea.dyn,.sheet textarea.pin,.sheet textarea.din')];
+ const i=fields.indexOf(el);
+ if(i>=0&&i<fields.length-1){fields[i+1].focus();fields[i+1].select?.();}
+ else el.blur();
+});
 fillSizeClass();updateNotes();syncTop();fillDims();
 </script></body></html>
