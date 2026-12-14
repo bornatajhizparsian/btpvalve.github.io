@@ -38,15 +38,15 @@ input:focus,.notes:focus{outline:none}}
 <div class="f"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
 <div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
-<div class="f"><label>سایز (دستی تایپ کن)</label><input id="size" value="DN150 (6&quot;)" size="14"></div>
-<div class="f"><label>کلاس (دستی تایپ کن)</label><input id="cls" value="150" size="8"></div>
-<div class="f"><label>شماره نقشه</label><input id="dwgno" value="BTP-GV-001" size="12"></div>
+<div class="f"><label id="sizeLabel">سایز (اینچ)</label><select id="size"></select></div>
+<div class="f"><label id="clsLabel">کلاس</label><select id="cls"></select></div>
+<div class="f"><label>شماره نقشه (دستی)</label><input id="dwgno" value="BTP-GV-001" size="12"></div>
 <button class="alt" onclick="addPart()">+ ردیف قطعه</button>
 <button class="alt" onclick="delPart()">− ردیف قطعه</button>
 <button class="alt" onclick="addDim()">+ ستون ابعاد</button>
 <button class="alt" onclick="delDim()">− ستون ابعاد</button>
 <button onclick="window.print()">🖨 چاپ / PDF</button>
-<div class="hint">کانکشن و استاندارد رو انتخاب کن؛ بقیه دستی تایپ می‌شه — روی خود برگه هم می‌تونی تایپ کنی.</div>
+<div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان؛ فقط شماره نقشه دستیه.</div>
 </div>
 <div class="wrap"><div class="sheet"><img class="dxf" src="assets/img/jadval-btp-a4-l.svg?v=1" alt="">
 <svg id="draw" viewBox="0 0 880 700"></svg>
@@ -74,7 +74,7 @@ input:focus,.notes:focus{outline:none}}
 <tr><td style="width:36px"><input class="pin" value="19" aria-label="row"></td><td style="width:139px"><input class="pin" value="GASKET - Cl.150" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="Spiral Wound" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td></tr>
 </table>
 <input class="dyn" id="tbTitle" value="GATE VALVE" readonly style="left:1118px;top:754px;width:330px;height:52px;font-size:24px;font-weight:bold;line-height:52px">
-<input class="dyn" id="tbSize" value="DN150 (6&quot;) — CLASS 150 — FLANGED RF — ANSI" style="left:1118px;top:838px;width:330px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
+<input class="dyn" id="tbSize" value="6&quot; — CLASS 150 — FLANGED RF — ANSI" style="left:1118px;top:838px;width:330px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
 <input class="dyn" id="tbMat" value="WCB" style="left:1227px;top:888px;width:64px;height:58px;font-size:11px;font-weight:bold;line-height:58px">
 <input class="dyn" id="tbWeight" value="78KG" style="left:1339px;top:923px;width:64px;height:24px;font-size:13px;font-weight:bold;line-height:24px">
 <input class="dyn" id="tbNo" value="BTP-GV-001" style="left:1178px;top:976px;width:270px;height:28px;font-size:18px;font-weight:bold;letter-spacing:2px;line-height:28px">
@@ -87,6 +87,31 @@ function dim(x1,y1,x2,y2,label,vert){const a=vert?`M${x1},${y1} l-5,12 h10 z M${
  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c81e2d" stroke-width="1.6"/><path d="${a}" fill="#c81e2d"/><text x="${vert?mx+52:mx}" y="${my-8}" text-anchor="middle" font-size="21" font-weight="bold" fill="#c81e2d">${label}</text>`}
 const connText=()=>({RF:'FLANGED RF',RTJ:'FLANGED RTJ',BW:'BUTT WELD'}[$('conn').value]);
 const stdText=()=>$('std').value==='ANSI'?'ANSI':'EN 1092-1';
+const ANSI_SIZES=['1/2','3/4','1','1-1/4','1-1/2','2','2-1/2','3','3-1/2','4','5','6','8','10','12','14','16','18','20','22','24','26','28','30','32','34','36','38','40','42','44','46','48'];
+const EN_SIZES=[15,20,25,32,40,50,65,80,90,100,125,150,200,250,300,350,400,450,500,550,600,650,700,750,800,850,900,950,1000,1050,1100,1150,1200];
+const INCH_DN={'1/2':15,'3/4':20,'1':25,'1-1/4':32,'1-1/2':40,'2':50,'2-1/2':65,'3':80,'3-1/2':90,'4':100,'5':125,'6':150,'8':200,'10':250,'12':300,'14':350,'16':400,'18':450,'20':500,'22':550,'24':600,'26':650,'28':700,'30':750,'32':800,'34':850,'36':900,'38':950,'40':1000,'42':1050,'44':1100,'46':1150,'48':1200};
+const lastCls={ANSI:'150',EN1092:'PN16'};
+const ANSI_CLASSES=[150,300,600,900,1500,2500];
+const EN_PN=[6,10,16,25,40,63,100];
+function fillSelect(id,opts,keep){
+ const el=$(id),prev=keep??el.value;
+ el.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+ if(opts.some(o=>o.v===prev))el.value=prev;
+}
+function fillSizeClass(){
+ const ansi=$('std').value==='ANSI', curSize=$('size').value, curCls=$('cls').value;
+ if(curCls&&(ansi?curCls.startsWith('PN'):!curCls.startsWith('PN')))lastCls[ansi?'EN1092':'ANSI']=curCls;
+ let wantSize=ansi?'6"':'DN150';
+ if(ansi&&curSize.endsWith('"'))wantSize=curSize;
+ if(!ansi&&curSize.startsWith('DN'))wantSize=curSize;
+ if(ansi&&curSize.startsWith('DN')){const inch=Object.keys(INCH_DN).find(k=>INCH_DN[k]==curSize.slice(2));if(inch)wantSize=inch+'"';}
+ if(!ansi&&curSize.endsWith('"')){const dn=INCH_DN[curSize.slice(0,-1)];if(dn)wantSize='DN'+dn;}
+ $('sizeLabel').textContent=ansi?'سایز (اینچ)':'سایز (DN)';
+ $('clsLabel').textContent=ansi?'کلاس':'فشار (PN)';
+ fillSelect('size',ansi?ANSI_SIZES.map(x=>({v:x+'"',t:x+'"'})):EN_SIZES.map(x=>({v:'DN'+x,t:'DN'+x})),wantSize);
+ fillSelect('cls',ansi?ANSI_CLASSES.map(x=>({v:String(x),t:'CLASS '+x})):EN_PN.map(x=>({v:'PN'+x,t:'PN'+x})),lastCls[$('std').value]);
+}
+const clsText=()=>$('std').value==='ANSI'?'CLASS '+$('cls').value:$('cls').value;
 function updateNotes(){
  const lines=$('notes').innerText.split('\n').map(x=>x.trim()).filter(Boolean);
  const first=lines[0]||'1.Special versions on request.';
@@ -106,7 +131,7 @@ function updateNotes(){
  $('notes').innerHTML=[first,conn,...rest].map(esc).join('<br>');
 }
 function draw(){
- const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — CLASS '+$('cls').value.trim()+' — '+connText()+' — '+stdText());
+ const t=$('type').value.trim(),label=esc((t?t+' — ':'')+$('size').value.trim()+' — '+clsText()+' — '+connText()+' — '+stdText());
  if(/gate/i.test(t)){
   $('draw').innerHTML=`<image href="assets/img/gate-khorasan.png?v=2" x="150" y="8" width="540" height="660" preserveAspectRatio="xMidYMid meet"/><text x="20" y="24" font-size="17" font-weight="bold" fill="#101c33">${label}</text>`;
   return;
@@ -122,14 +147,15 @@ function draw(){
 }
 function syncTop(){
  $('tbTitle').value=$('type').value;
- $('tbSize').value=$('size').value+' — CLASS '+$('cls').value+' — '+connText()+' — '+stdText();
+ $('tbSize').value=$('size').value+' — '+clsText()+' — '+connText()+' — '+stdText();
  $('tbNo').value=$('dwgno').value;
  draw();
 }
-['size','cls','dwgno'].forEach(id=>$(id).addEventListener('input',syncTop));
+['size','cls'].forEach(id=>$(id).addEventListener('change',syncTop));
+$('dwgno').addEventListener('input',syncTop);
 $('type').addEventListener('change',syncTop);
-['conn','std'].forEach(id=>$(id).addEventListener('change',()=>{updateNotes();syncTop();}));
-$('tbNo').addEventListener('input',()=>{ $('dwgno').value=$('tbNo').value; });
+$('conn').addEventListener('change',()=>{updateNotes();syncTop();});
+$('std').addEventListener('change',()=>{fillSizeClass();updateNotes();syncTop();});
 function addPart(){const tb=$('parts');if(tb.rows.length>=28)return;const r=tb.insertRow(-1);
  r.innerHTML='<td style="width:36px"><input class="pin" value="'+(tb.rows.length)+'" aria-label="row"></td><td style="width:139px"><input class="pin" value="" aria-label="part"></td><td style="width:130px"><input class="pin mat" value="" aria-label="material"></td><td style="width:39px"><input class="pin" value="1" aria-label="qty"></td>';}
 function delPart(){const tb=$('parts');if(tb.rows.length>1)tb.deleteRow(-1);}
@@ -137,5 +163,5 @@ function addDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>=14)return;
  tb.rows[0].insertAdjacentHTML('beforeend','<th><input class="din dh" value="" aria-label="dimension name"></th>');
  tb.rows[1].insertAdjacentHTML('beforeend','<td><input class="din" value="" aria-label="dimension value"></td>');}
 function delDim(){const tb=$('dimtab');if(tb.rows[0].cells.length>1){tb.rows[0].deleteCell(-1);tb.rows[1].deleteCell(-1);}}
-updateNotes();syncTop();
+fillSizeClass();updateNotes();syncTop();
 </script></body></html>
