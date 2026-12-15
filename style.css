@@ -325,13 +325,13 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 .borna-chat.is-closed { display: none; }
-.borna-chat-close {
+.borna-chat-minimize {
   margin-inline-start: auto;
   background: transparent; color: #ccc; border: 1px solid #555;
   border-radius: 50%; width: 36px; height: 36px; flex: none;
   font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
 }
-.borna-chat-close:hover { color: #fff; border-color: var(--red); }
+.borna-chat-minimize:hover { color: #fff; border-color: var(--red); }
 .borna-chat-launcher {
   position: fixed;
   right: 20px;
@@ -340,7 +340,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; gap: 10px;
   background: var(--red); color: #fff; border: 0;
   border-radius: 999px; padding: 10px 18px 10px 12px;
-  font: inherit; font-weight: 800; font-size: 17px; cursor: pointer;
+  font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 .borna-chat-launcher .borna-chat-avatar { width: 36px; height: 36px; font-size: 18px; background: #fff; color: var(--red); }
@@ -352,8 +352,8 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; justify-content: center;
   font-size: 22px; font-weight: 900; flex: none;
 }
-.borna-chat-head strong { display: block; color: #fff; font-size: 20px; line-height: 1.4; }
-.borna-chat-head small { color: #aaa; font-size: 13px; }
+.borna-chat-head strong { display: block; color: #fff; font-size: 18px; line-height: 1.4; }
+.borna-chat-head small { color: #aaa; font-size: 12px; }
 .borna-chat-msgs {
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; gap: 8px;
@@ -361,7 +361,7 @@ a { color: inherit; text-decoration: none; }
 }
 .borna-msg {
   max-width: 88%; padding: 8px 12px; border-radius: 12px;
-  font-size: 15px; line-height: 1.8; white-space: normal;
+  font-size: 14px; line-height: 1.8; white-space: normal;
 }
 .borna-msg-bot { background: #262626; color: #eee; align-self: flex-start; border-bottom-right-radius: 4px; }
 .borna-msg-user { background: var(--red); color: #fff; align-self: flex-end; border-bottom-left-radius: 4px; }
@@ -369,13 +369,13 @@ a { color: inherit; text-decoration: none; }
 .borna-chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .borna-chat-chips button {
   background: transparent; color: #ddd; border: 1px solid #555;
-  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer;
+  border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .borna-chat-chips button:hover { border-color: var(--red); color: #fff; }
 .borna-chat-form { display: flex; gap: 8px; }
 .borna-chat-form input {
   flex: 1; min-width: 0; background: #1c1c1c; color: #fff;
-  border: 1px solid #444; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px;
+  border: 1px solid #444; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px;
 }
 .borna-chat-form input:focus { outline: none; border-color: var(--red); }
 .borna-chat-form button {
