@@ -10,7 +10,7 @@
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">ب</span>' +
       '<div><strong>برنا</strong><small>دستیار هوش مصنوعی شیرهای صنعتی</small></div>' +
-      '<button type="button" class="borna-chat-close" aria-label="بستن چت برنا">×</button>' +
+      '<button type="button" class="borna-chat-minimize" aria-label="کوچک کردن چت برنا" title="کوچک کردن">−</button>' +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
@@ -39,9 +39,9 @@
     if (open && focus) chat.querySelector(".borna-chat-form input").focus();
   }
   launcher.addEventListener("click", function () { setOpen(true, true); });
-  chat.querySelector(".borna-chat-close").addEventListener("click", function () { setOpen(false); });
-  // Full-height panel open on desktop; on phones start closed behind the launcher.
-  setOpen(window.matchMedia("(min-width: 901px)").matches);
+  chat.querySelector(".borna-chat-minimize").addEventListener("click", function () { setOpen(false); });
+  // Initially large and open (full-height right panel); minimize keeps the chat.
+  setOpen(true);
 
   var msgs = chat.querySelector(".borna-chat-msgs");
   var form = chat.querySelector(".borna-chat-form");
