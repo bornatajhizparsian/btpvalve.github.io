@@ -9,16 +9,16 @@
   chat.innerHTML =
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">ب</span>' +
-      '<div><strong>برنا</strong><small>دستیار هوش مصنوعی شیرهای صنعتی</small></div>' +
+      '<div><strong>برنا</strong><small>دستیار هوش مصنوعی ولوهای صنعتی</small></div>' +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
       '<button type="button">محصولات برنا چیه؟</button>' +
-      '<button type="button">برای بخار چه شیری مناسبه؟</button>' +
-      '<button type="button">شیر پروانه‌ای کجا کاربرد داره؟</button>' +
+      '<button type="button">برای بخار چه ولوئی مناسبه؟</button>' +
+      '<button type="button">Butterfly Valve کجا کاربرد داره؟</button>' +
     "</div>" +
     '<form class="borna-chat-form">' +
-      '<input type="text" maxlength="1000" placeholder="درباره شیرها بپرسید…" aria-label="سؤال درباره شیرها">' +
+      '<input type="text" maxlength="1000" placeholder="درباره ولوها بپرسید…" aria-label="سؤال درباره ولوها">' +
       '<button type="submit">ارسال</button>' +
     "</form>";
 
@@ -47,7 +47,7 @@
     return d;
   }
 
-  addMsg("bot", "سلام! من «برنا» هستم، دستیار هوش مصنوعی برنا تجهیز پارسیان. درباره شیرهای صنعتی و محصولاتمون هر سؤالی داری بپرس.");
+  addMsg("bot", "سلام! من برنام 👋 درباره ولوها هر سؤالی داری بپرس؛ مثلاً برای کارت چه ولوئی مناسبه، یا مشخصات و استانداردش چیه.");
 
   function ask(text) {
     text = (text || "").trim();
