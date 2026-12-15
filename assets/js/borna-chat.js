@@ -1,4 +1,4 @@
-/* Borna AI chatbot — floating right panel on btpvalve.ir (2026-12-15).
+/* Borna AI chatbot — footer panel (right side of footer) on btpvalve.ir (2026-12-15).
    Valve-only assistant «برنا»; backend is a Cloudflare Worker route
    (/borna-chat) that calls Gemini server-side, so it works from Iran IPs. */
 (function () {
@@ -10,7 +10,6 @@
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">ب</span>' +
       '<div><strong>برنا</strong><small>دستیار هوش مصنوعی شیرهای صنعتی</small></div>' +
-      '<button type="button" class="borna-chat-minimize" aria-label="کوچک کردن چت برنا" title="کوچک کردن">−</button>' +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
@@ -23,25 +22,12 @@
       '<button type="submit">ارسال</button>' +
     "</form>";
 
-  var launcher = document.createElement("button");
-  launcher.type = "button";
-  launcher.className = "borna-chat-launcher";
-  launcher.setAttribute("aria-label", "باز کردن چت برنا");
-  launcher.innerHTML = '<span class="borna-chat-avatar" aria-hidden="true">ب</span>برنا';
-
-  document.body.appendChild(chat);
-  document.body.appendChild(launcher);
-
-  function setOpen(open, focus) {
-    chat.classList.toggle("is-closed", !open);
-    launcher.classList.toggle("is-hidden", open);
-    launcher.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open && focus) chat.querySelector(".borna-chat-form input").focus();
+  var footerInner = document.querySelector(".footer-inner");
+  if (footerInner) {
+    footerInner.insertBefore(chat, footerInner.firstChild);
+  } else {
+    document.body.appendChild(chat);
   }
-  launcher.addEventListener("click", function () { setOpen(true, true); });
-  chat.querySelector(".borna-chat-minimize").addEventListener("click", function () { setOpen(false); });
-  // Initially large and open (full-height right panel); minimize keeps the chat.
-  setOpen(true);
 
   var msgs = chat.querySelector(".borna-chat-msgs");
   var form = chat.querySelector(".borna-chat-form");
