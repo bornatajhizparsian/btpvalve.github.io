@@ -4,22 +4,39 @@
 (function () {
   if (document.querySelector(".borna-chat")) return;
 
+  var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var T = EN ? {
+    avatar: "B", name: "Borna", sub: "AI assistant for industrial valves",
+    chips: ["What products does BORNA make?", "Which valve is best for steam?", "Where is a Butterfly Valve used?"],
+    placeholder: "Ask about valves…", aria: "Question about valves", send: "Send",
+    hello: "Hi! I'm Borna 👋 Ask me anything about valves — for example which valve suits your job, or its specs and standards.",
+    thinking: "Borna is thinking…",
+    fail: "I couldn't answer just now; please ask again or contact the company: +98 31 4269 5900",
+    offline: "Connection failed; please ask again or contact the company: +98 31 4269 5900"
+  } : {
+    avatar: "ب", name: "برنا", sub: "دستیار هوش مصنوعی ولوهای صنعتی",
+    chips: ["محصولات برنا چیه؟", "برای بخار چه ولوئی مناسبه؟", "Butterfly Valve کجا کاربرد داره؟"],
+    placeholder: "درباره ولوها بپرسید…", aria: "سؤال درباره ولوها", send: "ارسال",
+    hello: "سلام! من برنام 👋 درباره ولوها هر سؤالی داری بپرس؛ مثلاً برای کارت چه ولوئی مناسبه، یا مشخصات و استانداردش چیه.",
+    thinking: "برنا داره فکر می‌کنه…",
+    fail: "الان نتونستم جواب بدم؛ لطفاً دوباره بپرسید یا با شرکت تماس بگیرید: 03142695900",
+    offline: "اتصال برقرار نشد؛ لطفاً دوباره بپرسید یا با شرکت تماس بگیرید: 03142695900"
+  };
+
   var chat = document.createElement("div");
   chat.className = "borna-chat";
   chat.innerHTML =
     '<div class="borna-chat-head">' +
-      '<span class="borna-chat-avatar" aria-hidden="true">ب</span>' +
-      '<div><strong>برنا</strong><small>دستیار هوش مصنوعی ولوهای صنعتی</small></div>' +
+      '<span class="borna-chat-avatar" aria-hidden="true">' + T.avatar + "</span>" +
+      "<div><strong>" + T.name + "</strong><small>" + T.sub + "</small></div>" +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
-      '<button type="button">محصولات برنا چیه؟</button>' +
-      '<button type="button">برای بخار چه ولوئی مناسبه؟</button>' +
-      '<button type="button">Butterfly Valve کجا کاربرد داره؟</button>' +
+      T.chips.map(function (c) { return '<button type="button">' + c + "</button>"; }).join("") +
     "</div>" +
     '<form class="borna-chat-form">' +
-      '<input type="text" maxlength="1000" placeholder="درباره ولوها بپرسید…" aria-label="سؤال درباره ولوها">' +
-      '<button type="submit">ارسال</button>' +
+      '<input type="text" maxlength="1000" placeholder="' + T.placeholder + '" aria-label="' + T.aria + '">' +
+      '<button type="submit">' + T.send + "</button>" +
     "</form>";
 
   var footerInner = document.querySelector(".footer-inner");
@@ -47,14 +64,14 @@
     return d;
   }
 
-  addMsg("bot", "سلام! من برنام 👋 درباره ولوها هر سؤالی داری بپرس؛ مثلاً برای کارت چه ولوئی مناسبه، یا مشخصات و استانداردش چیه.");
+  addMsg("bot", T.hello);
 
   function ask(text) {
     text = (text || "").trim();
     if (!text || busy) return;
     busy = true;
     addMsg("user", text);
-    var typing = addMsg("bot", "برنا داره فکر می‌کنه…");
+    var typing = addMsg("bot", T.thinking);
     typing.classList.add("borna-typing");
     fetch("https://multi-ai-debate-bot.aminyosefian.workers.dev/borna-chat", {
       method: "POST",
@@ -63,7 +80,7 @@
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        var reply = (data && data.reply) || "الان نتونستم جواب بدم؛ لطفاً دوباره بپرسید یا با شرکت تماس بگیرید: 03142695900";
+        var reply = (data && data.reply) || T.fail;
         typing.remove();
         addMsg("bot", reply);
         history.push({ role: "user", text: text });
@@ -72,7 +89,7 @@
       })
       .catch(function () {
         typing.remove();
-        addMsg("bot", "اتصال برقرار نشد؛ لطفاً دوباره بپرسید یا با شرکت تماس بگیرید: 03142695900");
+        addMsg("bot", T.offline);
       })
       .then(function () { busy = false; input.focus(); });
   }
