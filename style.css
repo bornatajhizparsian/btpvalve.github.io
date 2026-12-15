@@ -316,14 +316,14 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Borna AI chatbot (footer) ---------- */
 .borna-chat {
-  width: min(460px, 100%);
-  flex: 0 1 460px;
+  width: min(640px, 100%);
+  flex: 0 1 640px;
   background: rgba(16, 16, 16, 0.82);
   border: 1px solid #3c3c3c;
   border-radius: 14px;
   padding: 16px;
 }
-.borna-chat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.borna-chat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .borna-chat-avatar {
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--red); color: #fff;
@@ -333,7 +333,7 @@ a { color: inherit; text-decoration: none; }
 .borna-chat-head strong { display: block; color: #fff; font-size: 20px; line-height: 1.4; }
 .borna-chat-head small { color: #aaa; font-size: 13px; }
 .borna-chat-msgs {
-  max-height: 240px; overflow-y: auto;
+  max-height: 150px; overflow-y: auto;
   display: flex; flex-direction: column; gap: 8px;
   padding: 4px 2px; margin-bottom: 10px;
 }
