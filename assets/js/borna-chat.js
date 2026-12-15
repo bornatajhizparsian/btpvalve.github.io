@@ -1,15 +1,8 @@
-/* Borna AI chatbot — footer of btpvalve.ir (2026-12-15).
+/* Borna AI chatbot — floating right panel on btpvalve.ir (2026-12-15).
    Valve-only assistant «برنا»; backend is a Cloudflare Worker route
    (/borna-chat) that calls Gemini server-side, so it works from Iran IPs. */
 (function () {
-  var inner = document.querySelector(".site-footer .footer-inner");
-  if (!inner || inner.querySelector(".borna-chat")) return;
-
-  // Move all existing footer columns to the left as one group;
-  // the chatbot takes the right side.
-  var cols = document.createElement("div");
-  cols.className = "footer-cols";
-  Array.prototype.slice.call(inner.children).forEach(function (c) { cols.appendChild(c); });
+  if (document.querySelector(".borna-chat")) return;
 
   var chat = document.createElement("div");
   chat.className = "borna-chat";
@@ -17,6 +10,7 @@
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">ب</span>' +
       '<div><strong>برنا</strong><small>دستیار هوش مصنوعی شیرهای صنعتی</small></div>' +
+      '<button type="button" class="borna-chat-close" aria-label="بستن چت برنا">×</button>' +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
@@ -29,8 +23,25 @@
       '<button type="submit">ارسال</button>' +
     "</form>";
 
-  inner.appendChild(chat);
-  inner.appendChild(cols);
+  var launcher = document.createElement("button");
+  launcher.type = "button";
+  launcher.className = "borna-chat-launcher";
+  launcher.setAttribute("aria-label", "باز کردن چت برنا");
+  launcher.innerHTML = '<span class="borna-chat-avatar" aria-hidden="true">ب</span>برنا';
+
+  document.body.appendChild(chat);
+  document.body.appendChild(launcher);
+
+  function setOpen(open, focus) {
+    chat.classList.toggle("is-closed", !open);
+    launcher.classList.toggle("is-hidden", open);
+    launcher.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && focus) chat.querySelector(".borna-chat-form input").focus();
+  }
+  launcher.addEventListener("click", function () { setOpen(true, true); });
+  chat.querySelector(".borna-chat-close").addEventListener("click", function () { setOpen(false); });
+  // Full-height panel open on desktop; on phones start closed behind the launcher.
+  setOpen(window.matchMedia("(min-width: 901px)").matches);
 
   var msgs = chat.querySelector(".borna-chat-msgs");
   var form = chat.querySelector(".borna-chat-form");
