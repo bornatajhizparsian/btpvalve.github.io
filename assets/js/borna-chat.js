@@ -76,7 +76,7 @@
     fetch("https://multi-ai-debate-bot.aminyosefian.workers.dev/borna-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, history: history }),
+      body: JSON.stringify({ message: text, history: history, lang: EN ? "en" : "fa" }),
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
