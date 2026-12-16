@@ -29,12 +29,15 @@
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">' + T.avatar + "</span>" +
       "<div><strong>" + T.name + "</strong><small>" + T.sub + "</small></div>" +
+      '<button type="button" class="borna-admin-btn" title="ادمین" aria-label="ادمین">🔐</button>' +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
       T.chips.map(function (c) { return '<button type="button">' + c + "</button>"; }).join("") +
     "</div>" +
     '<form class="borna-chat-form">' +
+      '<button type="button" class="borna-upload-btn" title="آپلود عکس" aria-label="آپلود عکس" hidden>📷</button>' +
+      '<input type="file" accept="image/*" hidden>' +
       '<input type="text" maxlength="1000" placeholder="' + T.placeholder + '" aria-label="' + T.aria + '">' +
       '<button type="submit">' + T.send + "</button>" +
     "</form>";
@@ -52,7 +55,7 @@
 
   var msgs = chat.querySelector(".borna-chat-msgs");
   var form = chat.querySelector(".borna-chat-form");
-  var input = form.querySelector("input");
+  var input = form.querySelector('input[type="text"]');
   var history = [];
   var busy = false;
 
@@ -171,9 +174,182 @@
 
   addMsg("bot", T.hello);
 
+
+  /* ---- Admin mode: password login, photo upload, site edits (2026-12-16) ---- */
+  var WORKER = "https://multi-ai-debate-bot.aminyosefian.workers.dev";
+  var adminToken = null;
+  try { adminToken = sessionStorage.getItem("bornaAdminToken"); } catch (e) {}
+  var pendingImage = null;
+  var uploadBtn = chat.querySelector(".borna-upload-btn");
+  var fileInput = chat.querySelector('input[type="file"]');
+
+  function setAdminUI() {
+    uploadBtn.hidden = !adminToken;
+    chat.querySelector(".borna-admin-btn").textContent = adminToken ? "🔓" : "🔐";
+    input.placeholder = adminToken ? "دستور ادمین… (کمک)" : T.placeholder;
+  }
+  function adminFetch(path, payload) {
+    return fetch(WORKER + path, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).then(function (r) { return r.json(); });
+  }
+  function applyConfig(cfg) {
+    cfg = cfg || {};
+    var old = document.querySelector(".borna-announce");
+    if (old) old.remove();
+    if (cfg.announcement || cfg.announcementImage) {
+      var bar = document.createElement("div");
+      bar.className = "borna-announce";
+      if (cfg.announcementImage) {
+        var im = document.createElement("img");
+        im.src = cfg.announcementImage; im.alt = "";
+        bar.appendChild(im);
+      }
+      if (cfg.announcement) {
+        var sp = document.createElement("span");
+        sp.textContent = cfg.announcement;
+        bar.appendChild(sp);
+      }
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    if (cfg.heroImage)
+      document.documentElement.style.setProperty("--borna-hero-bg", 'url("' + cfg.heroImage + '")');
+    else
+      document.documentElement.style.removeProperty("--borna-hero-bg");
+    if (cfg.phone || cfg.email) {
+      document.querySelectorAll(".footer-col p, .footer-col a").forEach(function (el) {
+        if (cfg.phone && el.textContent.indexOf("03142695900") !== -1)
+          el.textContent = el.textContent.replace("03142695900", cfg.phone);
+        if (cfg.email && el.textContent.indexOf("borna.tajhiz.parsian@gmail.com") !== -1) {
+          el.textContent = el.textContent.replace("borna.tajhiz.parsian@gmail.com", cfg.email);
+          if (el.tagName === "A") el.href = "mailto:" + cfg.email;
+        }
+      });
+    }
+  }
+  function showPasswordForm(mode) {
+    var d = addMsg("bot", mode === "change" ? "رمز جدید رو بزن:" : "رمز ادمین رو بزن:");
+    var f = document.createElement("form");
+    f.className = "borna-pass-form";
+    f.innerHTML = '<input type="password" autocomplete="current-password" placeholder="رمز">' +
+      '<button type="submit">ورود</button>';
+    d.appendChild(f);
+    var pw = f.querySelector("input");
+    pw.focus();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = pw.value;
+      pw.value = "";
+      if (!v) return;
+      busy = true;
+      var path = mode === "change" ? "/borna-admin/change-password" : "/borna-admin/login";
+      var payload = mode === "change" ? { token: adminToken, password: v } : { password: v };
+      adminFetch(path, payload).then(function (data) {
+        if (data && data.ok && data.token) {
+          adminToken = data.token;
+          try { sessionStorage.setItem("bornaAdminToken", adminToken); } catch (err) {}
+          setAdminUI();
+          addMsg("bot", data.reply || "وارد شدی 🔐");
+        } else {
+          addMsg("bot", (data && data.error) || "نشد؛ دوباره امتحان کن");
+        }
+      }).catch(function () { addMsg("bot", T.offline); })
+        .then(function () { busy = false; input.focus(); });
+    });
+  }
+  function adminCommand(text, image) {
+    busy = true;
+    var typing = addMsg("bot", "در حال انجام…");
+    typing.classList.add("borna-typing");
+    adminFetch("/borna-admin/command", { token: adminToken, text: text, image: image || undefined })
+      .then(function (data) {
+        typing.remove();
+        if (data && data.ok) {
+          addMsg("bot", data.reply || "انجام شد ✅");
+          if (data.config) applyConfig(data.config);
+        } else if (data && /وارد شو/.test(data.error || "")) {
+          adminToken = null;
+          try { sessionStorage.removeItem("bornaAdminToken"); } catch (err) {}
+          setAdminUI();
+          addMsg("bot", "نشست ادمین تموم شده؛ دوباره رمز بزن:");
+          showPasswordForm("login");
+        } else {
+          addMsg("bot", (data && data.error) || T.fail);
+        }
+      }).catch(function () { typing.remove(); addMsg("bot", T.offline); })
+      .then(function () { busy = false; input.focus(); });
+  }
+  chat.querySelector(".borna-admin-btn").addEventListener("click", function () {
+    if (adminToken) addMsg("bot", "حالت ادمین فعاله 🔓 دستور بده، یا «کمک» بزن. برای خروج: «خروج»");
+    else showPasswordForm("login");
+  });
+  uploadBtn.addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () {
+    var file = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+    var img = new Image();
+    img.onload = function () {
+      var max = 1600, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      pendingImage = cv.toDataURL("image/jpeg", 0.85);
+      URL.revokeObjectURL(img.src);
+      var d = addMsg("bot", "عکس آماده‌ست 📷 کجا بزارمش؟");
+      var prev = document.createElement("img");
+      prev.className = "borna-img-prev"; prev.src = pendingImage; prev.alt = "";
+      d.appendChild(prev);
+      var box = document.createElement("div");
+      box.className = "borna-actions";
+      [["بزار بنر", "بزار بنر"], ["بزار اعلان", "بزار اعلان"], ["لغو", null]].forEach(function (pair) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = pair[0];
+        b.addEventListener("click", function () {
+          if (!pair[1]) { pendingImage = null; addMsg("bot", "لغو شد."); return; }
+          var im = pendingImage; pendingImage = null;
+          addMsg("user", pair[0]);
+          adminCommand(pair[1], im);
+        });
+        box.appendChild(b);
+      });
+      d.appendChild(box);
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+    img.onerror = function () { addMsg("bot", "این عکس خونده نشد؛ یه عکس دیگه بفرست."); };
+    img.src = URL.createObjectURL(file);
+  });
+  setAdminUI();
+  fetch(WORKER + "/borna-site-config")
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && data.config) applyConfig(data.config); })
+    .catch(function () {});
+
   function ask(text) {
     text = (text || "").trim();
     if (!text || busy) return;
+    if (!adminToken && /^(ادمین|admin)$/i.test(text)) {
+      addMsg("user", text);
+      showPasswordForm("login");
+      return;
+    }
+    if (adminToken) {
+      addMsg("user", text);
+      var nt = norm(text).trim();
+      if (/^(خروج|logout|exit)$/i.test(nt)) {
+        adminToken = null;
+        try { sessionStorage.removeItem("bornaAdminToken"); } catch (e) {}
+        setAdminUI();
+        addMsg("bot", "از حالت ادمین خارج شدی 🔐");
+        return;
+      }
+      if (/تغییر رمز|رمز عوض|change password/.test(nt)) { showPasswordForm("change"); return; }
+      var im = pendingImage; pendingImage = null;
+      adminCommand(text, im);
+      return;
+    }
     busy = true;
     addMsg("user", text);
     var site = siteRequest(text);
