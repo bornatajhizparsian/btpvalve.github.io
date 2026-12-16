@@ -1,4 +1,4 @@
-/* Borna AI chatbot — footer panel (right side of footer) on btpvalve.ir (2026-12-15).
+/* Borna AI chatbot — hero banner on homepages, footer panel on other pages (2026-12-16).
    Valve-only assistant «برنا»; backend is a Cloudflare Worker route
    (/borna-chat) that calls Gemini server-side, so it works from Iran IPs. */
 (function () {
@@ -39,8 +39,12 @@
       '<button type="submit">' + T.send + "</button>" +
     "</form>";
 
+  var heroSlot = document.getElementById("borna-chat-slot");
   var footerInner = document.querySelector(".footer-inner");
-  if (footerInner) {
+  if (heroSlot) {
+    chat.classList.add("borna-chat-hero");
+    heroSlot.appendChild(chat);
+  } else if (footerInner) {
     footerInner.insertBefore(chat, footerInner.firstChild);
   } else {
     document.body.appendChild(chat);
