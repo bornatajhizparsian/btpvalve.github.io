@@ -29,7 +29,21 @@
     '<div class="borna-chat-head">' +
       '<span class="borna-chat-avatar" aria-hidden="true">' + T.avatar + "</span>" +
       "<div><strong>" + T.name + "</strong><small>" + T.sub + "</small></div>" +
-      '<button type="button" class="borna-admin-btn" title="ادمین" aria-label="ادمین">🔐</button>' +
+      '<div class="borna-admin-wrap">' +
+        '<button type="button" class="borna-admin-btn" title="ادمین" aria-label="ادمین" aria-expanded="false">🔐</button>' +
+        '<form class="borna-admin-panel" hidden>' +
+          '<label class="borna-admin-label">رمز ادمین رو بزن:</label>' +
+          '<div class="borna-pass-form">' +
+            '<input type="password" autocomplete="current-password" placeholder="رمز">' +
+            '<button type="submit" class="borna-admin-submit">ورود</button>' +
+          "</div>" +
+          '<div class="borna-admin-err" hidden></div>' +
+          '<div class="borna-admin-actions" hidden>' +
+            '<button type="button" class="borna-admin-change">تغییر رمز</button>' +
+            '<button type="button" class="borna-admin-logout">خروج</button>' +
+          "</div>" +
+        "</form>" +
+      "</div>" +
     "</div>" +
     '<div class="borna-chat-msgs" aria-live="polite"></div>' +
     '<div class="borna-chat-chips">' +
@@ -228,36 +242,112 @@
       });
     }
   }
-  function showPasswordForm(mode) {
-    var d = addMsg("bot", mode === "change" ? "رمز جدید رو بزن:" : "رمز ادمین رو بزن:");
-    var f = document.createElement("form");
-    f.className = "borna-pass-form";
-    f.innerHTML = '<input type="password" autocomplete="current-password" placeholder="رمز">' +
-      '<button type="submit">ورود</button>';
-    d.appendChild(f);
-    var pw = f.querySelector("input");
-    pw.focus();
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = pw.value;
-      pw.value = "";
-      if (!v) return;
-      busy = true;
-      var path = mode === "change" ? "/borna-admin/change-password" : "/borna-admin/login";
-      var payload = mode === "change" ? { token: adminToken, password: v } : { password: v };
-      adminFetch(path, payload).then(function (data) {
-        if (data && data.ok && data.token) {
-          adminToken = data.token;
-          try { sessionStorage.setItem("bornaAdminToken", adminToken); } catch (err) {}
-          setAdminUI();
-          addMsg("bot", data.reply || "وارد شدی 🔐");
-        } else {
-          addMsg("bot", (data && data.error) || "نشد؛ دوباره امتحان کن");
-        }
-      }).catch(function () { addMsg("bot", T.offline); })
-        .then(function () { busy = false; input.focus(); });
-    });
+  /* Password panel opens inline, right under the 🔐 button itself
+     (Amin, 2026-12-16) — one fixed panel, never a chat message. */
+  var adminWrap = chat.querySelector(".borna-admin-wrap");
+  var adminBtn = chat.querySelector(".borna-admin-btn");
+  var adminPanel = chat.querySelector(".borna-admin-panel");
+  var adminLabel = chat.querySelector(".borna-admin-label");
+  var adminErr = chat.querySelector(".borna-admin-err");
+  var adminActions = chat.querySelector(".borna-admin-actions");
+  var passRow = chat.querySelector(".borna-pass-form");
+  var passInput = passRow.querySelector("input");
+  var adminSubmit = chat.querySelector(".borna-admin-submit");
+  var panelMode = "login"; // login | change | active
+
+  function adminPanelError(text) {
+    adminErr.textContent = text || "";
+    adminErr.hidden = !text;
   }
+  function closeAdminPanel() {
+    adminPanel.hidden = true;
+    adminBtn.setAttribute("aria-expanded", "false");
+    passInput.value = "";
+    adminPanelError("");
+  }
+  function openAdminPanel(mode) {
+    panelMode = mode || (adminToken ? "active" : "login");
+    adminPanel.hidden = false;
+    adminBtn.setAttribute("aria-expanded", "true");
+    adminPanelError("");
+    passInput.value = "";
+    if (panelMode === "active") {
+      adminLabel.textContent = "حالت ادمین فعاله 🔓";
+      passRow.hidden = true;
+      adminActions.hidden = false;
+      return;
+    }
+    passRow.hidden = false;
+    adminActions.hidden = true;
+    if (panelMode === "change") {
+      adminLabel.textContent = "رمز جدید رو بزن:";
+      adminSubmit.textContent = "تغییر رمز";
+      passInput.placeholder = "رمز جدید (حداقل ۶ حرف)";
+      passInput.autocomplete = "new-password";
+    } else {
+      adminLabel.textContent = "رمز ادمین رو بزن:";
+      adminSubmit.textContent = "ورود";
+      passInput.placeholder = "رمز";
+      passInput.autocomplete = "current-password";
+      // First-time setup: say so right in the panel.
+      adminFetch("/borna-admin/status", {}).then(function (data) {
+        if (adminPanel.hidden || panelMode !== "login" || !data || !data.ok) return;
+        if (!data.hasPassword && data.setupOpen) {
+          adminLabel.textContent = "رمز ادمین رو تنظیم کن:";
+          adminSubmit.textContent = "تنظیم و ورود";
+          passInput.placeholder = "رمز جدید (حداقل ۶ حرف)";
+          passInput.autocomplete = "new-password";
+        } else if (!data.hasPassword && !data.setupOpen) {
+          adminPanelError("رمز ادمین هنوز تنظیم نشده؛ به میمی بگو پنجره تنظیم رمز رو باز کنه.");
+        }
+      }).catch(function () {});
+    }
+    passInput.focus();
+  }
+  function showPasswordForm(mode) { openAdminPanel(mode); }
+
+  adminPanel.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = passInput.value;
+    if (!v) return;
+    passInput.value = "";
+    adminSubmit.disabled = true;
+    var mode = panelMode;
+    var path = mode === "change" ? "/borna-admin/change-password" : "/borna-admin/login";
+    var payload = mode === "change" ? { token: adminToken, password: v } : { password: v };
+    adminFetch(path, payload).then(function (data) {
+      if (data && data.ok && data.token) {
+        adminToken = data.token;
+        try { sessionStorage.setItem("bornaAdminToken", adminToken); } catch (err) {}
+        setAdminUI();
+        closeAdminPanel();
+        addMsg("bot", data.reply || "وارد شدی 🔐");
+        input.focus();
+      } else {
+        adminPanelError((data && data.error) || "نشد؛ دوباره امتحان کن");
+        passInput.focus();
+      }
+    }).catch(function () {
+      adminPanelError(T.offline);
+      passInput.focus();
+    }).then(function () { adminSubmit.disabled = false; });
+  });
+  chat.querySelector(".borna-admin-change").addEventListener("click", function () {
+    openAdminPanel("change");
+  });
+  chat.querySelector(".borna-admin-logout").addEventListener("click", function () {
+    adminToken = null;
+    try { sessionStorage.removeItem("bornaAdminToken"); } catch (e) {}
+    setAdminUI();
+    closeAdminPanel();
+    addMsg("bot", "از حالت ادمین خارج شدی 🔐");
+  });
+  document.addEventListener("click", function (e) {
+    if (!adminPanel.hidden && !adminWrap.contains(e.target)) closeAdminPanel();
+  });
+  adminPanel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeAdminPanel(); adminBtn.focus(); }
+  });
   function adminCommand(text, image) {
     busy = true;
     var typing = addMsg("bot", "در حال انجام…");
@@ -280,9 +370,9 @@
       }).catch(function () { typing.remove(); addMsg("bot", T.offline); })
       .then(function () { busy = false; input.focus(); });
   }
-  chat.querySelector(".borna-admin-btn").addEventListener("click", function () {
-    if (adminToken) addMsg("bot", "حالت ادمین فعاله 🔓 دستور بده، یا «کمک» بزن. برای خروج: «خروج»");
-    else showPasswordForm("login");
+  adminBtn.addEventListener("click", function () {
+    if (!adminPanel.hidden) closeAdminPanel();
+    else openAdminPanel(adminToken ? "active" : "login");
   });
   uploadBtn.addEventListener("click", function () { fileInput.click(); });
   fileInput.addEventListener("change", function () {
