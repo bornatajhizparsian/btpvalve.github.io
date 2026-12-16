@@ -559,14 +559,19 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-chat-wrap { min-width: 0; }
 .borna-chat-hero {
-  width: 100%; max-width: 640px; margin-inline: auto;
+  width: 100%; max-width: 640px;
+  /* Sit on the left edge of its column (Amin, 2026-12-16: taller + move
+     left); on wide screens shift further left into the container margin,
+     capped so it never slides under the fixed sidebar. */
+  margin-left: 0; margin-right: auto;
+  transform: translateX(calc(-1 * clamp(0px, (100vw - 1510px) / 2, 64px)));
   background: rgba(8, 14, 30, 0.78);
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-.borna-chat-hero .borna-chat-msgs { height: 210px; }
+.borna-chat-hero .borna-chat-msgs { height: 280px; }
 [dir="ltr"] .borna-chat-hero { order: 0; }
 @media (max-width: 900px) {
   .borna-chat-hero { max-width: none; }
