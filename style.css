@@ -707,3 +707,6 @@ a { color: inherit; text-decoration: none; }
   .hero-cinematic .hero-inner { padding-bottom: 90px; }
   .hero-cinematic .hero-3d model-viewer { height: 340px; min-height: 0; }
 }
+
+/* Static lighting only: no moving sweep following the model (2026-12-19) */
+.hero-sweep { display: none !important; animation: none !important; }
