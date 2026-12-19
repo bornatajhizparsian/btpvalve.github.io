@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -58,14 +58,10 @@
 <main>
   <!-- HERO -->
   <section class="hero hero-cinematic">
-    <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-sweep" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-3d">
-        <div class="hero-kicker">Custom Design and Manufacture of Industrial Valves</div>
-        <div class="hero-model-title" id="hero-3d-title">Butterfly Valve</div>
-        <model-viewer id="hero-model" src="assets/models/butterfly-dn300.glb" alt="Rotating 3D BORNA valve" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" poster="assets/img/borna-valve-2.webp" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
-        <div class="hero-pedestal" aria-hidden="true"></div>
+        <model-viewer id="hero-model" src="assets/models/butterfly-dn300.glb" alt="Rotating 3D BORNA valve" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" poster="assets/img/borna-valve-2.webp" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
         <div class="hero-3d-bar">
           <button class="hero-3d-arrow" id="hero-3d-prev" type="button" aria-label="Previous valve">‹</button>
           <span class="hero-3d-label" id="hero-3d-label">Butterfly</span>
@@ -152,7 +148,7 @@
   var modelTitle = document.getElementById('hero-3d-title');
   var dotsBox = document.getElementById('hero-3d-dots');
   if (!viewer || models.length < 2) return;
-  var current = 0, timer = null, TURN_MS = 20000; // 18deg/s = one full turn
+  var current = 0, timer = null, TURN_MS = 15000; // 24deg/s = one full turn
   var dots = models.map(function (m, k) {
     var d = document.createElement('button');
     d.type = 'button'; d.className = 'hero-3d-dot' + (k === 0 ? ' is-active' : '');
