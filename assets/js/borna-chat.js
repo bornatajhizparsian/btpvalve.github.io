@@ -190,7 +190,7 @@
 
 
   /* ---- Admin mode: password login, photo upload, site edits (2026-12-16) ---- */
-  var WORKER = "https://multi-ai-debate-bot.aminyosefian.workers.dev";
+  var WORKER = "https://btpvalve.ir";
   var adminToken = null;
   try { adminToken = sessionStorage.getItem("bornaAdminToken"); } catch (e) {}
   var pendingImage = null;
