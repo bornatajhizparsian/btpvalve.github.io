@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -57,10 +57,15 @@
 
 <main>
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero-cinematic">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-sweep" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-3d">
-        <model-viewer id="hero-model" src="assets/models/butterfly-dn300.glb" alt="شیر سه‌بعدی چرخان برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" camera-orbit="28deg 68deg 105%"></model-viewer>
+        <div class="hero-kicker">طراحی و ساخت سفارشی شیرهای صنعتی</div>
+        <div class="hero-model-title" id="hero-3d-title">Butterfly Valve</div>
+        <model-viewer id="hero-model" src="assets/models/butterfly-dn300.glb" alt="شیر سه‌بعدی چرخان برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" poster="assets/img/borna-valve-2.webp" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
+        <div class="hero-pedestal" aria-hidden="true"></div>
         <div class="hero-3d-bar">
           <button class="hero-3d-arrow" id="hero-3d-prev" type="button" aria-label="شیر قبلی">›</button>
           <span class="hero-3d-label" id="hero-3d-label">Butterfly</span>
@@ -136,17 +141,18 @@
 <script>
 (function () {
   var models = [
-    { src: 'assets/models/butterfly-dn300.glb?v=7', label: 'Butterfly' },
-    { src: 'assets/models/ball-5-150.glb?v=4', label: 'Ball' },
-    { src: 'assets/models/gate-24-150.glb?v=2', label: 'Gate' },
-    { src: 'assets/models/globe-dn150.glb?v=3', label: 'Globe' },
-    { src: 'assets/models/actuator-yoke485.glb?v=7', label: 'Actuator' }
+    { src: 'assets/models/butterfly-dn300.glb?v=7', label: 'Butterfly', title: 'Butterfly Valve' },
+    { src: 'assets/models/ball-5-150.glb?v=4', label: 'Ball', title: 'Ball Valve' },
+    { src: 'assets/models/gate-24-150.glb?v=2', label: 'Gate', title: 'Gate Valve' },
+    { src: 'assets/models/globe-dn150.glb?v=3', label: 'Globe', title: 'Globe Valve' },
+    { src: 'assets/models/actuator-yoke485.glb?v=7', label: 'Actuator', title: 'Actuator' }
   ];
   var viewer = document.getElementById('hero-model');
   var label = document.getElementById('hero-3d-label');
+  var modelTitle = document.getElementById('hero-3d-title');
   var dotsBox = document.getElementById('hero-3d-dots');
   if (!viewer || models.length < 2) return;
-  var current = 0, timer = null, TURN_MS = 15000; // 24deg/s = one full turn
+  var current = 0, timer = null, TURN_MS = 20000; // 18deg/s = one full turn
   var dots = models.map(function (m, k) {
     var d = document.createElement('button');
     d.type = 'button'; d.className = 'hero-3d-dot' + (k === 0 ? ' is-active' : '');
@@ -162,6 +168,7 @@
     setTimeout(function () {
       viewer.src = models[current].src;
       label.textContent = models[current].label;
+      if (modelTitle) modelTitle.textContent = models[current].title;
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
       viewer.style.opacity = '1';
       preload((current + 1) % models.length);
