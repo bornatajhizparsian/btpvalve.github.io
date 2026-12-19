@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ماکت بنر برنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="module" src="assets/js/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:#050d1a;color:#fff}
+.bb{position:relative;overflow:hidden;min-height:100svh;background:#07111f;isolation:isolate}
+.bb-bg{position:absolute;inset:-4%;z-index:-3;background:url('assets/img/hero-bg.webp') center/cover;filter:saturate(.85) brightness(.72);transform:scale(1.08);animation:pan 18s ease-in-out infinite alternate}
+.bb-shade{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 72% 42%,rgba(64,156,255,.28),transparent 34%),linear-gradient(90deg,rgba(3,8,18,.94),rgba(3,8,18,.55) 48%,rgba(3,8,18,.18)),linear-gradient(0deg,rgba(3,8,18,.88),transparent 45%)}
+.bb-grid{position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+.bb-sweep{position:absolute;top:-20%;bottom:-20%;width:22%;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);animation:sweep 7s ease-in-out infinite}
+@keyframes pan{from{transform:scale(1.08) translateX(-1.2%)}to{transform:scale(1.08) translateX(1.2%)}}
+@keyframes sweep{0%,55%{right:-30%}85%,100%{right:115%}}
+.wrap{width:min(1320px,100%);margin:auto;padding:0 24px;position:relative;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0 4px}
+.logo{font-weight:900;letter-spacing:2px;font-size:23px}.logo small{display:block;letter-spacing:0;font-size:11px;color:#c8d7ea;font-weight:400;margin-top:2px}
+.nav{display:flex;gap:22px;font-size:14px;color:#dbe7f5}.nav b{color:#fff;border-bottom:2px solid #e5392c;padding-bottom:5px}
+.main{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center;padding:8px 0 34px}
+.stage{position:relative;min-width:0;text-align:center}
+.kicker{font-size:13px;color:#9fd0ff;margin-top:8px}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1.15;font-weight:900;margin:4px 0 0;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.sub{font-size:16px;color:#d7e5f4;margin:7px 0 0}
+model-viewer{width:100%;height:min(58svh,560px);min-height:380px;--poster-color:transparent;filter:drop-shadow(0 24px 24px rgba(0,0,0,.45))}
+.pedestal{width:62%;height:28px;margin:-42px auto 4px;border-radius:50%;background:radial-gradient(ellipse,rgba(88,178,255,.5),rgba(88,178,255,0) 68%);filter:blur(2px)}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13px;padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(5,15,30,.55);backdrop-filter:blur(6px)}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;direction:ltr}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.38);color:#fff;font-size:27px;cursor:pointer}
+.arrow:hover{background:#d92d20}
+.label{min-width:104px;font-weight:800;font-size:18px}
+.dots{display:flex;gap:7px}.dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.42);cursor:pointer}.dot.on{background:#ff3b2f;transform:scale(1.25)}
+.chat{align-self:center;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:rgba(5,14,28,.76);backdrop-filter:blur(14px);box-shadow:0 18px 42px rgba(0,0,0,.38);padding:22px}
+.head{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#e5392c,#8f130d);font-weight:900;font-size:22px}
+.head b{font-size:19px}.head span{display:block;font-size:12px;color:#a9c2dc;margin-top:2px}
+.online{margin-right:auto;width:10px;height:10px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 5px rgba(53,208,127,.14)}
+.msg{margin-top:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:15px 15px 15px 4px;padding:15px;font-size:15px;line-height:1.95;color:#eef5fd}
+.input{display:flex;gap:9px;margin-top:16px}
+.input div{flex:1;border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:14px;color:#9fb4ca;font-size:13px;background:rgba(0,0,0,.22)}
+.send{border:0;border-radius:13px;padding:0 20px;background:#e5392c;color:#fff;font-family:inherit;font-weight:800;cursor:pointer}
+@media(max-width:860px){.nav{display:none}.main{grid-template-columns:1fr;gap:10px;padding-bottom:24px}model-viewer{height:430px;min-height:340px}.wrap{padding:0 15px}.chat{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.bb-bg,.bb-sweep{animation:none}}
+</style>
+</head>
+<body>
+<section class="bb">
+<div class="bb-bg"></div><div class="bb-shade"></div><div class="bb-grid"></div><div class="bb-sweep"></div>
+<div class="wrap">
+<header class="top"><div class="logo">BORNA<small>برنا تجهیز پارسیان</small></div><nav class="nav"><b>محصولات</b><span>استانداردها</span><span>AI Catalog</span><span>خدمات</span></nav></header>
+<div class="main">
+<section class="stage">
+<div class="kicker">طراحی و ساخت سفارشی شیرهای صنعتی</div>
+<h1 id="title">Butterfly Valve</h1>
+<p class="sub">مدل واقعی محصول؛ بچرخانید و از هر طرف ببینید</p>
+<model-viewer id="model" src="assets/models/butterfly-dn300.glb?v=7" poster="assets/img/borna-valve-2.webp" alt="مدل سه‌بعدی شیر صنعتی برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
+<div class="pedestal"></div>
+<div class="chips"><span class="chip">ساخت سفارشی</span><span class="chip">متریال سفارشی</span><span class="chip">کاتالوگ و نقشه</span></div>
+<div class="controls"><button class="arrow" id="prev" aria-label="مدل قبلی">›</button><span class="label" id="label">Butterfly</span><span class="dots" id="dots"></span><button class="arrow" id="next" aria-label="مدل بعدی">‹</button></div>
+</section>
+<aside class="chat">
+<div class="head"><div class="avatar">ب</div><div><b>برنا</b><span>دستیار فنی محصولات</span></div><i class="online"></i></div>
+<div class="msg">سلام، خوش آمدید. نوع شیر، سایز یا شرایط کاری را بگویید تا محصول و کاتالوگ مناسب را نشانتان بدهم.</div>
+<div class="input"><div>سؤال فنی خود را بنویسید…</div><button class="send">ارسال</button></div>
+</aside>
+</div>
+</div>
+</section>
+<script>
+(function(){
+ var models=[
+  {src:'assets/models/butterfly-dn300.glb?v=7',label:'Butterfly',title:'Butterfly Valve'},
+  {src:'assets/models/ball-5-150.glb?v=4',label:'Ball',title:'Ball Valve'},
+  {src:'assets/models/gate-24-150.glb?v=2',label:'Gate',title:'Gate Valve'},
+  {src:'assets/models/globe-dn150.glb?v=3',label:'Globe',title:'Globe Valve'},
+  {src:'assets/models/actuator-yoke485.glb?v=7',label:'Actuator',title:'Actuator'}
+ ];
+ var i=0,timer=null,viewer=document.getElementById('model'),label=document.getElementById('label'),title=document.getElementById('title'),dots=document.getElementById('dots');
+ var dotEls=models.map(function(m,k){var d=document.createElement('button');d.className='dot'+(k===0?' on':'');d.setAttribute('aria-label',m.label);d.onclick=function(){show(k);restart()};dots.appendChild(d);return d});
+ function show(n){i=(n+models.length)%models.length;viewer.style.opacity='0';setTimeout(function(){viewer.src=models[i].src;label.textContent=models[i].label;title.textContent=models[i].title;dotEls.forEach(function(d,k){d.classList.toggle('on',k===i)});viewer.style.opacity='1'},220)}
+ function restart(){clearInterval(timer);timer=setInterval(function(){show(i+1)},12000)}
+ document.getElementById('next').onclick=function(){show(i+1);restart()};
+ document.getElementById('prev').onclick=function(){show(i-1);restart()};
+ viewer.addEventListener('pointerdown',function(){clearInterval(timer)});
+ viewer.addEventListener('pointerup',restart);
+ restart();
+})();
+</script>
+</body>
+</html>
