@@ -849,3 +849,18 @@ a { color: inherit; text-decoration: none; }
 .site-footer .borna-chat{background:#fff;border-color:#ddd;color:#111}
 .site-footer .borna-chat-head strong{color:#111}
 .site-footer .borna-chat-messages{color:#111}
+
+/* Restore dark footer; factory photo beside contact, smaller text */
+.site-footer{background-color:#0e0e0e;background-image:url("assets/img/bottom-drawing-inverted.jpg");background-size:cover;background-position:center;color:#ddd}
+.site-footer::before{display:none}
+.footer-inner{align-items:center}
+.footer-inner::after{content:"";order:3;flex:1 1 420px;max-width:620px;height:300px;background:url("assets/img/borna-factory.webp?v=1") center/cover no-repeat;border-radius:14px}
+.footer-col{order:1;font-size:14px;line-height:1.8}
+.footer-col h3{color:#fff;font-size:18px}
+.footer-col p,.footer-col a{color:#ddd;font-size:14px}
+.footer-col a:hover{color:#fff}
+.footer-bottom{color:#bbb;font-size:13px;border-top-color:#333}
+.footer-bottom a{color:#ddd}
+.site-footer .borna-chat{order:2;background:rgba(16,16,16,.82);border-color:#3c3c3c;color:#ddd}
+.site-footer .borna-chat-head strong{color:#fff}
+@media (max-width:900px){.footer-inner::after{flex-basis:100%;max-width:none;height:230px}}
