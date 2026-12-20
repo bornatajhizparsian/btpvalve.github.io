@@ -834,3 +834,7 @@ a { color: inherit; text-decoration: none; }
 .site-footer{overflow:hidden}
 .site-footer::before{content:"";display:block;height:300px;margin:-48px -24px 38px;background:url("assets/img/borna-factory.webp?v=1") center 42%/cover no-repeat}
 @media (max-width:760px){.site-footer::before{height:210px;margin:-36px -18px 30px;background-position:center}}
+
+/* Show the full factory gate/name, not a cropped roof strip */
+.site-footer::before{width:min(1180px,calc(100% - 48px));height:560px;margin:-24px auto 38px;background-size:contain;background-position:center;border-radius:18px}
+@media (max-width:760px){.site-footer::before{width:calc(100% - 24px);height:64vw;margin:-12px auto 30px;border-radius:12px}}
