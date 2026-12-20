@@ -803,3 +803,9 @@ a { color: inherit; text-decoration: none; }
   html,body{overflow-x:clip}
   .valve-sidebar{position:sticky;top:8px}
 }
+
+/* Mobile glass product panel always stays on screen */
+@media(max-width:900px){
+  body{padding-top:96px}
+  .valve-sidebar{position:fixed;top:8px;left:8px;right:8px;width:auto;max-width:none;margin:0;z-index:70}
+}
