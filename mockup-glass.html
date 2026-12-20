@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ماکت دکمه‌های شیشه‌ای برنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="module" src="assets/js/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Vazirmatn,Tahoma,sans-serif;background:#101820;color:#fff}
+body{background:linear-gradient(180deg,rgba(7,13,20,.28),rgba(7,13,20,.88)),url('assets/img/hero-bg.webp') center/cover fixed}
+.wrap{width:min(1320px,100%);margin:auto;padding:22px clamp(14px,3vw,38px) 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:clamp(18px,2.4vw,28px)} .brand small{display:block;letter-spacing:0;font-size:13px;font-weight:500;color:#d8e4ee}
+.note{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 32px rgba(0,0,0,.25);font-size:13px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:22px;align-items:stretch}
+.model-card,.chat-card{border:1px solid rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.34);border-radius:30px;overflow:hidden}
+.model-card{position:relative;min-height:560px}.model-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.20),transparent 42%);pointer-events:none}
+model-viewer{width:100%;height:500px;--poster-color:transparent}.plug-view{display:none;height:500px;align-items:center;justify-content:center}.plug-view img{width:min(390px,72%);filter:drop-shadow(0 28px 28px rgba(0,0,0,.42))}
+.model-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 22px 20px}.model-name{font-size:30px;font-weight:900;letter-spacing:.03em}.model-fa{color:#d8e4ee;font-size:14px;margin-top:2px}
+.open-btn{color:#101820;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:800;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(0,0,0,.22)}
+.chat-card{padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}.chat-card h1{font-size:clamp(27px,3.2vw,42px);line-height:1.35;margin:8px 0 12px}.chat-card p{color:#dbe7f1;line-height:2;margin:0}.chat-box{margin-top:28px;padding:16px;border-radius:22px;background:rgba(8,15,23,.38);border:1px solid rgba(255,255,255,.20)}.chat-box b{display:block;margin-bottom:8px}.chat-input{margin-top:14px;padding:13px 15px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);color:#cbd8e4}
+.products{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:18px}
+.glass-btn{appearance:none;border:1px solid rgba(255,255,255,.30);color:#fff;cursor:pointer;border-radius:26px;padding:16px 8px 13px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 55%,rgba(255,255,255,.12));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 38px rgba(0,0,0,.28);transition:transform .22s ease,background .22s ease,border-color .22s ease;font-family:inherit}
+.glass-btn:hover{transform:translateY(-5px);background:linear-gradient(150deg,rgba(255,255,255,.32),rgba(255,255,255,.09) 55%,rgba(255,255,255,.16))}
+.glass-btn.active{border-color:rgba(255,255,255,.82);background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 20px 44px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.18)}
+.glass-btn img{display:block;width:86px;height:86px;object-fit:contain;margin:auto;filter:drop-shadow(0 13px 13px rgba(0,0,0,.38))}.glass-btn span{display:block;margin-top:8px;font-size:16px;font-weight:900;letter-spacing:.02em}.glass-btn small{display:block;color:#d5e2ed;margin-top:2px;font-size:12px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.chat-card{min-height:auto}.model-card{min-height:470px}model-viewer,.plug-view{height:390px}.products{grid-template-columns:repeat(4,1fr)}.glass-btn img{width:72px;height:72px}}
+@media(max-width:560px){.wrap{padding:14px 12px 24px}.top{align-items:flex-start}.note{display:none}.model-card{border-radius:24px;min-height:420px}model-viewer,.plug-view{height:340px}.model-name{font-size:24px}.open-btn{padding:9px 13px;font-size:13px}.chat-card{padding:19px;border-radius:24px}.products{grid-template-columns:repeat(3,1fr);gap:10px}.glass-btn{border-radius:21px;padding:12px 4px 10px}.glass-btn img{width:62px;height:62px}.glass-btn span{font-size:14px}.glass-btn small{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">BORNA<small>برنا تجهیز پارسیان</small></div><div class="note">ماکت دکمه‌های شیشه‌ای محصولات</div></div>
+  <section class="stage">
+    <div class="model-card">
+      <model-viewer id="viewer" src="assets/models/butterfly-dn300.glb?v=7" alt="مدل سه‌بعدی محصول برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
+      <div class="plug-view" id="plugView"><img src="assets/img/icon-plug.png" alt="Plug Valve"></div>
+      <div class="model-foot"><div><div class="model-name" id="modelName">Butterfly</div><div class="model-fa" id="modelFa">شیر پروانه‌ای</div></div><a class="open-btn" id="openBtn" href="butterfly.html">مشاهده محصول</a></div>
+    </div>
+    <aside class="chat-card">
+      <div><h1>طراحی و ساخت شیرهای صنعتی</h1><p>محصول را از دکمه‌های شیشه‌ای انتخاب کنید؛ مدل همان شیر در بنر اصلی نمایش داده می‌شود.</p></div>
+      <div class="chat-box"><b>برنا</b><span>سلام، درباره شیرهای صنعتی برنا از من بپرسید.</span><div class="chat-input">پیام خود را بنویسید…</div></div>
+    </aside>
+  </section>
+  <section class="products" id="products" aria-label="محصولات برنا"></section>
+</main>
+<script>
+const products=[
+{name:'Butterfly',fa:'شیر پروانه‌ای',icon:'assets/img/icon-butterfly.png',model:'assets/models/butterfly-dn300.glb?v=7',page:'butterfly.html'},
+{name:'Ball',fa:'شیر توپی',icon:'assets/img/icon-ball.png',model:'assets/models/ball-5-150.glb?v=4',page:'ball.html'},
+{name:'Globe',fa:'شیر کروی',icon:'assets/img/icon-globe.png',model:'assets/models/globe-dn150.glb?v=3',page:'globe.html'},
+{name:'Plug',fa:'شیر سماوری',icon:'assets/img/icon-plug.png',model:'',page:'plug.html'},
+{name:'Gate',fa:'شیر کشویی',icon:'assets/img/icon-gate.png',model:'assets/models/gate-24-150.glb?v=2',page:'gate.html'},
+{name:'Check',fa:'شیر یک‌طرفه',icon:'assets/img/icon-check.png?v=5',model:'assets/models/check-swing.glb',page:'check.html'},
+{name:'Actuator',fa:'اکچوئیتور',icon:'assets/img/icon-actuator.png',model:'assets/models/actuator-yoke485.glb?v=7',page:'actuator.html'}
+];
+const box=document.getElementById('products'),viewer=document.getElementById('viewer'),plug=document.getElementById('plugView');
+function select(p,btn){
+ document.querySelectorAll('.glass-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ document.getElementById('modelName').textContent=p.name;document.getElementById('modelFa').textContent=p.fa;document.getElementById('openBtn').href=p.page;
+ if(p.model){plug.style.display='none';viewer.style.display='block';viewer.src=p.model}else{viewer.style.display='none';plug.style.display='flex'}
+}
+products.forEach((p,i)=>{const b=document.createElement('button');b.className='glass-btn'+(i===0?' active':'');b.type='button';b.innerHTML='<img src="'+p.icon+'" alt="'+p.name+'"><span>'+p.name+'</span><small>'+p.fa+'</small>';b.onclick=()=>select(p,b);box.appendChild(b)});
+</script>
+</body>
+</html>
