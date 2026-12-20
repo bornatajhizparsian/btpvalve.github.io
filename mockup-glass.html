@@ -39,7 +39,7 @@ model-viewer{width:100%;height:500px;--poster-color:transparent}.plug-view{displ
     <div class="model-card">
       <model-viewer id="viewer" src="assets/models/butterfly-dn300.glb?v=7" alt="مدل سه‌بعدی محصول برنا" auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" camera-controls disable-zoom interaction-prompt="none" shadow-intensity="0.85" exposure="1.08" camera-orbit="28deg 68deg 105%"></model-viewer>
       <div class="plug-view" id="plugView"><img src="assets/img/icon-plug.png" alt="Plug Valve"></div>
-      <div class="model-foot"><div><div class="model-name" id="modelName">Butterfly</div><div class="model-fa" id="modelFa">شیر پروانه‌ای</div></div><a class="open-btn" id="openBtn" href="butterfly.html">مشاهده محصول</a></div>
+      <div class="model-foot"><div><div class="model-name" id="modelName">Butterfly</div></div><a class="open-btn" id="openBtn" href="butterfly.html">مشاهده محصول</a></div>
     </div>
     <aside class="chat-card">
       <div><h1>طراحی و ساخت شیرهای صنعتی</h1><p>محصول را از دکمه‌های شیشه‌ای انتخاب کنید؛ مدل همان شیر در بنر اصلی نمایش داده می‌شود.</p></div>
@@ -61,7 +61,7 @@ const products=[
 const box=document.getElementById('products'),viewer=document.getElementById('viewer'),plug=document.getElementById('plugView');
 function select(p,btn){
  document.querySelectorAll('.glass-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
- document.getElementById('modelName').textContent=p.name;document.getElementById('modelFa').textContent=p.fa;document.getElementById('openBtn').href=p.page;
+ document.getElementById('modelName').textContent=p.name;document.getElementById('openBtn').href=p.page;
  if(p.model){plug.style.display='none';viewer.style.display='block';viewer.src=p.model}else{viewer.style.display='none';plug.style.display='flex'}
 }
 products.forEach((p,i)=>{const b=document.createElement('button');b.className='glass-btn'+(i===0?' active':'');b.type='button';b.innerHTML='<img src="'+p.icon+'" alt="'+p.name+'"><span>'+p.name+'</span><small>'+p.fa+'</small>';b.onclick=()=>select(p,b);box.appendChild(b)});
