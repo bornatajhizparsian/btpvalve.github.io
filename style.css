@@ -776,3 +776,16 @@ a { color: inherit; text-decoration: none; }
 
 /* Glass product sidebar stays above header, banner and footer */
 .valve-sidebar{z-index:70}
+
+/* Mobile: all seven products fit inside the glass panel, no sideways scroll */
+@media(max-width:900px){
+  .valve-sidebar{overflow:hidden}
+  .valve-sidebar nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:8px 5px;overflow:visible}
+  .valve-sidebar a{min-width:0;padding:5px 1px;gap:3px;font-size:10px}
+  .valve-sidebar a span{max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+  .valve-sidebar img{width:34px;height:34px}
+}
+@media(max-width:420px){
+  .valve-sidebar a{font-size:9px}
+  .valve-sidebar img{width:30px;height:30px}
+}
