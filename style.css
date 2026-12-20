@@ -773,3 +773,6 @@ a { color: inherit; text-decoration: none; }
 }
 .dropdown-menu a{color:#fff;border-radius:14px}
 .dropdown-menu a:hover{background:rgba(255,255,255,.13);color:#fff}
+
+/* Glass product sidebar stays above header, banner and footer */
+.valve-sidebar{z-index:70}
