@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -140,6 +140,7 @@
     { src: 'assets/models/ball-5-150.glb?v=4', label: 'Ball', title: 'Ball Valve' },
     { src: 'assets/models/gate-24-150.glb?v=2', label: 'Gate', title: 'Gate Valve' },
     { src: 'assets/models/globe-dn150.glb?v=3', label: 'Globe', title: 'Globe Valve' },
+    { src: 'assets/models/check-swing.glb', label: 'Check', title: 'Check Valve' },
     { src: 'assets/models/actuator-yoke485.glb?v=7', label: 'Actuator', title: 'Actuator' }
   ];
   var viewer = document.getElementById('hero-model');
@@ -165,12 +166,14 @@
       label.textContent = models[current].label;
       if (modelTitle) modelTitle.textContent = models[current].title;
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+      document.querySelectorAll('[data-glass-product]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-glass-product') === models[current].label); });
       viewer.style.opacity = '1';
       preload((current + 1) % models.length);
     }, 250);
   }
   function start() { stop(); timer = setInterval(function () { show(current + 1); }, TURN_MS); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  document.querySelectorAll('[data-glass-product]').forEach(function (b) { b.addEventListener('click', function () { var k = models.findIndex(function (m) { return m.label === b.getAttribute('data-glass-product'); }); if (k >= 0) { show(k); start(); } }); });
   document.getElementById('hero-3d-next').addEventListener('click', function () { show(current + 1); start(); });
   document.getElementById('hero-3d-prev').addEventListener('click', function () { show(current - 1); start(); });
   viewer.addEventListener('pointerdown', stop);
