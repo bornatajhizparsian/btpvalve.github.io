@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -72,15 +72,6 @@
         <h1 class="visually-hidden">Design and Manufacture of Industrial Valves — Oil, Gas and Steel Industries</h1>
         <div id="borna-chat-slot"></div>
       </div>
-    </div>
-    <div class="glass-products container" aria-label="BORNA products">
-      <button class="glass-product is-active" type="button" data-glass-product="Butterfly"><img src="assets/img/icon-butterfly.png" alt="Butterfly"><span>Butterfly</span></button>
-      <button class="glass-product" type="button" data-glass-product="Ball"><img src="assets/img/icon-ball.png" alt="Ball"><span>Ball</span></button>
-      <button class="glass-product" type="button" data-glass-product="Globe"><img src="assets/img/icon-globe.png" alt="Globe"><span>Globe</span></button>
-      <a class="glass-product" href="plug.html"><img src="assets/img/icon-plug.png" alt="Plug"><span>Plug</span></a>
-      <button class="glass-product" type="button" data-glass-product="Gate"><img src="assets/img/icon-gate.png" alt="Gate"><span>Gate</span></button>
-      <button class="glass-product" type="button" data-glass-product="Check"><img src="assets/img/icon-check.png?v=5" alt="Check"><span>Check</span></button>
-      <button class="glass-product" type="button" data-glass-product="Actuator"><img src="assets/img/icon-actuator.png" alt="Actuator"><span>Actuator</span></button>
     </div>
   </section>
 
@@ -175,14 +166,12 @@
       label.textContent = models[current].label;
       if (modelTitle) modelTitle.textContent = models[current].title;
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
-      document.querySelectorAll('[data-glass-product]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-glass-product') === models[current].label); });
       viewer.style.opacity = '1';
       preload((current + 1) % models.length);
     }, 250);
   }
   function start() { stop(); timer = setInterval(function () { show(current + 1); }, TURN_MS); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  document.querySelectorAll('[data-glass-product]').forEach(function (b) { b.addEventListener('click', function () { var k = models.findIndex(function (m) { return m.label === b.getAttribute('data-glass-product'); }); if (k >= 0) { show(k); start(); } }); });
   document.getElementById('hero-3d-next').addEventListener('click', function () { show(current + 1); start(); });
   document.getElementById('hero-3d-prev').addEventListener('click', function () { show(current - 1); start(); });
   viewer.addEventListener('pointerdown', stop);
