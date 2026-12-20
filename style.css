@@ -797,3 +797,9 @@ a { color: inherit; text-decoration: none; }
   .valve-sidebar nav{box-sizing:border-box;width:100%}
   .valve-sidebar a{box-sizing:border-box;width:auto;overflow:hidden}
 }
+
+/* Keep sticky glass panel working while scrolling */
+@media(max-width:900px){
+  html,body{overflow-x:clip}
+  .valve-sidebar{position:sticky;top:8px}
+}
