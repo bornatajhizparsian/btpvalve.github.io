@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
@@ -85,12 +85,22 @@
         <p>شیرهای پروانه‌ای، توپی، کروی، سماوری و کشویی</p>
       </article>
 
-      <article class="card" id="custom">
-        <div class="card-media">
-          <img src="assets/img/borna-test-device.webp?v=1" alt="دستگاه تست شیرهای صنعتی برنا" width="1152" height="862" loading="lazy">
+      <article class="card service-slider" id="custom">
+        <div class="service-slide is-active">
+          <div class="card-media"><img src="assets/img/borna-test-device.webp?v=1" alt="دستگاه تست شیرهای صنعتی برنا" width="1152" height="862" loading="lazy"></div>
+          <h2>خدمات تست انواع ولو</h2>
+          <p>در سایزها و کلاس‌های مختلف</p>
         </div>
-        <h2>خدمات تست انواع ولو</h2>
-        <p>در سایزها و کلاس‌های مختلف</p>
+        <div class="service-slide">
+          <div class="card-media"><img src="assets/img/borna-valve-7.webp" alt="شیرهای پروانه‌ای دستی برنا" width="579" height="1200" loading="lazy"></div>
+          <h2>راه‌حل سفارشی شما را با هم می‌سازیم</h2>
+          <p>هر شیر با فکر خودمان زاده می‌شود و کار می‌کند</p>
+        </div>
+        <div class="service-slider-controls">
+          <button class="service-slider-arrow" type="button" data-service-prev aria-label="اسلاید قبلی">‹</button>
+          <div class="service-slider-dots"></div>
+          <button class="service-slider-arrow" type="button" data-service-next aria-label="اسلاید بعدی">›</button>
+        </div>
       </article>
     </div>
   </section>
@@ -209,6 +219,25 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) panKick(); });
     panKick();
   }
+})();
+</script>
+<!-- service-slider -->
+<script>
+(function(){
+  var box=document.querySelector('.service-slider'); if(!box) return;
+  var slides=[].slice.call(box.querySelectorAll('.service-slide'));
+  var dotsBox=box.querySelector('.service-slider-dots'); var current=0,timer=null;
+  var dots=slides.map(function(_,k){var d=document.createElement('button');d.type='button';d.className='service-slider-dot'+(k===0?' is-active':'');d.setAttribute('aria-label','Slide '+(k+1));d.addEventListener('click',function(){show(k);start();});dotsBox.appendChild(d);return d;});
+  function show(n){current=(n+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('is-active',k===current);});dots.forEach(function(d,k){d.classList.toggle('is-active',k===current);});}
+  function start(){stop();timer=setInterval(function(){show(current+1);},5000);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  box.querySelector('[data-service-next]').addEventListener('click',function(){show(current+1);start();});
+  box.querySelector('[data-service-prev]').addEventListener('click',function(){show(current-1);start();});
+  var startX=null;
+  box.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)show(current+(dx<0?1:-1));startX=null;start();},{passive:true});
+  box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);
+  start();
 })();
 </script>
 <script src="assets/js/borna-chat.js?v=12"></script>
