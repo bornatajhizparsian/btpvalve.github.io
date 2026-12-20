@@ -829,3 +829,8 @@ a { color: inherit; text-decoration: none; }
 .service-slider-dot{width:9px;height:9px;border-radius:50%;border:0;background:#c9d1d9;cursor:pointer;padding:0}
 .service-slider-dot.is-active{background:var(--red)}
 .service-slider-dots{display:none}
+
+/* Factory photo at top of footer */
+.site-footer{overflow:hidden}
+.site-footer::before{content:"";display:block;height:300px;margin:-48px -24px 38px;background:url("assets/img/borna-factory.webp?v=1") center 42%/cover no-repeat}
+@media (max-width:760px){.site-footer::before{height:210px;margin:-36px -18px 30px;background-position:center}}
