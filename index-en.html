@@ -77,12 +77,15 @@
   <!-- TWO CARDS -->
   <section class="cards" id="products">
     <div class="container cards-inner">
-      <article class="card">
-        <div class="card-media">
-          <img src="assets/img/borna-valve-2.webp" alt="Large BORNA Butterfly Valve" width="600" height="1200" loading="lazy">
-        </div>
-        <h2>Valve Testing Services</h2>
-        <p>For various sizes and pressure classes</p>
+      <article class="card service-slider">
+        <div class="service-slide is-active"><div class="card-media"><img src="assets/img/borna-actuator-orange.webp?v=1" alt="Orange BORNA actuator" loading="lazy"></div></div>
+        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-butterfly-actuator.webp?v=1" alt="BORNA Butterfly Valve with actuator" loading="lazy"></div></div>
+        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-ball-actuator.webp?v=1" alt="BORNA Ball Valve with actuator" loading="lazy"></div></div>
+        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-check-3inch.webp?v=1" alt="BORNA 3 inch Check Valve" loading="lazy"></div></div>
+        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-check-dn400.webp?v=1" alt="BORNA DN400 Check Valve" loading="lazy"></div></div>
+        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-electric-actuator-valve.webp?v=1" alt="BORNA valve with electric actuator" loading="lazy"></div></div>
+        <h2>A Wide Range of Products</h2>
+        <div class="service-slider-controls"><button class="service-slider-arrow" type="button" data-service-prev aria-label="Previous slide">‹</button><div class="service-slider-dots"></div><button class="service-slider-arrow" type="button" data-service-next aria-label="Next slide">›</button></div>
       </article>
     </div>
   </section>
@@ -206,7 +209,7 @@
 <!-- service-slider -->
 <script>
 (function(){
-  var box=document.querySelector('.service-slider'); if(!box) return;
+  document.querySelectorAll('.service-slider').forEach(function(box){
   var slides=[].slice.call(box.querySelectorAll('.service-slide'));
   var dotsBox=box.querySelector('.service-slider-dots'); var current=0,timer=null;
   var dots=slides.map(function(_,k){var d=document.createElement('button');d.type='button';d.className='service-slider-dot'+(k===0?' is-active':'');d.setAttribute('aria-label','Slide '+(k+1));d.addEventListener('click',function(){show(k);start();});dotsBox.appendChild(d);return d;});
@@ -220,6 +223,7 @@
   box.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)show(current+(dx<0?1:-1));startX=null;start();},{passive:true});
   box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',start);
   start();
+  });
 })();
 </script>
 <script src="assets/js/borna-chat.js?v=12"></script>
