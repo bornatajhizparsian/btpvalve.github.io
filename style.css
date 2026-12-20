@@ -740,3 +740,7 @@ a { color: inherit; text-decoration: none; }
   .valve-sidebar a{gap:2px;padding-top:4px;padding-bottom:4px;font-size:13px}
   .valve-sidebar img{width:48px;height:48px}
 }
+@media(min-width:901px){
+  .page{padding-left:0}
+  .container{padding-left:134px}
+}
