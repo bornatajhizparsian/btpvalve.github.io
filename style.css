@@ -763,3 +763,13 @@ a { color: inherit; text-decoration: none; }
 .main-nav{position:relative;z-index:61}
 .nav-dropdown{position:relative;z-index:62}
 .dropdown-menu{z-index:100}
+
+/* Smoked-glass products dropdown */
+.dropdown-menu{
+  background:linear-gradient(155deg,rgba(9,15,22,.58),rgba(9,15,22,.38) 55%,rgba(9,15,22,.50));
+  border:1px solid rgba(255,255,255,.30);border-radius:22px;padding:8px;
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.07),0 22px 48px rgba(0,0,0,.32);
+}
+.dropdown-menu a{color:#fff;border-radius:14px}
+.dropdown-menu a:hover{background:rgba(255,255,255,.13);color:#fff}
