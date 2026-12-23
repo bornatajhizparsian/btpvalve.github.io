@@ -21,6 +21,22 @@
 <meta property="og:locale" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo-phase1 -->
+
+<style>
+.cascade{background:linear-gradient(160deg,rgba(9,15,22,.96),rgba(9,15,22,.88));padding:14px 18px 18px;color:#fff;border-radius:20px;margin:20px 0}
+.cascade-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}
+.cascade-path button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;cursor:pointer;font-family:inherit}
+.cascade-path .sep{opacity:.45}
+.cascade-panels{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.cascade-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;animation:cascadeIn .45s cubic-bezier(.22,.8,.24,1)}
+@keyframes cascadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cascade-panel h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.cascade-opts{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}
+.cascade-opts button{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px}
+.cascade-opts button:hover{background:rgba(255,255,255,.2)}
+.cascade-opts button.sel{background:#c8102e;border-color:#c8102e;font-weight:800}
+@media(max-width:640px){.cascade-panel{width:100%}.cascade-opts{max-width:none}.cascade-opts button{flex:1 1 42%}}
+</style>
 </head>
 <body>
 
@@ -65,7 +81,8 @@
 <main class="product-main"><div class="container">
 <h1 class="product-title">استانداردها</h1><span class="product-rule"></span>
 <p style="line-height:2">ابعاد فلنج، پیچ و مهره و استانداردهای طراحی، طول و تست شیرهای صنعتی. سیستم، سایز، فشار و نوع فلنج را انتخاب کنید؛ نقشه و جدول به‌روز می‌شود. همه اندازه‌ها میلی‌متر است.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0">
+<section class="cascade" id="cascade"><div class="cascade-path" id="cascadePath"></div><div class="cascade-panels" id="cascadePanels"></div></section>
+<div style="display:none">
 <label>سیستم<select id="sys" style="width:100%;padding:10px"><option value="EN">EN 1092-1 / PN</option><option value="ANSI">ASME B16.5 / Class</option></select></label>
 <label><span id="sizeLabel">سایز (DN)</span><select id="size" style="width:100%;padding:10px"></select></label>
 <label>فشار<select id="press" style="width:100%;padding:10px"></select></label>
@@ -177,5 +194,46 @@ $('sys').onchange=fillPress;$('press').onchange=()=>fillSize(true);$('size').onc
 })();
 </script>
 <script src="assets/js/borna-chat.js?v=12"></script>
+
+<script>
+(function(){
+  var STEPS=[{id:'sys',label:'۱. سیستم'},{id:'ftype',label:'۲. نوع فلنج'},{id:'press',label:'۳. فشار'},{id:'size',label:'۴. سایز'}];
+  var chosen={},openStep=0;
+  function selText(id){var el=document.getElementById(id);var o=el.options[el.selectedIndex];return o?o.textContent.trim():'';}
+  function render(){
+    var path=document.getElementById('cascadePath');path.innerHTML='';
+    STEPS.forEach(function(st,k){
+      if(k>0){var sep=document.createElement('span');sep.className='sep';sep.textContent='‹';path.appendChild(sep);}
+      var b=document.createElement('button');b.type='button';
+      b.textContent=chosen[st.id]?selText(st.id):st.label;
+      b.addEventListener('click',function(){openStep=k;render();});
+      path.appendChild(b);
+    });
+    var panels=document.getElementById('cascadePanels');panels.innerHTML='';
+    STEPS.forEach(function(st,k){
+      if(k>openStep)return;
+      var el=document.getElementById(st.id);
+      var panel=document.createElement('div');panel.className='cascade-panel';
+      var h=document.createElement('h3');h.textContent=st.label;panel.appendChild(h);
+      var opts=document.createElement('div');opts.className='cascade-opts';
+      [].slice.call(el.options).forEach(function(o){
+        var b=document.createElement('button');b.type='button';b.textContent=o.textContent.trim();
+        if(chosen[st.id]&&el.value===o.value)b.className='sel';
+        b.addEventListener('click',function(){
+          el.value=o.value;
+          el.dispatchEvent(new Event('change',{bubbles:true}));
+          chosen[st.id]=true;
+          STEPS.forEach(function(s2,k2){if(k2>k)delete chosen[s2.id];});
+          openStep=Math.min(k+1,STEPS.length-1);
+          render();
+        });
+        opts.appendChild(b);
+      });
+      panel.appendChild(opts);panels.appendChild(panel);
+    });
+  }
+  render();
+})();
+</script>
 </body>
 </html>
