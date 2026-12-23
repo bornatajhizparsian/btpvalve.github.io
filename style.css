@@ -891,3 +891,9 @@ a { color: inherit; text-decoration: none; }
 .px-side{flex-direction:row;justify-content:center;gap:22px}
 .px-index{flex-direction:row;gap:6px}
 }
+
+/* px drag-only: no side controls, no names */
+.px-stage{grid-template-columns:1fr;padding:18px 12px}
+.px-viewport{height:380px}
+.px-card{width:min(90%,520px);height:320px}
+@media(max-width:640px){.px-viewport{height:330px}.px-card{width:90%;height:280px}}
