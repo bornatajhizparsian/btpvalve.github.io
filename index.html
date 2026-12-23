@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 <!-- seo-phase1 -->
 <link rel="canonical" href="https://btpvalve.ir/">
@@ -268,7 +268,7 @@
     });
   }
   function show(n){idx=(n+cards.length)%cards.length;layout();}
-  function start(){stop();}
+  function start(){stop();timer=setInterval(function(){show(idx+1);},5000);}
   function stop(){if(timer){clearInterval(timer);timer=null;}}
   vp.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);start();}if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);start();}});
   var startY=null,moved=false;
@@ -276,6 +276,7 @@
   vp.addEventListener('pointermove',function(e){if(startY!==null&&Math.abs(e.clientX-startY)>8)moved=true;});
   vp.addEventListener('pointerup',function(e){if(startY===null)return;var dy=e.clientX-startY;if(Math.abs(dy)>40)show(idx+(dy<0?1:-1));startY=null;start();});
   vp.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}},true);
+  vp.addEventListener('mouseenter',stop);vp.addEventListener('mouseleave',start);
   window.addEventListener('resize',layout);
   layout();start();
 })();
