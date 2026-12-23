@@ -881,3 +881,13 @@ a { color: inherit; text-decoration: none; }
 .px-sep{opacity:.5}
 @media(max-width:640px){.px-stage{grid-template-columns:44px 1fr 52px;padding:14px 8px}.px-name{font-size:18px}.px-viewport{height:340px}.px-card{height:250px;width:92%}.px-arrow{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.px-card,.px-card img{transition:none}}
+
+/* px mobile fix: full-width photo, name on top, controls below */
+@media(max-width:640px){
+.px-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:16px 12px;gap:8px}
+.px-name{writing-mode:horizontal-tb;transform:none;font-size:22px;max-height:none}
+.px-viewport{height:320px;width:100%}
+.px-card{width:88%;height:270px}
+.px-side{flex-direction:row;justify-content:center;gap:22px}
+.px-index{flex-direction:row;gap:6px}
+}
