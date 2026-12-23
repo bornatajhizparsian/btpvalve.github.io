@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 <!-- seo-phase1 -->
 <link rel="canonical" href="https://btpvalve.ir/">
@@ -89,19 +89,27 @@
   <!-- TWO CARDS -->
   <section class="cards" id="products">
     <div class="container cards-inner">
-      <article class="card service-slider">
-        <div class="service-slide is-active"><div class="card-media"><img src="assets/img/borna-actuator-orange.webp?v=1" alt="اکچویتور نارنجی برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-butterfly-actuator.webp?v=1" alt="شیر پروانه‌ای با اکچویتور برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-ball-actuator.webp?v=1" alt="شیر توپی با اکچویتور برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-check-3inch.webp?v=1" alt="شیر یک‌طرفه سه اینچ برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-check-dn400.webp?v=1" alt="شیر یک‌طرفه DN400 برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-electric-actuator-valve.webp?v=1" alt="شیر برنا با اکچویتور برقی" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-ball-gear.webp?v=1" alt="شیر توپی گیربکسی برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-butterfly-pneumatic-pair.webp?v=1" alt="شیرهای پروانه‌ای با اکچویتور پنوماتیک برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-butterfly-gear-dn300.webp?v=1" alt="شیر پروانه‌ای گیربکسی DN300 برنا" loading="lazy"></div></div>
-        <div class="service-slide"><div class="card-media"><img src="assets/img/borna-check-dn250-pn6.webp?v=1" alt="شیر یک‌طرفه DN250 PN6 برنا" loading="lazy"></div></div>
+      <article class="card px-slider" id="product-slider">
         <h2>طیف گسترده محصولات</h2>
-        <div class="service-slider-controls"><button class="service-slider-arrow" type="button" data-service-prev aria-label="اسلاید قبلی">‹</button><div class="service-slider-dots"></div><button class="service-slider-arrow" type="button" data-service-next aria-label="اسلاید بعدی">›</button></div>
+        <div class="px-stage" dir="ltr">
+          <div class="px-name" id="px-name">Butterfly</div>
+          <div class="px-viewport" id="px-viewport" tabindex="0" aria-label="اسلایدر محصولات برنا">
+            <div class="px-track" id="px-track">
+          <a class="px-card" href="butterfly.html" data-name="Butterfly"><img src="assets/img/borna-butterfly-pneumatic-pair.webp?v=1" alt="شیر پروانه‌ای با اکچویتور پنوماتیک برنا" loading="lazy"></a>
+          <a class="px-card" href="ball.html" data-name="Ball"><img src="assets/img/borna-ball-actuator.webp?v=1" alt="شیر توپی با اکچویتور برنا" loading="lazy"></a>
+          <a class="px-card" href="globe.html" data-name="Globe"><img src="assets/img/products/globe-6-300.jpg?v=1" alt="شیر کروی برنا" loading="lazy"></a>
+          <a class="px-card" href="plug.html" data-name="Plug"><img src="assets/img/borna-valve-5.webp" alt="شیر سماوری برنا" loading="lazy"></a>
+          <a class="px-card" href="gate.html" data-name="Gate"><img src="assets/img/products/gate-dn250.jpg?v=1" alt="شیر کشویی برنا" loading="lazy"></a>
+          <a class="px-card" href="check.html" data-name="Check"><img src="assets/img/borna-check-dn400.webp?v=1" alt="شیر یک‌طرفه DN400 برنا" loading="lazy"></a>
+          <a class="px-card" href="actuator.html" data-name="Actuator"><img src="assets/img/borna-actuator-orange.webp?v=1" alt="اکچویتور برنا" loading="lazy"></a>
+            </div>
+          </div>
+          <div class="px-side">
+            <button class="px-arrow" id="px-prev" type="button" aria-label="محصول قبلی">&#8593;</button>
+            <div class="px-index"><span id="px-cur">01</span><span class="px-sep">/</span><span>07</span></div>
+            <button class="px-arrow" id="px-next" type="button" aria-label="محصول بعدی">&#8595;</button>
+          </div>
+        </div>
       </article>
 
       <article class="card service-slider" id="custom">
@@ -238,6 +246,43 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) panKick(); });
     panKick();
   }
+})();
+</script>
+<!-- product-parallax-slider -->
+<script>
+(function(){
+  var vp=document.getElementById('px-viewport'),track=document.getElementById('px-track');
+  if(!vp||!track)return;
+  var cards=[].slice.call(track.children),name=document.getElementById('px-name'),cur=document.getElementById('px-cur');
+  var idx=0,timer=null,step=0;
+  function layout(){
+    var h=vp.clientHeight; step=h*0.72;
+    cards.forEach(function(c,k){
+      var d=k-idx; if(d>3)d-=7; if(d<-3)d+=7;
+      var ad=Math.abs(d);
+      c.style.transform='translate(-50%,-50%) translateY('+(d*step)+'px) scale('+(ad===0?1:0.82)+')';
+      c.style.opacity=ad===0?'1':(ad===1?'0.55':'0');
+      c.style.zIndex=String(10-ad);
+      c.style.pointerEvents=ad===0?'auto':'none';
+      var img=c.querySelector('img'); if(img)img.style.transform='translateY('+(-d*18)+'px) scale(1.12)';
+    });
+    name.textContent=cards[idx].dataset.name;
+    cur.textContent=('0'+(idx+1)).slice(-2);
+  }
+  function show(n){idx=(n+cards.length)%cards.length;layout();}
+  function start(){stop();timer=setInterval(function(){show(idx+1);},5000);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  document.getElementById('px-next').addEventListener('click',function(){show(idx+1);start();});
+  document.getElementById('px-prev').addEventListener('click',function(){show(idx-1);start();});
+  vp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();show(idx+1);start();}if(e.key==='ArrowUp'){e.preventDefault();show(idx-1);start();}});
+  var startY=null,moved=false;
+  vp.addEventListener('pointerdown',function(e){startY=e.clientY;moved=false;stop();});
+  vp.addEventListener('pointermove',function(e){if(startY!==null&&Math.abs(e.clientY-startY)>8)moved=true;});
+  vp.addEventListener('pointerup',function(e){if(startY===null)return;var dy=e.clientY-startY;if(Math.abs(dy)>40)show(idx+(dy<0?1:-1));startY=null;start();});
+  vp.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}},true);
+  vp.addEventListener('mouseenter',stop);vp.addEventListener('mouseleave',start);
+  window.addEventListener('resize',layout);
+  layout();start();
 })();
 </script>
 <!-- service-slider -->
