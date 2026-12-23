@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 <!-- seo-phase1 -->
 <link rel="canonical" href="https://btpvalve.ir/">
@@ -101,6 +101,12 @@
           <a class="px-card" href="gate.html" data-name="Gate"><img src="assets/img/products/gate-dn250.jpg?v=1" alt="شیر کشویی برنا" loading="lazy"></a>
           <a class="px-card" href="check.html" data-name="Check"><img src="assets/img/borna-check-dn400.webp?v=1" alt="شیر یک‌طرفه DN400 برنا" loading="lazy"></a>
           <a class="px-card" href="actuator.html" data-name="Actuator"><img src="assets/img/borna-actuator-orange.webp?v=1" alt="اکچویتور برنا" loading="lazy"></a>
+          <a class="px-card" href="butterfly.html" data-name="Butterfly"><img src="assets/img/borna-butterfly-actuator.webp?v=1" alt="شیر پروانه‌ای با اکچویتور برنا" loading="lazy"></a>
+          <a class="px-card" href="butterfly.html" data-name="Butterfly"><img src="assets/img/borna-butterfly-gear-dn300.webp?v=1" alt="شیر پروانه‌ای گیربکسی DN300 برنا" loading="lazy"></a>
+          <a class="px-card" href="ball.html" data-name="Ball"><img src="assets/img/borna-ball-gear.webp?v=1" alt="شیر توپی گیربکسی برنا" loading="lazy"></a>
+          <a class="px-card" href="check.html" data-name="Check"><img src="assets/img/borna-check-3inch.webp?v=1" alt="شیر یک‌طرفه سه اینچ برنا" loading="lazy"></a>
+          <a class="px-card" href="check.html" data-name="Check"><img src="assets/img/borna-check-dn250-pn6.webp?v=1" alt="شیر یک‌طرفه DN250 PN6 برنا" loading="lazy"></a>
+          <a class="px-card" href="actuator.html" data-name="Actuator"><img src="assets/img/borna-electric-actuator-valve.webp?v=1" alt="شیر برنا با اکچویتور برقی" loading="lazy"></a>
             </div>
           </div>
         </div>
@@ -252,7 +258,7 @@
   function layout(){
     var w=vp.clientWidth; step=w*0.74;
     cards.forEach(function(c,k){
-      var d=k-idx; if(d>3)d-=7; if(d<-3)d+=7;
+      var d=k-idx; var half=Math.floor(cards.length/2); if(d>half)d-=cards.length; if(d<-half)d+=cards.length;
       var ad=Math.abs(d);
       c.style.transform='translate(-50%,-50%) translateX('+(d*step)+'px) scale('+(ad===0?1:0.84)+')';
       c.style.opacity=ad===0?'1':(ad===1?'0.55':'0');
