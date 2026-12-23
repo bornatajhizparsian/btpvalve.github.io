@@ -39,6 +39,23 @@ input:focus,textarea:focus,.notes:focus{outline:2px dashed #c81e2d;outline-offse
 .bar{display:none}.wrap{padding:0;overflow:hidden;position:relative;width:297mm;height:210mm}
 .sheet{box-shadow:none;width:1500px;height:1060px;margin:0;position:absolute;left:0;top:0;transform:scale(0.7483);transform-origin:top left;page-break-after:avoid;page-break-inside:avoid;break-inside:avoid}
 input:focus,textarea:focus,.notes:focus{outline:none}}
+
+/* Cascading step menu (2026-12-23) */
+.cascade{background:linear-gradient(160deg,rgba(9,15,22,.96),rgba(9,15,22,.88));padding:14px 18px 18px;color:#fff}
+.cascade-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}
+.cascade-path button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;cursor:pointer;font-family:inherit}
+.cascade-path button:hover{background:rgba(255,255,255,.22)}
+.cascade-path .sep{opacity:.45}
+.cascade-panels{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.cascade-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;backdrop-filter:blur(8px);animation:cascadeIn .45s cubic-bezier(.22,.8,.24,1)}
+@keyframes cascadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cascade-panel h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.cascade-opts{display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
+.cascade-opts button{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px;direction:ltr}
+.cascade-opts button:hover{background:rgba(255,255,255,.2)}
+.cascade-opts button.sel{background:#c8102e;border-color:#c8102e;font-weight:800}
+@media(max-width:640px){.cascade-panel{width:100%}.cascade-opts{max-width:none}.cascade-opts button{flex:1 1 42%}}
+@media print{.cascade{display:none}}
 </style><!-- seo-phase1 -->
 <link rel="canonical" href="https://btpvalve.ir/drawing.html">
 <meta property="og:type" content="website">
@@ -54,7 +71,7 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <div class="bar">
 <a class="homebtn" href="https://btpvalve.ir/" title="بازگشت به صفحه اصلی سایت">⌂ صفحه اصلی</a>
 <div><h1>AI Catalog — برنا</h1><div class="sub"><a href="standards.html" style="color:#f2b8be">استانداردها</a></div></div>
-<div class="f"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
+<div class="f" style="display:none"><label>نوع شیر</label><select id="type"><option value="GATE VALVE" selected>Gate Valve</option><option value="GLOBE VALVE">Globe Valve</option><option value="CHECK VALVE">Check Valve</option><option value="BUTTERFLY VALVE">Butterfly Valve</option><option value="BALL VALVE">Ball Valve</option><option value="PLUG VALVE">Plug Valve</option><option value="ACTUATOR">Actuator</option></select></div>
 <div class="f" id="subWrap" style="display:none"><label id="subLabel">مدل چک‌ولو</label><select id="subtype"><option value="swing">Swing Check</option><option value="double">Double Plate</option><option value="single">Single Plate</option><option value="disc">Wafer Disc (Tilting)</option><option value="spring">Spring Loaded</option></select></div>
 <div class="f"><label>کانکشن شیر</label><select id="conn"><option value="RF">فلنجی — Raised Face (RF)</option><option value="RTJ">فلنجی — Ring Type Joint (RTJ)</option><option value="BW">جوشی — Butt Weld (BW)</option></select></div>
 <div class="f"><label>استاندارد شیر</label><select id="std"><option value="ANSI">ANSI (ASME B16.5)</option><option value="EN1092">EN 1092-1</option></select></div>
@@ -68,6 +85,7 @@ input:focus,textarea:focus,.notes:focus{outline:none}}
 <button onclick="window.print()">🖨 چاپ / PDF</button>
 <div class="hint">نوع، کانکشن، استاندارد، سایز و کلاس/PN انتخابی‌ان و جدول ابعاد خودکار از کاتالوگ/استاندارد پر می‌شه (قابل ویرایش دستی)؛ فقط شماره نقشه دستیه. توی خانه‌های برگه Shift+Enter خط جدید می‌ده و Enter تنها می‌ره خانه بعدی.</div>
 </div>
+<section class="cascade" id="cascade"><div class="cascade-path" id="cascadePath"></div><div class="cascade-panels" id="cascadePanels"></div></section>
 <div class="wrap"><div class="sheet"><img class="dxf" src="assets/img/jadval-btp-a4-l.svg?v=3" alt="">
 <svg id="draw" viewBox="0 0 880 700"></svg>
 <div class="notes" id="notes" contenteditable="true" spellcheck="false">1.Special versions on request.<br>2.Other forms of flange sealing surfaces on request.<br>3.FLANGE DIMENSION: ASME 16.5<br>4.FACE TO FACE DIMENSION: ASME 16.10</div>
@@ -413,4 +431,57 @@ document.addEventListener('keydown',e=>{
  else el.blur();
 });
 fillSizeClass();updateNotes();syncTop();fillDims();
-</script></body></html>
+</script>
+<script>
+(function(){
+  // hide original dropdowns, keep drawing-number + buttons
+  document.querySelectorAll('.bar .f').forEach(function(f){ if(!f.querySelector('#dwgno')) f.style.display='none'; });
+  var STEPS=[
+    {id:'type',label:'۱. نوع شیر'},
+    {id:'subtype',label:'۲. مدل',when:function(){return document.getElementById('subWrap').style.display!=='none';}},
+    {id:'conn',label:'کانکشن'},
+    {id:'std',label:'استاندارد'},
+    {id:'size',label:'سایز'},
+    {id:'cls',label:'کلاس / PN'}
+  ];
+  var chosen={},openStep=0;
+  function activeSteps(){return STEPS.filter(function(st){return !st.when||st.when();});}
+  function selText(id){var el=document.getElementById(id);var o=el.options[el.selectedIndex];return o?o.textContent.trim():'';}
+  function render(){
+    var steps=activeSteps();
+    var path=document.getElementById('cascadePath');path.innerHTML='';
+    steps.forEach(function(st,k){
+      if(k>0){var sep=document.createElement('span');sep.className='sep';sep.textContent='‹';path.appendChild(sep);}
+      var b=document.createElement('button');b.type='button';
+      b.textContent=chosen[st.id]?selText(st.id):st.label;
+      b.addEventListener('click',function(){openStep=k;render();});
+      path.appendChild(b);
+    });
+    var panels=document.getElementById('cascadePanels');panels.innerHTML='';
+    steps.forEach(function(st,k){
+      if(k>openStep)return;
+      var el=document.getElementById(st.id);
+      var panel=document.createElement('div');panel.className='cascade-panel';
+      var h=document.createElement('h3');h.textContent=st.label;panel.appendChild(h);
+      var opts=document.createElement('div');opts.className='cascade-opts';
+      [].slice.call(el.options).forEach(function(o){
+        var b=document.createElement('button');b.type='button';b.textContent=o.textContent.trim();
+        if(chosen[st.id]&&el.value===o.value)b.className='sel';
+        b.addEventListener('click',function(){
+          el.value=o.value;
+          el.dispatchEvent(new Event('change',{bubbles:true}));
+          chosen[st.id]=true;
+          // reset later choices
+          activeSteps().forEach(function(s2,k2){if(k2>k)delete chosen[s2.id];});
+          openStep=Math.min(k+1,activeSteps().length-1);
+          render();
+        });
+        opts.appendChild(b);
+      });
+      panel.appendChild(opts);panels.appendChild(panel);
+    });
+  }
+  render();
+})();
+</script>
+</body></html>
