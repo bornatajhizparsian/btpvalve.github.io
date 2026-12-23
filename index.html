@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fa" href="https://btpvalve.ir/">
 <link rel="alternate" hreflang="en" href="https://btpvalve.ir/index-en.html">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 <!-- seo-phase1 -->
 <link rel="canonical" href="https://btpvalve.ir/">
@@ -92,7 +92,6 @@
       <article class="card px-slider" id="product-slider">
         <h2>طیف گسترده محصولات</h2>
         <div class="px-stage" dir="ltr">
-          <div class="px-name" id="px-name">Butterfly</div>
           <div class="px-viewport" id="px-viewport" tabindex="0" aria-label="اسلایدر محصولات برنا">
             <div class="px-track" id="px-track">
           <a class="px-card" href="butterfly.html" data-name="Butterfly"><img src="assets/img/borna-butterfly-pneumatic-pair.webp?v=1" alt="شیر پروانه‌ای با اکچویتور پنوماتیک برنا" loading="lazy"></a>
@@ -103,11 +102,6 @@
           <a class="px-card" href="check.html" data-name="Check"><img src="assets/img/borna-check-dn400.webp?v=1" alt="شیر یک‌طرفه DN400 برنا" loading="lazy"></a>
           <a class="px-card" href="actuator.html" data-name="Actuator"><img src="assets/img/borna-actuator-orange.webp?v=1" alt="اکچویتور برنا" loading="lazy"></a>
             </div>
-          </div>
-          <div class="px-side">
-            <button class="px-arrow" id="px-prev" type="button" aria-label="محصول قبلی">&#8592;</button>
-            <div class="px-index"><span id="px-cur">01</span><span class="px-sep">/</span><span>07</span></div>
-            <button class="px-arrow" id="px-next" type="button" aria-label="محصول بعدی">&#8594;</button>
           </div>
         </div>
       </article>
@@ -253,7 +247,7 @@
 (function(){
   var vp=document.getElementById('px-viewport'),track=document.getElementById('px-track');
   if(!vp||!track)return;
-  var cards=[].slice.call(track.children),name=document.getElementById('px-name'),cur=document.getElementById('px-cur');
+  var cards=[].slice.call(track.children);
   var idx=0,timer=null,step=0;
   function layout(){
     var w=vp.clientWidth; step=w*0.74;
@@ -266,21 +260,16 @@
       c.style.pointerEvents=ad===0?'auto':'none';
       var img=c.querySelector('img'); if(img)img.style.transform='translateX('+(-d*12)+'px)';
     });
-    name.textContent=cards[idx].dataset.name;
-    cur.textContent=('0'+(idx+1)).slice(-2);
   }
   function show(n){idx=(n+cards.length)%cards.length;layout();}
-  function start(){stop();timer=setInterval(function(){show(idx+1);},5000);}
+  function start(){stop();}
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  document.getElementById('px-next').addEventListener('click',function(){show(idx+1);start();});
-  document.getElementById('px-prev').addEventListener('click',function(){show(idx-1);start();});
   vp.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);start();}if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);start();}});
   var startY=null,moved=false;
   vp.addEventListener('pointerdown',function(e){startY=e.clientX;moved=false;stop();});
   vp.addEventListener('pointermove',function(e){if(startY!==null&&Math.abs(e.clientX-startY)>8)moved=true;});
   vp.addEventListener('pointerup',function(e){if(startY===null)return;var dy=e.clientX-startY;if(Math.abs(dy)>40)show(idx+(dy<0?1:-1));startY=null;start();});
   vp.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}},true);
-  vp.addEventListener('mouseenter',stop);vp.addEventListener('mouseleave',start);
   window.addEventListener('resize',layout);
   layout();start();
 })();
